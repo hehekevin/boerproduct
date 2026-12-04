@@ -1,0 +1,52 @@
+{
+ "verdict": "PASS",
+ "problems": [],
+ "fixes": [
+  {
+   "element": "sample_name",
+   "expected": "Sample-B",
+   "action": "missing_in_svg"
+  },
+  {
+   "element": "pdf_card",
+   "found": "PDF#99-999-9999",
+   "action": "suspicious"
+  },
+  {
+   "element": "legend_color",
+   "found": "#00ff00",
+   "expected_legend": [
+    "#ff0000",
+    "#0000ff"
+   ],
+   "action": "suspicious"
+  }
+ ],
+ "checks": {
+  "path_conservation": "enforced",
+  "orig_paths": 2,
+  "fixed_paths": 2,
+  "orig_texts": 4,
+  "fixed_texts": 4,
+  "png_exported": true,
+  "data_expected": {
+   "samples": [
+    "Sample-A",
+    "Sample-B"
+   ],
+   "peaks": [
+    "20.5",
+    "30.1",
+    "45.2"
+   ],
+   "cards": [
+    "PDF#00-001-2345",
+    "PDF#01-078-0987"
+   ],
+   "legend": {
+    "Sample-A": "#ff0000",
+    "Sample-B": "#0000ff"
+   }
+  }
+ }
+}

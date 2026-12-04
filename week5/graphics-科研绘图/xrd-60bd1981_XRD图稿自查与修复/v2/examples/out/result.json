@@ -1,0 +1,16 @@
+{
+ "case_id": "unknown",
+ "status": "answered",
+ "result": {
+  "fixed_figure": {
+   "svg": "examples/out\\figure.svg",
+   "png": "examples/out\\figure.png"
+  },
+  "issues_file": "examples/out\\issues.json",
+  "path_conserved": true
+ },
+ "uncertainties": {
+  "summary": "case_id=unknown"
+ },
+ "changelog": []
+}

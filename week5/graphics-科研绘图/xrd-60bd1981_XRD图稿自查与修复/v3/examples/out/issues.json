@@ -1,0 +1,36 @@
+{
+ "verdict": "PASS",
+ "problems": [],
+ "applied_fixes": [
+  {
+   "type": "text",
+   "old": "Sample-C",
+   "new": "Sample-A",
+   "done": true
+  },
+  {
+   "type": "text",
+   "old": "2θ = 25.5",
+   "new": "2θ = 20.5",
+   "done": true
+  },
+  {
+   "type": "text",
+   "old": "PDF#99-999-9999",
+   "new": "PDF#00-001-2345",
+   "done": true
+  },
+  {
+   "type": "color",
+   "old": "#00ff00",
+   "new": "#ff0000",
+   "done": true
+  }
+ ],
+ "checks": {
+  "path_conservation": "enforced",
+  "orig_paths": 2,
+  "fixed_paths": 2,
+  "png_exported": true
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "samples": [
+  "Sample-A",
+  "Sample-B"
+ ],
+ "peaks": [
+  "20.5",
+  "30.1",
+  "45.2"
+ ],
+ "pdf_cards": [
+  "PDF#00-001-2345"
+ ],
+ "legend": {
+  "Sample-A": "#ff0000",
+  "Sample-B": "#0000ff"
+ }
+}

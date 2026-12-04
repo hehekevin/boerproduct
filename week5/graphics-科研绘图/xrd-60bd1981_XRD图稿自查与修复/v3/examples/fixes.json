@@ -1,0 +1,22 @@
+{
+ "text_fixes": [
+  {
+   "old": "Sample-C",
+   "new": "Sample-A"
+  },
+  {
+   "old": "2θ = 25.5",
+   "new": "2θ = 20.5"
+  },
+  {
+   "old": "PDF#99-999-9999",
+   "new": "PDF#00-001-2345"
+  }
+ ],
+ "color_fixes": [
+  {
+   "old": "#00ff00",
+   "new": "#ff0000"
+  }
+ ]
+}

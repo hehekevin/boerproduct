@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400">
+  <text x="100" y="50" font-size="12">Sample-A</text>
+  <text x="100" y="80" font-size="12">2θ = 20.5</text>
+  <text x="100" y="110" font-size="12">PDF#00-001-2345</text>
+  <rect x="300" y="50" width="20" height="10" fill="#ff0000"/>
+  <text x="330" y="60" font-size="12">Sample-A</text>
+  <path d="M10,200 L50,180 L90,190" stroke="#ff0000" fill="none"/>
+  <path d="M10,250 L50,230 L90,240" stroke="#0000ff" fill="none"/>
+</svg>

@@ -1,0 +1,37 @@
+{
+ "case_id": "C01",
+ "status": "answered",
+ "result": {
+  "judgments": [
+   {
+    "id": "C01",
+    "feature": "比较句",
+    "decision": "should_keep",
+    "context_function": "方法顺序",
+    "evidence": "原文",
+    "direction": "保留"
+   },
+   {
+    "id": "C02",
+    "feature": "编号结构",
+    "decision": "should_change",
+    "context_function": "套话",
+    "evidence": "原文",
+    "direction": "修改"
+   }
+  ]
+ },
+ "evidence": [
+  {
+   "id": "C01",
+   "location": "第2段"
+  },
+  {
+   "id": "C02",
+   "location": "第3段"
+  }
+ ],
+ "uncertainties": {
+  "summary": ""
+ }
+}

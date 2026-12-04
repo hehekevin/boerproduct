@@ -1,0 +1,14 @@
+{
+ "evidence": [
+  {
+   "id": "E01",
+   "source_id": "S01",
+   "quote": "比表面积通过 BET 法测定",
+   "locator": "第3页第2段",
+   "read_scope": "摘要+方法",
+   "term_ids": [
+    "T01"
+   ]
+  }
+ ]
+}

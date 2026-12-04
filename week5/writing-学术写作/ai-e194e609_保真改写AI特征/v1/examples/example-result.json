@@ -1,0 +1,47 @@
+{
+ "case_id": "C01",
+ "status": "answered",
+ "result": {
+  "rewrites": [
+   {
+    "id": "E01",
+    "original": "这是原句",
+    "rewrite": "这是改句",
+    "change_note": "压缩重复"
+   },
+   {
+    "id": "E02",
+    "original": "原句2",
+    "rewrite": "改句2",
+    "change_note": "具体化"
+   }
+  ],
+  "fidelity_checklist": [
+   {
+    "id": "E01",
+    "fact_preserved": true,
+    "evidence_preserved": true,
+    "strength_preserved": true
+   },
+   {
+    "id": "E02",
+    "fact_preserved": true,
+    "evidence_preserved": true,
+    "strength_preserved": true
+   }
+  ]
+ },
+ "evidence": [
+  {
+   "id": "E01",
+   "location": "第2段"
+  },
+  {
+   "id": "E02",
+   "location": "第3段"
+  }
+ ],
+ "uncertainties": {
+  "summary": ""
+ }
+}

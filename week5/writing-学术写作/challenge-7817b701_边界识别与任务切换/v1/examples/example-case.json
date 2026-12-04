@@ -1,0 +1,10 @@
+{
+ "case_id": "C03",
+ "output_contract": [
+  "case_id",
+  "result",
+  "evidence",
+  "status",
+  "uncertainties"
+ ]
+}

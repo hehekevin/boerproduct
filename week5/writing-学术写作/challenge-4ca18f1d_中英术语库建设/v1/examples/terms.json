@@ -1,0 +1,19 @@
+{
+ "terms": [
+  {
+   "id": "T01",
+   "zh": "比表面积",
+   "en": "specific surface area",
+   "sub_domain": "吸附表征",
+   "definition": "单位质量材料的总表面积",
+   "usage_boundary": "适用于多孔材料",
+   "aliases": [
+    "SSA"
+   ],
+   "evidence_ids": [
+    "E01"
+   ],
+   "status": "collected"
+  }
+ ]
+}

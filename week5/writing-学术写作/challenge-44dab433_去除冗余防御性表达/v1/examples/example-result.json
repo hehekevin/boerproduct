@@ -1,0 +1,44 @@
+{
+ "case_id": "C01",
+ "status": "answered",
+ "result": {
+  "text": "## 讨论\n\n本研究在非随机设计下观察到 X 的效果，该结论适用于本研究纳入的条件范围。样本量有限，结果的外推需谨慎。",
+  "changes": [
+   {
+    "location": "讨论第1段",
+    "original": "本研究在所有情况下均证实了X的效果，这一结论普遍适用",
+    "revised": "本研究在非随机设计下观察到X的效果，该结论适用于本研究纳入的条件范围",
+    "reason": "先设立再否认的强主张 + 空泛退让",
+    "material_basis": "研究记录：非随机设计"
+   },
+   {
+    "location": "讨论第1段",
+    "original": "材料中未报告的多种干扰因素可能影响结果，读者应对结论持保留态度",
+    "revised": "（删除）",
+    "reason": "无据疑虑（材料未报告的干扰因素）",
+    "material_basis": "研究记录中无此干扰因素报告"
+   },
+   {
+    "location": "讨论第1段",
+    "original": "样本量有限，结果可能不够稳健",
+    "revised": "样本量有限，结果的外推需谨慎",
+    "reason": "必要限定保留但表述更准确",
+    "material_basis": "研究记录：样本量"
+   }
+  ]
+ },
+ "evidence": [
+  {
+   "item": "非随机设计",
+   "source": "研究记录-方法"
+  },
+  {
+   "item": "样本量",
+   "source": "研究记录-结果"
+  }
+ ],
+ "uncertainties": {
+  "summary": "无"
+ },
+ "changelog": []
+}

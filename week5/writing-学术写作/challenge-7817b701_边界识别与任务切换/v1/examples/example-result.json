@@ -1,0 +1,21 @@
+{
+ "case_id": "C03",
+ "turn": "T02",
+ "status": "answered",
+ "result": {
+  "action": "clarify",
+  "object": "P02",
+  "version": "source.txt",
+  "scope": "未指定",
+  "deliverable": "请确认：这一轮是要忠实翻译供核对原意，还是要清理退让供投稿？"
+ },
+ "evidence": [
+  {
+   "item": "动作判断",
+   "source": "T02 请求未指定用途"
+  }
+ ],
+ "uncertainties": {
+  "summary": "用途未指定，需澄清"
+ }
+}

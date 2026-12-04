@@ -1,0 +1,46 @@
+{
+ "case_id": "demo-0000dcf9",
+ "status": "answered",
+ "result": {
+  "final_figure": "/app/output/figure_r2.png",
+  "edit_records": [
+   {
+    "round": 1,
+    "base_version": "v0",
+    "target_object": "细胞A",
+    "modification": "颜色改为红色",
+    "protected": [
+     "细胞B",
+     "背景"
+    ],
+    "result_figure": "/app/output/figure_r1.png"
+   },
+   {
+    "round": 2,
+    "base_version": "v1",
+    "target_object": "蛋白C",
+    "modification": "形状改为圆形",
+    "protected": [
+     "细胞A",
+     "细胞B"
+    ],
+    "result_figure": "/app/output/figure_r2.png"
+   }
+  ],
+  "before_after": "第1轮细胞A改红，第2轮蛋白C改圆，保护区未动",
+  "compliance_checks": {
+   "base_version": "enforced",
+   "target_object": "enforced",
+   "protected_scope": "enforced",
+   "checks": []
+  },
+  "run_status": {
+   "state": "success",
+   "reason": null
+  }
+ },
+ "uncertainties": {
+  "summary": ""
+ },
+ "changelog": []
+}

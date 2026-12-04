@@ -1,0 +1,33 @@
+{
+ "_note": "合成示意输入（虚构）",
+ "case_id": "demo-0000dcf9",
+ "output_contract": [
+  "case_id",
+  "status",
+  "edit_records",
+  "final_figure",
+  "before_after",
+  "compliance_checks",
+  "exceptions"
+ ],
+ "rounds": [
+  {
+   "base_version": "v0",
+   "target_object": "细胞A",
+   "modification": "颜色改为红色",
+   "protected": [
+    "细胞B",
+    "背景"
+   ]
+  },
+  {
+   "base_version": "v1",
+   "target_object": "蛋白C",
+   "modification": "形状改为圆形",
+   "protected": [
+    "细胞A",
+    "细胞B"
+   ]
+  }
+ ]
+}

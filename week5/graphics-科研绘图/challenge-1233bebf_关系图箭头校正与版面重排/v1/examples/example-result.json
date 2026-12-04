@@ -1,0 +1,49 @@
+{
+ "case_id": "demo-1233bebf",
+ "status": "answered",
+ "result": {
+  "delivered_figure": "/app/output/figure.png",
+  "nodes": [
+   {
+    "id": "N1",
+    "label": "受体"
+   },
+   {
+    "id": "N2",
+    "label": "激酶"
+   },
+   {
+    "id": "N3",
+    "label": "转录因子"
+   }
+  ],
+  "edges": [
+   {
+    "source": "N1",
+    "target": "N2",
+    "direction": "激活",
+    "fixed": true
+   },
+   {
+    "source": "N2",
+    "target": "N3",
+    "direction": "磷酸化",
+    "fixed": true
+   }
+  ],
+  "change_note": "横版改竖版按流向分层重排",
+  "compliance_checks": {
+   "node_conservation": "enforced",
+   "edge_direction": "enforced",
+   "checks": []
+  },
+  "run_status": {
+   "state": "success",
+   "reason": null
+  }
+ },
+ "uncertainties": {
+  "summary": ""
+ },
+ "changelog": []
+}

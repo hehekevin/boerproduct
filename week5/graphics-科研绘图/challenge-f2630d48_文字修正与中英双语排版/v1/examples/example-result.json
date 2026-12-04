@@ -1,0 +1,34 @@
+{
+ "case_id": "demo-f2630d48",
+ "status": "answered",
+ "result": {
+  "delivered_figure": "/app/output/figure.png",
+  "target_lang": "en",
+  "labels": [
+   {
+    "label_id": "L1",
+    "text": "Phosphorylation",
+    "lang": "en"
+   },
+   {
+    "label_id": "L2",
+    "text": "μmol/L",
+    "lang": "en"
+   }
+  ],
+  "change_note": "修正拼写与单位写法",
+  "compliance_checks": {
+   "label_text": "enforced",
+   "language": "enforced",
+   "checks": []
+  },
+  "run_status": {
+   "state": "success",
+   "reason": null
+  }
+ },
+ "uncertainties": {
+  "summary": ""
+ },
+ "changelog": []
+}

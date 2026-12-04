@@ -1,0 +1,41 @@
+{
+ "_note": "合成示意输入（虚构）",
+ "case_id": "demo-1233bebf",
+ "output_contract": [
+  "case_id",
+  "status",
+  "delivered_figure",
+  "nodes",
+  "edges",
+  "change_note",
+  "compliance_checks",
+  "exceptions"
+ ],
+ "nodes": [
+  {
+   "id": "N1",
+   "label": "受体"
+  },
+  {
+   "id": "N2",
+   "label": "激酶"
+  },
+  {
+   "id": "N3",
+   "label": "转录因子"
+  }
+ ],
+ "edges": [
+  {
+   "source": "N1",
+   "target": "N2",
+   "direction": "激活"
+  },
+  {
+   "source": "N2",
+   "target": "N3",
+   "direction": "磷酸化"
+  }
+ ],
+ "target_layout": "vertical"
+}

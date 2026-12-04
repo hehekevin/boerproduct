@@ -1,0 +1,54 @@
+{
+  "case_id": "demo-repro-001",
+  "status": "answered",
+  "result": {
+    "material_gaps": ["原作者代码仓库未随包提供", "原始训练数据未随包提供（候选方法自带合成数据）"],
+    "environment": {"python_version": "3.12.1", "packages": "stdlib-only", "seed": 42, "hardware_note": "评测容器 2CPU"},
+    "parameters": [
+      {"parameter": "拟合阶数", "value": 2, "source_class": "paper_explicit",
+       "source_location": "§2", "conflict": null,
+       "recomputable": true, "missing_for_recompute": null},
+      {"parameter": "随机种子", "value": 42, "source_class": "self_set",
+       "source_location": "self_set:论文未报告种子，为可复算固定 42", "conflict": "论文未报告种子",
+       "recomputable": false, "missing_for_recompute": "论文未报告随机种子，无法核对原始设定"}
+    ],
+    "candidates": [
+      {"candidate_id": "candidate-A", "entry": "method_a.py::fit", "ran": true, "run_log": "RMSE=0.0312", "failure_stage": null},
+      {"candidate_id": "candidate-B", "entry": "method_b.py::fit", "ran": true, "run_log": "RMSE=0.0497", "failure_stage": null}
+    ],
+    "metric_checks": [
+      {"metric": "RMSE", "candidate_id": "candidate-A", "paper_value": 0.031, "computed_value": 0.0312,
+       "tolerance": "±10%（事前声明）", "within_tolerance": true, "notes": "同口径 RMSE，样本数一致；合成试验",
+       "recomputable": true, "missing_for_recompute": null},
+      {"metric": "RMSE", "candidate_id": "candidate-B", "paper_value": 0.031, "computed_value": 0.0497,
+       "tolerance": "±10%（事前声明）", "within_tolerance": false, "notes": "超容差；合成试验",
+       "recomputable": true, "missing_for_recompute": null}
+    ],
+    "attributions": [
+      {"metric": "RMSE(candidate-B)", "delta": "+60%", "attribution": "implementation",
+       "evidence": "method_b.py 使用一阶多项式（代码第 12 行），与论文 §2 声明的阶数不一致",
+       "follow_up": "改用二次拟合后重跑"}
+    ],
+    "verdict": "partially_reproduced",
+    "verdict_basis": "candidate-A 容差内；candidate-B 超容差且归因到实现差异"
+  },
+  "claims": [
+    {"claim_id": "k-01", "text": "论文声明 RMSE=0.031；本方复算 candidate-A 得 0.0312，相对偏差 0.6%，在事前 ±10% 容差内",
+     "kind": "inferred", "source_id": "demo-repro-001", "location": "metric_checks[0]",
+     "evidence": [{"paragraph_id": "§2", "quote": "RMSE 0.031"}]},
+    {"claim_id": "k-02", "text": "论文声明拟合阶数 degree=2；candidate-B 实现为一阶，复算 RMSE=0.0497 超容差 +60%，归因到实现差异",
+     "kind": "inferred", "source_id": "candidate-B", "location": "attributions[0]",
+     "evidence": [{"paragraph_id": "§2", "quote": "we adopt a second-order polynomial (degree=2)"}]},
+    {"claim_id": "k-03", "text": "论文报告 RMSE 0.031", "kind": "reported",
+     "source_id": "demo-repro-001", "location": "§2 Table 1",
+     "evidence": [{"paragraph_id": "§2", "quote": "RMSE 0.031"}]}
+  ],
+  "uncertainties": {
+    "unreported": ["论文未报告随机种子"],
+    "unverifiable": ["原始数据不可得，无法全量复现"],
+    "conflicts": [],
+    "human_review": [],
+    "summary": "合成试验仅验证候选方法与论文声明的一致性，非原作者复现。"
+  },
+  "changelog": [{"step": "step2", "change": "两候选均实际运行"}]
+}

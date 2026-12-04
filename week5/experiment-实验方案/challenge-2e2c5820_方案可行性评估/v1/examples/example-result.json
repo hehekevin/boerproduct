@@ -1,0 +1,67 @@
+{
+ "_note": "示意输出（合成，非正式答案）",
+ "case_id": "demo-2e2c5820",
+ "status": "answered",
+ "result": {
+  "severity_rubric": {
+   "levels": {
+    "critical": "动摇主结论",
+    "major": "局部可修正",
+    "minor": "表述/建议"
+   },
+   "declared_at": "step1"
+  },
+  "findings": [
+   {
+    "finding_id": "F01",
+    "aspect": "resource_verification",
+    "category": "insufficient_evidence",
+    "severity": "major",
+    "quote": "示意句子",
+    "location": "示例",
+    "evidence": "示例",
+    "revision_suggestion": "示例",
+    "status": "confirmed"
+   }
+  ],
+  "aspect_coverage": [
+   {
+    "aspect": "checklist_system",
+    "status": "checked_no_issue",
+    "count": 0
+   },
+   {
+    "aspect": "resource_verification",
+    "status": "checked_findings",
+    "count": 1
+   },
+   {
+    "aspect": "time_sample_estimate",
+    "status": "checked_no_issue",
+    "count": 0
+   },
+   {
+    "aspect": "risk_anomaly",
+    "status": "checked_no_issue",
+    "count": 0
+   },
+   {
+    "aspect": "ethics_safety",
+    "status": "checked_no_issue",
+    "count": 0
+   }
+  ],
+  "plan_report": "## 总体结论\n本案例完成五方面可行性评估，示例。\n\n## 逐面小结\n- checklist_system：已查。\n- resource_verification：示例问题。\n- time_sample_estimate：已查。\n- risk_anomaly：已查。\n- ethics_safety：已查。\n\n## 可行性结论\n示例。\n\n## 待确认项\n示例。",
+  "run_status": {
+   "state": "success",
+   "reason": null
+  },
+  "verdict": "partially_feasible",
+  "verdict_basis": "五方面全覆盖"
+ },
+ "claims": [],
+ "uncertainties": {
+  "summary": "示例"
+ },
+ "changelog": []
+}

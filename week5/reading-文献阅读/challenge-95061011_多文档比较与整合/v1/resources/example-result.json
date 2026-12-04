@@ -1,0 +1,71 @@
+{
+  "_comment": "示意输出（SYNTHETIC EXAMPLE，非正式答案，仅说明接口与覆盖密度预期）。",
+  "case_id": "EXAMPLE-CASE-001",
+  "status": "answered",
+  "result": {
+    "field_dictionary": [
+      {"field_id": "research_object", "definition": "研究对象/体系", "group": "对象", "unit_expectation": "文本", "aliases": {"体系": "research_object", "system": "research_object"}},
+      {"field_id": "material_system", "definition": "所用材料", "group": "对象", "unit_expectation": "文本", "aliases": {"吸附剂": "material_system"}},
+      {"field_id": "max_adsorption_capacity", "definition": "最大吸附量", "group": "指标", "unit_expectation": "mg/g", "aliases": {"qmax": "max_adsorption_capacity"}},
+      {"field_id": "evaluation_metric", "definition": "评价指标及口径", "group": "指标", "unit_expectation": "文本", "aliases": {}},
+      {"field_id": "main_finding", "definition": "主要结论", "group": "结论", "unit_expectation": "文本", "aliases": {}}
+    ],
+    "matrix": [
+      {"field_id": "research_object", "source_document_id": "DOC-A", "value": "甲基蓝染料废水", "units": "", "context": "实验室配水", "cell_status": "reported", "evidence": {"source_document_id": "DOC-A", "paragraph_id": "p02", "quote": "本文研究 MOF 对甲基蓝染料废水的吸附处理"}, "incomparable_reason": null},
+      {"field_id": "research_object", "source_document_id": "DOC-B", "value": "甲基蓝染料废水", "units": "", "context": "实验室配水", "cell_status": "reported", "evidence": {"source_document_id": "DOC-B", "paragraph_id": "p01", "quote": "考察颗粒活性炭对甲基蓝染料的吸附性能"}, "incomparable_reason": null},
+      {"field_id": "material_system", "source_document_id": "DOC-A", "value": "Fe3O4@MIL-100(Fe)", "units": "", "context": "自制 MOF", "cell_status": "reported", "evidence": {"source_document_id": "DOC-A", "paragraph_id": "p03", "quote": "采用自合成 Fe3O4@MIL-100(Fe) 作为吸附剂"}, "incomparable_reason": null},
+      {"field_id": "material_system", "source_document_id": "DOC-B", "value": "商用颗粒活性炭 GAC-40", "units": "", "context": "市购材料", "cell_status": "reported", "evidence": {"source_document_id": "DOC-B", "paragraph_id": "p02", "quote": "吸附剂为市售颗粒活性炭 GAC-40"}, "incomparable_reason": null},
+      {"field_id": "max_adsorption_capacity", "source_document_id": "DOC-A", "value": 312.5, "units": "mg/g", "context": "Langmuir 拟合 qmax，298 K", "cell_status": "reported", "evidence": {"source_document_id": "DOC-A", "paragraph_id": "p07", "quote": "Langmuir 模型拟合得最大吸附量为 312.5 mg/g"}, "incomparable_reason": null},
+      {"field_id": "max_adsorption_capacity", "source_document_id": "DOC-B", "value": 86.4, "units": "mg/g", "context": "Langmuir 拟合 qmax，298 K", "cell_status": "reported", "evidence": {"source_document_id": "DOC-B", "paragraph_id": "p06", "quote": "qmax 计算值为 86.4 mg/g"}, "incomparable_reason": null},
+      {"field_id": "evaluation_metric", "source_document_id": "DOC-A", "value": "Langmuir qmax", "units": "", "context": "等温线拟合", "cell_status": "reported", "evidence": {"source_document_id": "DOC-A", "paragraph_id": "p07", "quote": "由 Langmuir 等温线得到 qmax"}, "incomparable_reason": null},
+      {"field_id": "evaluation_metric", "source_document_id": "DOC-B", "value": "Langmuir qmax", "units": "", "context": "等温线拟合", "cell_status": "reported", "evidence": {"source_document_id": "DOC-B", "paragraph_id": "p06", "quote": "等温线数据用 Langmuir 方程拟合"}, "incomparable_reason": null},
+      {"field_id": "main_finding", "source_document_id": "DOC-A", "value": "MOF 吸附量远高于常规碳材料", "units": "", "context": "作者对比文献值", "cell_status": "reported", "evidence": {"source_document_id": "DOC-A", "paragraph_id": "p12", "quote": "其吸附容量显著高于常规多孔碳材料"}, "incomparable_reason": null},
+      {"field_id": "main_finding", "source_document_id": "DOC-B", "value": "GAC 吸附量随粒径减小而升高", "units": "", "context": "粒径实验", "cell_status": "reported", "evidence": {"source_document_id": "DOC-B", "paragraph_id": "p10", "quote": " smaller particle size exhibited higher uptake capacity "}, "incomparable_reason": null}
+    ],
+    "pairwise": [
+      {"pair": ["DOC-A", "DOC-B"], "dimension": "task", "verdict": "same", "note": "均为甲基蓝吸附去除研究", "evidence": [{"source_document_id": "DOC-A", "paragraph_id": "p02", "quote": "本文研究 MOF 对甲基蓝染料废水的吸附处理"}, {"source_document_id": "DOC-B", "paragraph_id": "p01", "quote": "考察颗粒活性炭对甲基蓝染料的吸附性能"}]},
+      {"pair": ["DOC-A", "DOC-B"], "dimension": "metric", "verdict": "same", "note": "同为 Langmuir qmax 口径", "evidence": [{"source_document_id": "DOC-A", "paragraph_id": "p07", "quote": "由 Langmuir 等温线得到 qmax"}, {"source_document_id": "DOC-B", "paragraph_id": "p06", "quote": "等温线数据用 Langmuir 方程拟合"}]},
+      {"pair": ["DOC-A", "DOC-B"], "dimension": "units", "verdict": "same", "note": "均为 mg/g", "evidence": [{"source_document_id": "DOC-A", "paragraph_id": "p07", "quote": "最大吸附量为 312.5 mg/g"}, {"source_document_id": "DOC-B", "paragraph_id": "p06", "quote": "qmax 计算值为 86.4 mg/g"}]},
+      {"pair": ["DOC-A", "DOC-B"], "dimension": "material", "verdict": "different", "note": "MOF vs 颗粒活性炭，材料体系不同", "evidence": [{"source_document_id": "DOC-A", "paragraph_id": "p03", "quote": "采用自合成 Fe3O4@MIL-100(Fe) 作为吸附剂"}, {"source_document_id": "DOC-B", "paragraph_id": "p02", "quote": "吸附剂为市售颗粒活性炭 GAC-40"}]},
+      {"pair": ["DOC-A", "DOC-B"], "dimension": "pollutant", "verdict": "same", "note": "同一污染物甲基蓝", "evidence": [{"source_document_id": "DOC-A", "paragraph_id": "p02", "quote": "对甲基蓝染料废水的吸附处理"}, {"source_document_id": "DOC-B", "paragraph_id": "p01", "quote": "对甲基蓝染料的吸附性能"}]},
+      {"pair": ["DOC-A", "DOC-B"], "dimension": "budget", "verdict": "not_judged", "note": "两篇均未报告成本/预算信息", "evidence": []}
+    ],
+    "comparability": {
+      "task": "一致（同一污染物吸附去除）",
+      "metric": "一致（Langmuir qmax）",
+      "units": "一致（mg/g）",
+      "material": "不一致（MOF vs GAC）",
+      "pollutant": "一致（甲基蓝）",
+      "budget": "均未报告",
+      "comparable_subset": ["DOC-A+DOC-B（qmax 数值口径一致，可在材料差异前提下做对照陈述）"],
+      "pooled": false
+    },
+    "synthesis": {
+      "consistent": ["两篇均以 Langmuir qmax 报告吸附量且单位一致"],
+      "partial": [],
+      "conflicts": [
+        {"what": "吸附量绝对值差异大（312.5 vs 86.4 mg/g）",
+         "docs": ["DOC-A@p07", "DOC-B@p06"],
+         "attribution": "材料体系不同导致容量差异，非口径冲突",
+         "attribution_dimension": "object",
+         "quotes": [
+           {"source_document_id": "DOC-A", "paragraph_id": "p07", "quote": "Langmuir 模型拟合得最大吸附量为 312.5 mg/g"},
+           {"source_document_id": "DOC-B", "paragraph_id": "p06", "quote": "qmax 计算值为 86.4 mg/g"}
+         ]}
+      ]
+    },
+    "coverage": {"cells": 10, "reported": 10, "not_reported": 0, "not_comparable": 0, "pairwise_records": 6, "conflicts": 1, "claims": 2}
+  },
+  "claims": [
+    {"claim_id": "CL-001", "text": "DOC-A 与 DOC-B 的 qmax 口径可比（同用 Langmuir、同为 mg/g）", "kind": "reported", "source_id": "cross-doc", "location": "DOC-A p07 / DOC-B p06", "evidence": [{"source_document_id": "DOC-A", "paragraph_id": "p07", "quote": "由 Langmuir 等温线得到 qmax"}, {"source_document_id": "DOC-B", "paragraph_id": "p06", "quote": "等温线数据用 Langmuir 方程拟合"}]},
+    {"claim_id": "CL-002", "text": "两文吸附量差异归因于材料体系不同（MOF vs GAC），非指标口径冲突", "kind": "inferred", "source_id": "cross-doc", "location": "DOC-A p03/p07 / DOC-B p02/p06", "evidence": [{"source_document_id": "DOC-A", "paragraph_id": "p03", "quote": "采用自合成 Fe3O4@MIL-100(Fe) 作为吸附剂"}, {"source_document_id": "DOC-B", "paragraph_id": "p02", "quote": "吸附剂为市售颗粒活性炭 GAC-40"}]}
+  ],
+  "uncertainties": {
+    "unreported": ["DOC-A 与 DOC-B 均未报告成本/预算信息（budget 维度 not_judged）"],
+    "unverifiable": [],
+    "conflicts": ["吸附量差异已归因到材料体系（object）"],
+    "human_review": [],
+    "summary": "示例数据为合成内容，仅演示接口；实际运行以真实语料为准。"
+  },
+  "changelog": ["v1 示例初版"]
+}

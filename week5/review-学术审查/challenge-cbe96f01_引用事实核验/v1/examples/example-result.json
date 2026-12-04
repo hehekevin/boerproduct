@@ -1,0 +1,399 @@
+{
+ "_note": "示意输出（synthetic，非正式答案）：对应 examples/example-case.json 的合成案例（虚构论文），用于演示接口与完整使用流程，不冒充正式案例结果。",
+ "case_id": "demo-citesup-001",
+ "status": "answered",
+ "result": {
+  "material_gaps": [
+   "参考文献 [4] 全文未获取，引用支持性无法核对（C03 已标 cannot_determine）"
+  ],
+  "environment": {
+   "python_version": "3.13.x",
+   "packages": "stdlib-only",
+   "seed": null,
+   "hardware_note": "本地自测环境"
+  },
+  "manuscript_overview": {
+   "title": "社区老年人群血清维生素D水平与跌倒风险的关系研究（虚构示例稿）",
+   "sections": [
+    {
+     "section_id": "S1",
+     "name": "摘要",
+     "source_ref": "manuscript.sections[0]"
+    },
+    {
+     "section_id": "S2",
+     "name": "引言",
+     "source_ref": "manuscript.sections[1]"
+    },
+    {
+     "section_id": "S3",
+     "name": "方法",
+     "source_ref": "manuscript.sections[2]"
+    },
+    {
+     "section_id": "S4",
+     "name": "结果",
+     "source_ref": "manuscript.sections[3]"
+    },
+    {
+     "section_id": "S5",
+     "name": "讨论",
+     "source_ref": "manuscript.sections[4]"
+    }
+   ],
+   "reference_count": 4
+  },
+  "citation_scan": {
+   "candidate_sentences": [
+    {
+     "section_id": "S2",
+     "section_name": "引言",
+     "source_ref": "manuscript.sections[1]",
+     "sentence_index": 1,
+     "location": "S2 引言 第 1 句",
+     "quote": "既往研究提示维生素D缺乏与下肢肌力下降相关 [1]。",
+     "markers": [
+      "[1]"
+     ]
+    },
+    {
+     "section_id": "S2",
+     "section_name": "引言",
+     "source_ref": "manuscript.sections[1]",
+     "sentence_index": 2,
+     "location": "S2 引言 第 2 句",
+     "quote": "[2] 报告补充维生素D可使跌倒风险降低约 20%。",
+     "markers": [
+      "[2]"
+     ]
+    },
+    {
+     "section_id": "S2",
+     "section_name": "引言",
+     "source_ref": "manuscript.sections[1]",
+     "sentence_index": 3,
+     "location": "S2 引言 第 3 句",
+     "quote": "另有试验证实补充可显著降低跌倒率 [4]。",
+     "markers": [
+      "[4]"
+     ]
+    },
+    {
+     "section_id": "S2",
+     "section_name": "引言",
+     "source_ref": "manuscript.sections[1]",
+     "sentence_index": 4,
+     "location": "S2 引言 第 4 句",
+     "quote": "近期 [9] 也支持这一结论。",
+     "markers": [
+      "[9]"
+     ]
+    },
+    {
+     "section_id": "S5",
+     "section_name": "讨论",
+     "source_ref": "manuscript.sections[4]",
+     "sentence_index": 2,
+     "location": "S5 讨论 第 2 句",
+     "quote": "[2] 的结果支持这一结论。",
+     "markers": [
+      "[2]"
+     ]
+    }
+   ],
+   "candidate_count": 5,
+   "markers_in_text": [
+    "[1]",
+    "[2]",
+    "[4]",
+    "[9]"
+   ],
+   "reference_ids": [
+    "[1]",
+    "[2]",
+    "[3]",
+    "[4]"
+   ],
+   "unknown_markers": [
+    "[9]"
+   ],
+   "uncited_refs": [
+    "[3]"
+   ],
+   "scan_note": "机械提取带引用标号的结论句候选与引用标记底账；candidate_sentences 供 Agent 逐条判定入 citation_checks；unknown_markers 为正文有、参考文献表无的标记。"
+  },
+  "steps": [
+   {
+    "step": "step0",
+    "action": "落骨架",
+    "command": "python3 /skills/weekly-skill/scripts/build_skeleton.py --case /input/case.json --input-root /input --out /app/output/result.json --work-dir /app/work",
+    "output_ref": "/app/output/result.json",
+    "status": "done"
+   },
+   {
+    "step": "step1",
+    "action": "提取带引用结论句并逐条四档判定",
+    "command": "python3 /skills/weekly-skill/scripts/citation_scan.py --result /app/output/result.json --case /input/case.json --emit-into 后 Agent 逐条写入 citation_checks",
+    "output_ref": "result.citation_checks",
+    "status": "done"
+   },
+   {
+    "step": "step2",
+    "action": "双自检与交付",
+    "command": "python3 /skills/weekly-skill/scripts/verify_check.py --result /app/output/result.json --case /input/case.json --out /app/work/verify_check.json --emit-into && python3 /skills/weekly-skill/scripts/schema_guard.py --result /app/output/result.json --case /input/case.json --out /app/work/schema_guard.json",
+    "output_ref": "/app/work/schema_guard.json",
+    "status": "done"
+   }
+  ],
+  "run_status": {
+   "state": "success",
+   "reason": null,
+   "manual_takeover": []
+  },
+  "verdict": "audited",
+  "verdict_basis": "六方面全覆盖，共6处问题",
+  "gain_evidence": {
+   "available": false,
+   "reason": "极简单点策略：单一引用支持判定方向，增益层在预算 50% 跳过"
+  },
+  "efficiency": {
+   "checker_runs": 4,
+   "reproduce": "python3 /skills/weekly-skill/scripts/verify_check.py --result /app/output/result.json --case /input/case.json"
+  },
+  "findings": [
+   {
+    "finding_id": "F01",
+    "aspect": "citation_support",
+    "category": "insufficient_evidence",
+    "severity": "major",
+    "quote": "[2] 报告补充维生素D可使跌倒风险降低约 20%",
+    "location": "S2 引言 第2句",
+    "evidence": "Dupont(2020)荟萃分析强调证据主要来自缺乏人群，对充足人群无额外获益，正文未带此限定",
+    "revision_suggestion": "补充[2]的证据适用人群限定",
+    "status": "confirmed"
+   },
+   {
+    "finding_id": "F02",
+    "aspect": "numeric_stat_consistency",
+    "category": "fact_error",
+    "severity": "critical",
+    "quote": "共纳入受试者 48 名",
+    "location": "S1 摘要",
+    "evidence": "摘要写48名、方法写36名，样本量前后矛盾",
+    "revision_suggestion": "统一摘要与方法的样本量",
+    "status": "confirmed"
+   },
+   {
+    "finding_id": "F03",
+    "aspect": "numeric_stat_consistency",
+    "category": "fact_error",
+    "severity": "major",
+    "quote": "p<0.01",
+    "location": "S1 摘要",
+    "evidence": "摘要写p<0.01、结果写p=0.04，p值表述不一致",
+    "revision_suggestion": "统一p值精确报告口径",
+    "status": "confirmed"
+   },
+   {
+    "finding_id": "F04",
+    "aspect": "citation_support",
+    "category": "fact_error",
+    "severity": "critical",
+    "quote": "近期 [9] 也支持这一结论",
+    "location": "S2 引言 末句",
+    "evidence": "参考文献表仅4条，[9]引文编号越界不存在",
+    "revision_suggestion": "修正引文编号或补充对应文献",
+    "status": "confirmed"
+   },
+   {
+    "finding_id": "F05",
+    "aspect": "argument_chain",
+    "category": "insufficient_evidence",
+    "severity": "major",
+    "quote": "据此建议所有老年人常规补充维生素D",
+    "location": "S1 摘要 末句",
+    "evidence": "由48人观察性研究直接推广到全体老年人常规补充，结论外推超出数据范围",
+    "revision_suggestion": "限定结论适用范围，改为探索性建议",
+    "status": "confirmed"
+   },
+   {
+    "finding_id": "F06",
+    "aspect": "integrity_norms",
+    "category": "norm_issue",
+    "severity": "minor",
+    "quote": "本研究经社区伦理委员会审查",
+    "location": "S3 方法",
+    "evidence": "涉及人的研究伦理审批，未给批件编号",
+    "revision_suggestion": "补充伦理批件编号",
+    "status": "confirmed"
+   }
+  ],
+  "aspect_coverage": [
+   {
+    "aspect": "citation_support",
+    "status": "checked_findings",
+    "count": 2
+   },
+   {
+    "aspect": "fact_source_reliability",
+    "status": "checked_no_issue",
+    "count": 0
+   },
+   {
+    "aspect": "evidence_location",
+    "status": "checked_findings",
+    "count": 6
+   },
+   {
+    "aspect": "numeric_stat_consistency",
+    "status": "checked_findings",
+    "count": 2
+   },
+   {
+    "aspect": "argument_chain",
+    "status": "checked_findings",
+    "count": 1
+   },
+   {
+    "aspect": "integrity_norms",
+    "status": "checked_findings",
+    "count": 1
+   }
+  ],
+  "review_report": "## 总体结论\n本文考察血清维生素D水平与老年人跌倒风险的关系，存在几处需修订的问题：样本量前后矛盾（48 vs 36）、引用编号越界（[9]不存在）、引用证据被过度外推、结论超出数据范围。\n\n## 六方面小结\n- 引用支持：正文引用[2]未带其适用人群限定，[9]引用越界，共2处问题。\n- 事实来源可靠性：材料内事实均来自稿件自述，无外部来源可核，标已查无异常。\n- 证据定位：6条finding均带逐字quote与章节定位，可回证。\n- 数值统计一致性：样本量48/36矛盾、p值表述不一致，共2处问题。\n- 论证链：由48人观察性研究推广到全体老年人，结论外推超出数据。\n- 学术规范：伦理审查未给批件编号。\n\n## 主要问题清单\n共6处问题（critical 2 / major 3 / minor 1），详见findings逐条。\n\n## 待复核项\n样本量正确值、[9]引文对应文献、伦理批件编号需作者确认。",
+  "severity_rubric": {
+   "levels": {
+    "critical": "动摇核心结论",
+    "major": "局部问题可修正",
+    "minor": "表述/建议"
+   },
+   "declared_at": "step1"
+  }
+ },
+ "claims": [
+  {
+   "claim_id": "c-01",
+   "text": "C01 引用支持：[2] 证据边界（仅缺乏人群获益）与本文普遍论断冲突，属部分支持+过度推断",
+   "kind": "reported",
+   "source_id": "C01",
+   "location": "citation_checks[0]",
+   "evidence": [
+    {
+     "paragraph_id": "manuscript.sections[1].text",
+     "quote": "[2] 报告补充维生素D可使跌倒风险降低约 20%。"
+    },
+    {
+     "paragraph_id": "manuscript.references[1].text",
+     "quote": "Dupont（2020）的荟萃分析显示补充维生素D使跌倒风险降低约 20%，但强调证据主要来自维生素D缺乏人群，对充足人群无额外获益。"
+    }
+   ]
+  },
+  {
+   "claim_id": "c-02",
+   "text": "C02 引用支持：[1] 与本文论断一致（完整支持）",
+   "kind": "reported",
+   "source_id": "C02",
+   "location": "citation_checks[1]",
+   "evidence": [
+    {
+     "paragraph_id": "manuscript.sections[1].text",
+     "quote": "既往研究提示维生素D缺乏与下肢肌力下降相关 [1]。"
+    }
+   ]
+  },
+  {
+   "claim_id": "c-03",
+   "text": "C03 引用支持：[4] 全文未获取，标无法判定（cannot_determine）",
+   "kind": "reported",
+   "source_id": "C03",
+   "location": "citation_checks[2]",
+   "evidence": [
+    {
+     "paragraph_id": "manuscript.sections[1].text",
+     "quote": "另有试验证实补充可显著降低跌倒率 [4]。"
+    }
+   ]
+  }
+ ],
+ "uncertainties": {
+  "unreported": [],
+  "unverifiable": [
+   "参考文献 [4] 全文未获取，引用支持性无法判定（C03）"
+  ],
+  "conflicts": [],
+  "human_review": [
+   "C03 待获取 [4] 全文后人工复核引用支持性"
+  ],
+  "summary": "1 条无法判定（引用 [4] 全文缺失）已如实登记，未凭空补结论"
+ },
+ "changelog": [
+  {
+   "step": "step0",
+   "change": "build_skeleton 落骨架"
+  },
+  {
+   "step": "step1",
+   "change": "citation_scan 提取 5 条候选，Agent 逐条判定 4 条（另 1 条 [9] 为编造引用标记不入引用支持判定）"
+  },
+  {
+   "step": "step2",
+   "change": "verify_check + schema_guard 双自检 PASS 后交付"
+  }
+ ],
+ "self_check": [
+  {
+   "item": "enums",
+   "template_value": "support_state/status/run_status.state/verdict 枚举合法",
+   "applied": true,
+   "match": true
+  },
+  {
+   "item": "quote_backed",
+   "template_value": "each quote blank-normalized substring of manuscript text + location non-empty",
+   "applied": true,
+   "match": true
+  },
+  {
+   "item": "cannot_determine_honest",
+   "template_value": "cannot_determine ⇔ source_accessible=false 不冒充已核对",
+   "applied": true,
+   "match": true
+  },
+  {
+   "item": "cite_markers_backed",
+   "template_value": "cite_markers 均回证参考文献表（不越界）",
+   "applied": true,
+   "match": true
+  },
+  {
+   "item": "over_inference_consistent",
+   "template_value": "over_inference=true ⇒ partially/unsupported",
+   "applied": true,
+   "match": true
+  },
+  {
+   "item": "contract_fields",
+   "template_value": "output_contract 全字段齐备",
+   "applied": true,
+   "match": true
+  },
+  {
+   "item": "verify_check",
+   "verdict": "FAIL",
+   "problems": 1
+  },
+  {
+   "item": "verify_check",
+   "verdict": "PASS",
+   "problems": 0
+  }
+ ],
+ "validator_verdict": "PASS",
+ "gates": [
+  {
+   "gate": "case_contract",
+   "state": "enforced",
+   "note": ""
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "group": "group",
+ "subject": "subject",
+ "replicate": "replicate",
+ "value": "value",
+ "scale": "linear",
+ "error_type": "sd",
+ "paired": false,
+ "groups": [
+  "A",
+  "B"
+ ]
+}

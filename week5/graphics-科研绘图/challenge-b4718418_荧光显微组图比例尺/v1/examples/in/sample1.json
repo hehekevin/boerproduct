@@ -1,0 +1,12 @@
+{
+ "physical_size_x": 0.1,
+ "physical_size_y": 0.1,
+ "size_unit": "µm",
+ "bit_depth": 16,
+ "channels": [
+  "DAPI",
+  "GFP"
+ ],
+ "width": 1024,
+ "height": 1024
+}

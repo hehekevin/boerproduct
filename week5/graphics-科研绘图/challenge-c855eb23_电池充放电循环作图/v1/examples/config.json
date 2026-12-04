@@ -1,0 +1,8 @@
+{
+ "title": "充放电与循环性能",
+ "active_mass": 10,
+ "mass_unit": "mg",
+ "capacity_type": "discharge",
+ "retention_basis": "first_cycle",
+ "ce_definition": "discharge/charge"
+}

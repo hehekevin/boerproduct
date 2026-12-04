@@ -1,0 +1,22 @@
+{
+ "verdict": "PASS",
+ "problems": [],
+ "checks": {
+  "series": [
+   "Series-A"
+  ],
+  "y_axis_type": "log",
+  "calibration": {
+   "x": [
+    0,
+    100
+   ],
+   "y": [
+    0.1,
+    10
+   ]
+  },
+  "points_extracted": 3,
+  "svg_is_vector": true
+ }
+}

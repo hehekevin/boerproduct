@@ -1,0 +1,6 @@
+group,subject,replicate,value
+A,S1,1,1.1
+A,S1,2,1.2
+A,S2,1,1.4
+B,S1,1,2.0
+B,S2,1,2.2

@@ -1,0 +1,31 @@
+{
+ "all_pass": true,
+ "checks": [
+  {
+   "item": "file_exists",
+   "required": true,
+   "measured": true,
+   "pass": true
+  },
+  {
+   "item": "file_size",
+   "required": 5000000,
+   "measured": 61895,
+   "pass": true
+  },
+  {
+   "item": "format",
+   "required": "png",
+   "measured": "detected",
+   "pass": true
+  },
+  {
+   "item": "dpi",
+   "required": 300,
+   "measured": 300,
+   "pass": true
+  }
+ ],
+ "file_name": "figure.png",
+ "format": "png"
+}

@@ -1,0 +1,17 @@
+{
+ "samples": [
+  "sample1",
+  "sample2"
+ ],
+ "channels": [
+  "DAPI",
+  "GFP",
+  "Merge"
+ ],
+ "display_range": {
+  "DAPI": [
+   0,
+   65535
+  ]
+ }
+}

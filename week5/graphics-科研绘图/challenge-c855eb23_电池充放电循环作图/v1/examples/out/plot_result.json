@@ -1,0 +1,17 @@
+{
+ "verdict": "PASS",
+ "problems": [],
+ "checks": {
+  "columns_identified": {
+   "cycle": 0,
+   "step": 1,
+   "voltage": 2,
+   "current": 3,
+   "capacity": 4
+  },
+  "cycles_parsed": 2,
+  "mass_unit": "mg",
+  "capacity_type": "discharge"
+ },
+ "figure": "examples/out\\figure.svg"
+}

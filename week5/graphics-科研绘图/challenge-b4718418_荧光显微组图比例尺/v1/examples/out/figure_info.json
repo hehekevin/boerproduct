@@ -1,0 +1,23 @@
+{
+ "verdict": "PASS",
+ "problems": [],
+ "checks": {
+  "samples": 2,
+  "channels": [
+   "DAPI",
+   "GFP",
+   "Merge"
+  ],
+  "physical_size_um": 0.1,
+  "bit_depth": 16,
+  "scale_bar_pixels": 100.0,
+  "scale_bar_label": "10 µm",
+  "display_range": {
+   "DAPI": [
+    0,
+    65535
+   ]
+  },
+  "tiffs_found": 1
+ }
+}

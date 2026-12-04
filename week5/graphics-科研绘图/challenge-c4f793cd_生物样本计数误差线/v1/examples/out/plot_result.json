@@ -1,0 +1,32 @@
+{
+ "verdict": "PASS",
+ "problems": [],
+ "checks": {
+  "groups": 2,
+  "scale": "linear",
+  "error_type": "sd",
+  "paired": false
+ },
+ "groups": [
+  {
+   "label": "A",
+   "n": 2,
+   "mean": 1.275,
+   "error": 0.1767766952966369,
+   "points": [
+    1.15,
+    1.4
+   ]
+  },
+  {
+   "label": "B",
+   "n": 2,
+   "mean": 2.1,
+   "error": 0.14142135623730964,
+   "points": [
+    2.0,
+    2.2
+   ]
+  }
+ ]
+}

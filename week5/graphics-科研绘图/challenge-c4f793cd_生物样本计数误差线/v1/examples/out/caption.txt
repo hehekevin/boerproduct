@@ -1,0 +1,1 @@
+Fig. Statistics summary (scale=linear, error=sd). A: n=2, mean=1.275, SD=0.1768; B: n=2, mean=2.1, SD=0.1414

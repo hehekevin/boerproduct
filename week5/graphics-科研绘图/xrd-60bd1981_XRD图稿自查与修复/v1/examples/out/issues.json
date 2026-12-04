@@ -1,0 +1,34 @@
+{
+ "verdict": "PASS",
+ "problems": [],
+ "fixes": [
+  {
+   "element": "text",
+   "value": "20.5",
+   "check": "peak_label",
+   "status": "inspected"
+  }
+ ],
+ "checks": {
+  "path_conservation": "enforced",
+  "orig_paths": 1,
+  "fixed_paths": 1,
+  "png_exported": true
+ },
+ "data_expected": {
+  "samples": [
+   "Sample-A",
+   "Sample-B"
+  ],
+  "peaks": [
+   "20.5",
+   "30.1"
+  ],
+  "cards": [
+   "PDF#00-001"
+  ],
+  "legend": {
+   "Sample-A": "#ff0000"
+  }
+ }
+}

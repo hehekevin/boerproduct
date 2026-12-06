@@ -1,0 +1,19 @@
+{
+ "_note": "合成示意输入（虚构）",
+ "case_id": "demo-f2630d48",
+ "output_contract": [
+  "case_id",
+  "status",
+  "delivered_figure",
+  "labels",
+  "target_lang",
+  "change_note",
+  "compliance_checks",
+  "exceptions"
+ ],
+ "target_language": "en",
+ "labels": [
+  {"label_id": "L1", "correct_text": "Phosphorylation", "lang": "en"},
+  {"label_id": "L2", "correct_text": "μmol/L", "lang": "en"}
+ ]
+}

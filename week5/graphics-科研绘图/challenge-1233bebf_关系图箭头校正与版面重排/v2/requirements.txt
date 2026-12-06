@@ -1,0 +1,3 @@
+# 关系图箭头校正与版面重排（G02）依赖声明
+# fix_relations.py / audit_relations.py 仅用 Python 标准库，无第三方依赖。
+# 本文件说明沙箱环境需求（按 Harbor 约定），无 pip 安装项。

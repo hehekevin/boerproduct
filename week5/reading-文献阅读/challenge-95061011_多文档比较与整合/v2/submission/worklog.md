@@ -1,0 +1,8 @@
+- 输入研读：读 task.md（challenge-95061011）全文与接口说明（comparison-workorder + 七字段 + 六维可比性 + 不池化 + Harbor 运行契约 64 请求/900s）。
+- 读我方 v1/r3（best 69.67）与 grok（dafeiyu，best 79）双方方案；grok 只读、不改其文件。
+- 逐题 diagnose：我方 r3 强在"查得回"（逐格 matrix + pairwise 双逐字引文 + 六维可比性 + coverage 统计 + check_result 8 类校验），但缺确定性引擎，矩阵/可比/冲突候选全靠模型手写，费预算且不"真实运行"。
+- grok 强在"脚本先行"（compare_matrix.py 的 matrix/comparable/conflicts 三子命令 0 请求），但 conflict 只做朴素"提高 vs 降低"正则、无 paragraph_id/逐字 quote，做不到"查得回"；且无 gain 闭环。
+- v2 设计动作：融合 grok 确定性引擎 + 我方查得回 schema + 补 gain 闭环。新增 compare_engine.py（--matrix 补缺格/--comparable 六维判定/--conflicts 方向冲突归因候选，恒 0 请求，异常降级 exit 0）；保留 check_result.py（r3 全部 8 类校验）；新增 gain_probe.py（正常 vs 退化双跑 + 五类污染反例：漏格/缺 evidence/单文档引文/混池/同文档冲突）。
+- SKILL.md 重写为脚本先行五步（Step4 三子命令 + Step4.5 增益），协议 6 条置顶，诚实声明引擎归因是候选、模型裁决不可核时保留 unattributable。
+- 资源复用：field_dictionary.json / example-workorder.json / example-result.json 沿用 r3（接口一致）。
+- 提交：attempt 待回填，额度 used5=3→4（submit 返回为准）。

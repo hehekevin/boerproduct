@@ -1,0 +1,31 @@
+{
+  "case_id": "demo-case",
+  "status": "partial",
+  "result": {
+    "formulas": [
+      {"formula_id": "f1", "latex": "\\eta = \\frac{P_{out}}{P_{in}} \\times 100 \\%",
+       "conversion": "full", "ambiguity_notes": null}
+    ],
+    "variables": [
+      {"symbol": "η", "latex": "\\eta", "definition": "效率", "units": "%",
+       "range": "0–100", "first_defined_at": "§p03", "provenance": "原文定义"},
+      {"symbol": "P", "latex": "P", "definition": "功率", "units": "W",
+       "range": null, "first_defined_at": "§p03", "provenance": "上下文推断"}
+    ],
+    "derivations": [],
+    "verification": [
+      {"formula_id": "f1", "inputs": [{"symbol": "P_out", "value": 1.42, "units": "W", "source": "§p03"},
+        {"symbol": "P_in", "value": 3.18, "units": "W", "source": "§p03"}],
+       "expected": 44.65, "computed": 44.65, "within_tolerance": true,
+       "status": "verified", "missing": [], "notes": "示意示例，非正式案例结果"}
+    ],
+    "coverage": {"formulas_total": 1, "converted_full": 1, "variables_defined": 2,
+                 "derivation_steps": 0, "verified": 1, "not_recomputable": false}
+  },
+  "claims": [{"claim_id": "k-01", "text": "效率公式 η = P_out/P_in × 100% 已还原并核验",
+              "kind": "reported", "source_id": "demo", "location": "examples/demo-formulas.xml.txt",
+              "evidence": [{"paragraph_id": "p03", "quote": "The efficiency is η = P_out/P_in × 100%"}]}],
+  "uncertainties": {"unreported": [], "unverifiable": [], "conflicts": [],
+                    "human_review": [], "summary": "示意示例（合成输入），非正式案例答案"},
+  "changelog": [{"step": "demo", "change": "生成示意示例"}]
+}

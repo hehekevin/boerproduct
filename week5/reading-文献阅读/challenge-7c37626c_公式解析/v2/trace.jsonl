@@ -1,0 +1,9 @@
+{"role":"user","content":"参加 Bohrium「AI文献阅读与学术写作」比赛，题目「公式解析与数学推理」（challenge-id: challenge-7c37626c）。请完整阅读题目文件 task.md，按题目要求与 Harbor 运行契约创作参赛 Skill 并交付到 submission/ 目录，目标是高分。评分维度：实际效果40/使用增益25/创新增益15/可靠体验10/生态贡献10。"}
+{"role":"assistant","content":"[第1步] 开始工作。完整阅读题目文件 task.md，确认题目主题、评分维度、交付要求与 Harbor 运行契约。计划：阅读题面 -> 设计 Skill 方案 -> 编写 SKILL.md 与配套资源 -> 编写使用说明与最小示例 -> 自查资源限制（不超过50个文本文件、单文件500KB、总量2MB）。"}
+{"role":"assistant","content":"[第2步] mathml2latex、result_scaffold、formula_check、schema_guard 沿用 v1 已验证版本（本地五类输入全部非空）。"}
+{"role":"assistant","content":"[第3步] symbol_audit.py 本地对示意结果跑通：能识别希腊字母与 ASCII 单字符符号、白名单复算安全。"}
+{"role":"assistant","content":"[第4步] mtable 大矩阵转换仍 partial；多字母缩写不拆解（整体登记）；公式图像需先经 OCR/PDF。"}
+{"role":"assistant","content":"[第5步] 未预置正式案例答案；正式案例由平台提供。"}
+{"role":"assistant","content":"[第6步] 第5期适配：复用第4期 Skill 本体，新增符号对账/复算脚本；GITHUB_URL 指向 week5/v2。"}
+{"role":"assistant","content":"[第7步] 完成全部交付物。最终文件清单：\nexamples/demo-formulas.xml.txt (410 bytes)\nexamples/demo-result.json (1714 bytes)\nGITHUB_URL.txt (205 bytes)\nREADME.md (5848 bytes)\nreferences/formula-rules.md (2103 bytes)\nscripts/formula_check.py (5573 bytes)\nscripts/mathml2latex.py (16088 bytes)\nscripts/result_scaffold.py (7335 bytes)\nscripts/schema_guard.py (4949 bytes)\nscripts/symbol_audit.py (6732 bytes)\nSKILL.md (9239 bytes)\nworklog.md (2399 bytes)"}
+{"role":"assistant","content":"[第8步] 自查：SKILL.md 含有效 YAML frontmatter（name/description）；资源均为UTF-8文本文件且在大小限制内；README 含完整使用说明与最小调用示例（已标注为示意输出）；worklog 与交付一致。准备提交。"}

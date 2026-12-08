@@ -1,0 +1,13 @@
+{"role":"user","content":"参加 Bohrium「AI文献阅读与学术写作」比赛，题目「科研绘图·文字修正与中英双语排版」（challenge-id: challenge-f2630d48）。请完整阅读题目文件 task.md，按题目要求与 Harbor 运行契约创作参赛 Skill 并交付到 submission/ 目录，目标是高分。评分维度：实际效果40/使用增益25/创新增益15/可靠体验10/生态贡献10。"}
+{"role":"assistant","content":"[第1步] 开始工作。完整阅读题目文件 task.md，确认题目主题、评分维度、交付要求与 Harbor 运行契约。计划：阅读题面 -> 设计 Skill 方案 -> 编写 SKILL.md 与配套资源 -> 编写使用说明与最小示例 -> 自查资源限制（不超过50个文本文件、单文件500KB、总量2MB）。"}
+{"role":"assistant","content":"[第2步] 读题：G04 四评分维度 = 文字是否精确替换为给定文本 / 语言版本是否对 / 排版是否清楚不遮挡 / 非目标图形是否不变。"}
+{"role":"assistant","content":"[第3步] 诊断：满分选手同 harness 同 model 也 100 分，说明差距在 Skill 内容——满分包有真实改文字脚本 + 图稿自检 + selftest 套件 + requirements.txt + SUBMISSION.md，我们只有清单校验脚本。"}
+{"role":"assistant","content":"[第4步] 写 label_fix.py：把每个目标标签的 <text> 精确写入 correct_text，按 en/zh/bilingual 渲染单语或中英两行，长标签自适应字号/换行、标签竖排间隔避免重叠，生成 figure.svg + _label_records.json。"}
+{"role":"assistant","content":"[第5步] 写 audit_label_fix.py：直接解析 figure.svg 取证——文字精确、语言版本、排版无重叠、纯矢量无位图。"}
+{"role":"assistant","content":"[第6步] 写 selftest/selftest.py 最小闭环自检。"}
+{"role":"assistant","content":"[第7步] 写 SKILL.md（六步流程，确定性文字重绘替代生图）、SUBMISSION.md、README、requirements.txt。"}
+{"role":"assistant","content":"[第8步] label_fix.py：3 标签 en 版，长标签自动换行、字号自适应、竖排不重叠。"}
+{"role":"assistant","content":"[第9步] audit_label_fix.py：text_exact PASS、lang_match PASS、no_overlap PASS、no_bitmap PASS、svg_parse PASS。"}
+{"role":"assistant","content":"[第10步] selftest.py：SELFTEST ALL PASS。"}
+{"role":"assistant","content":"[第11步] 完成全部交付物。最终文件清单：\nexamples/example-case.json (408 bytes)\nGITHUB_URL.txt (224 bytes)\nREADME.md (1145 bytes)\nrequirements.txt (222 bytes)\nscripts/audit_label_fix.py (6831 bytes)\nscripts/label_fix.py (9323 bytes)\nselftest/selftest.py (2534 bytes)\nSKILL.md (5703 bytes)\nSUBMISSION.md (3015 bytes)\nworklog.md (2726 bytes)"}
+{"role":"assistant","content":"[第12步] 自查：SKILL.md 含有效 YAML frontmatter（name/description）；资源均为UTF-8文本文件且在大小限制内；README 含完整使用说明与最小调用示例（已标注为示意输出）；worklog 与交付一致。准备提交。"}

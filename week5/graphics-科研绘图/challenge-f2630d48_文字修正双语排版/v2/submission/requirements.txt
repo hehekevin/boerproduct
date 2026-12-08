@@ -1,0 +1,3 @@
+# 文字修正与中英双语排版（G04）依赖声明
+# label_fix.py / audit_label_fix.py 仅用 Python 标准库，无第三方依赖。
+# 本文件说明沙箱环境需求（按 Harbor 约定），无 pip 安装项。

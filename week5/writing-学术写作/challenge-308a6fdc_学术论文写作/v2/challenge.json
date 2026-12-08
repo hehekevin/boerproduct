@@ -1,0 +1,13 @@
+{
+ "id": "challenge-308a6fdc",
+ "title": "写作01｜学术论文写作",
+ "scoring": "human_review_only",
+ "datasets": 0,
+ "track": [
+  "product-arena",
+  "skills",
+  "harbor",
+  "writing",
+  "writing-01"
+ ]
+}

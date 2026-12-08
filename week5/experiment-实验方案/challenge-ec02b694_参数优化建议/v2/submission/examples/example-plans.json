@@ -1,0 +1,44 @@
+{
+  "_note": "合成候选方案示例（非正式答案）：3 个版本化候选方案，设备/材料/成本均为虚构，仅演示 plan_compare.py 接口与比较口径。",
+  "plans": [
+    {
+      "plan_id": "A", "goal": "催化微反应器参数优化（低风险基线）",
+      "parameters": [
+        {"name": "反应温度", "current": 150, "range": [120, 175], "unit": "℃"},
+        {"name": "催化剂浓度", "current": 15, "range": [5, 25], "unit": "mmol/L"},
+        {"name": "采样间隔", "current": 30, "range": [10, 60], "unit": "min"}
+      ],
+      "constraints": [
+        {"cid": "C-01", "params": ["反应温度"], "expression": "反应温度 <= 175", "source": "PEEK 耐温 175℃"}
+      ],
+      "cost_tradeoff": {"machine_hours": "2h/次", "consumables": "100元/次", "sample_count": 4, "throughput": "4次×2h=8h", "one_time_vs_per_run": "机时/耗材均按次"},
+      "response_metric": {"definition": "催化转化率", "unit": "%", "measurement": "HPLC"}
+    },
+    {
+      "plan_id": "B", "goal": "催化微反应器参数优化（高转化率激进）",
+      "parameters": [
+        {"name": "反应温度", "current": 168, "range": [120, 175], "unit": "℃"},
+        {"name": "催化剂浓度", "current": 22, "range": [5, 25], "unit": "mmol/L"},
+        {"name": "采样间隔", "current": 15, "range": [10, 60], "unit": "min"}
+      ],
+      "constraints": [
+        {"cid": "C-01", "params": ["反应温度"], "expression": "反应温度 <= 175", "source": "PEEK 耐温 175℃"}
+      ],
+      "cost_tradeoff": {"machine_hours": "3h/次", "consumables": "140元/次", "sample_count": 6, "throughput": "6次×3h=18h", "one_time_vs_per_run": "机时/耗材均按次"},
+      "response_metric": {"definition": "催化转化率", "unit": "%", "measurement": "HPLC"}
+    },
+    {
+      "plan_id": "C", "goal": "催化微反应器参数优化（省成本经济）",
+      "parameters": [
+        {"name": "反应温度", "current": 140, "range": [120, 175], "unit": "℃"},
+        {"name": "催化剂浓度", "current": 10, "range": [5, 25], "unit": "mmol/L"},
+        {"name": "采样间隔", "current": 40, "range": [10, 60], "unit": "min"}
+      ],
+      "constraints": [
+        {"cid": "C-01", "params": ["反应温度"], "expression": "反应温度 <= 175", "source": "PEEK 耐温 175℃"}
+      ],
+      "cost_tradeoff": {"machine_hours": "1.5h/次", "consumables": "80元/次", "sample_count": 3, "throughput": "3次×1.5h=4.5h", "one_time_vs_per_run": "机时/耗材均按次"},
+      "response_metric": {"definition": "催化转化率", "unit": "%", "measurement": "HPLC"}
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+- 输入研读：读 task.md（challenge-ec02b694）全文与接口说明。第 5 期 special 明确「Concrete source-grounded bounded_parameter_optimization cases: actual scientific sources, explicit organizer prospective resource/price/booking contracts, 3 versioned candidate plans per case, finite parameter domains, real arithmetic and required validation」。评分核心是「生成、比较、优化方案」——正文也写「生成、比较、优化或解释实验方案」。
+- 读我方 week4-final/v1（第 5 期 v1=5 分，attempt 141359）与 grok（dafeiyu）双方方案；grok 只读。
+- 逐题 diagnose：我方 v1 的 param_check.py 受限 AST 求值器（真算术）强、verify_check 四方面校验强，但 schema 只有单一 parameters[]，**完全没有「3 候选方案比较」这一步**——这恰是题面 special 与评分核心，故只拿 5 分。grok 的 plan_engine.py 有 compare/cost/checklist 思路，但无真实算术求值、无增益闭环、无 candidate 版本化概念。
+- v2 设计动作：融合我方 AST 真算术 + grok 比较思路 + 补 candidate 版本化 + 增益闭环。新增 plan_compare.py（--audit-plans 域+约束 AST 真求值 / --compare 统一可比字段 / --recommend 确定性推荐 / --cost 成本分解，恒 0 请求，异常降级 exit 0）；保留 param_check.py（复用于单一方案）；verify_check 增「候选方案比较」机检（candidate_plans≥2 + plan_compare.ranking 有效性）；新增 gain_probe.py（正常 vs 退化双跑 + 四类污染反例：越界/幽灵约束/缺成本/缺参数）。
+- build_skeleton 增 candidate_plans/plan_compare 骨架键。
+- SKILL.md 重写为五步（Step2 候选方案真实算术比较 + Step4 增益双跑），协议 5 条置顶（候选比较必做 + 真实算术 + 四方面覆盖 + 失败也交付）。
+- 提交：attempt 150420（job 120689，operatorId 674660/xingyao），一次 submit 直接 grep attempt_id；首次因网络 ECONNRESET 未产生 attempt，重试成功。额度 contest_upload_quota used=4/5（还剩 1 次）。

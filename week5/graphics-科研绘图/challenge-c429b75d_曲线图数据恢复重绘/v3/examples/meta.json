@@ -1,0 +1,11 @@
+{
+  "title": "双系列对数轴（输入格式示意）",
+  "axes": {
+    "x": {"min": 0, "max": 100, "scale": "linear", "label": "Time (s)"},
+    "y": {"min": 0.1, "max": 10, "scale": "log", "label": "Intensity"}
+  },
+  "series": [
+    {"name": "Series-A", "color": "#e07b39", "type": "line"},
+    {"name": "Series-B", "color": "#1f4e79", "type": "line"}
+  ]
+}

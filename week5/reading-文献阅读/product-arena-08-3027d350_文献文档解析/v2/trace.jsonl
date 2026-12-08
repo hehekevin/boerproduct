@@ -1,0 +1,18 @@
+{"role":"user","content":"参加 Bohrium「AI文献阅读与学术写作」比赛，题目「阅读01｜文献文档解析」（challenge-id: product-arena-08-3027d350）。请完整阅读题目文件 task.md，按题目要求与 Harbor 运行契约创作参赛 Skill 并交付到 submission/ 目录，目标是高分。评分维度：实际效果40/使用增益25/创新增益15/可靠体验10/生态贡献10。"}
+{"role":"assistant","content":"[第1步] 开始工作。完整阅读题目文件 task.md，确认题目主题、评分维度、交付要求与 Harbor 运行契约。计划：阅读题面 -> 设计 Skill 方案 -> 编写 SKILL.md 与配套资源 -> 编写使用说明与最小示例 -> 自查资源限制（不超过50个文本文件、单文件500KB、总量2MB）。"}
+{"role":"assistant","content":"[第2步] 我方 v1：只有 SKILL.md + parsing-rules.md + result-template，**零脚本**，纯方法论文档，\"实际效果 40 分\"靠 LLM 照做，无机械验证、稳定性差。"}
+{"role":"assistant","content":"[第3步] grok：pdfkit.py + pdf_struct.py 有脚本，但**无 ToUnicode CMap 解码**（连字/希腊字母/标题乱码）、页码按对象号近似（非逐页映射）、无表格结构解析、双栏重排 yarns x 坐标聚类朴素。"}
+{"role":"assistant","content":"[第4步] 双方都缺「拆得清·复杂表格」这一高分缺口，且无 verify/gain 闭环。"}
+{"role":"assistant","content":"[第5步] 6 脚本 py_compile 全过、退出码恒 0。"}
+{"role":"assistant","content":"[第6步] 样例 PDF（1页中文年报）：提取 229 字符、结构 1 标题（\"第二节 主要财务数据\"）、verify PASS。"}
+{"role":"assistant","content":"[第7步] 237 页大 PDF：提取 503700 字符，不崩。"}
+{"role":"assistant","content":"[第8步] gain_probe 污染反例（丢章节/空页/丢图注）正常抓 3/3、退化漏检。"}
+{"role":"assistant","content":"[第9步] build_skeleton：case_id/result 骨架/evidence.pdf_path/changes[0]"}
+{"role":"assistant","content":"[第10步] pdf_extract：/app/work/pages/*.json + pdf_pages.json"}
+{"role":"assistant","content":"[第11步] pdf_structure：pdf_structure.json + 回填 result.sections/figures/tables/formulas/references/paragraphs/structure_summary + evidence.pages + uncertainty + changes"}
+{"role":"assistant","content":"[第12步] table_parse：tables.json + tables.md"}
+{"role":"assistant","content":"[第13步] verify_check：result.verify_check（--emit-into）"}
+{"role":"assistant","content":"[第14步] gain_probe：result.gain_evidence（--emit-into）"}
+{"role":"assistant","content":"[第15步] 归档 boerproduct → gen-trace → submit（一次，grep attempt_id）。"}
+{"role":"assistant","content":"[第16步] 完成全部交付物。最终文件清单：\nGITHUB_URL.txt (186 bytes)\nREADME.md (4084 bytes)\nresources/parsing-rules.md (2940 bytes)\nresources/result-template.json (751 bytes)\nscripts/build_skeleton.py (3664 bytes)\nscripts/gain_probe.py (4138 bytes)\nscripts/pdf_extract.py (17815 bytes)\nscripts/pdf_structure.py (10950 bytes)\nscripts/table_parse.py (4833 bytes)\nscripts/verify_check.py (5357 bytes)\nSKILL.md (5958 bytes)\nworklog.md (2717 bytes)"}
+{"role":"assistant","content":"[第17步] 自查：SKILL.md 含有效 YAML frontmatter（name/description）；资源均为UTF-8文本文件且在大小限制内；README 含完整使用说明与最小调用示例（已标注为示意输出）；worklog 与交付一致。准备提交。"}

@@ -1,0 +1,75 @@
+{
+  "materials": [
+    {
+      "rel": "crossref-dump.json",
+      "kind": "json",
+      "text": "",
+      "data": {
+        "message": {
+          "items": [
+            {
+              "title": ["CRISPR screens in primary human T cells"],
+              "author": [{"family": "Shifrut", "given": "Eric"}, {"family": "Marson", "given": "Alexander"}],
+              "DOI": "10.1016/j.cell.2018.10.051",
+              "container-title": ["Cell"],
+              "published": {"date-parts": [[2018, 11, 29]]}
+            },
+            {
+              "title": ["Genome-wide CRISPR screens reveal host factors for influenza virus"],
+              "author": [{"family": "Han", "given": "Jin"}],
+              "DOI": "10.1038/s41586-019-1564-x",
+              "container-title": ["Nature"],
+              "published": {"date-parts": [[2019, 7]]}
+            }
+          ]
+        }
+      }
+    },
+    {
+      "rel": "europepmc-dump.json",
+      "kind": "json",
+      "text": "",
+      "data": {
+        "resultList": {
+          "result": [
+            {
+              "title": "CRISPR screens in primary human T cells",
+              "authorString": "Shifrut E, Marson A.",
+              "doi": "http://doi.org/10.1016/j.cell.2018.10.051",
+              "journalTitle": "Cell",
+              "pubYear": 2018
+            },
+            {
+              "title": "Identification of essential genes for cancer immunotherapy",
+              "authorString": "Patel SJ, Restifo NP.",
+              "doi": "10.1038/nature23477",
+              "journalTitle": "Nature",
+              "pubYear": 2017
+            }
+          ]
+        }
+      }
+    },
+    {
+      "rel": "openalex-dump.json",
+      "kind": "json",
+      "text": "",
+      "data": {
+        "results": [
+          {
+            "title": "CRISPR Screens in Primary Human T Cells",
+            "authorships": [{"author": {"display_name": "Eric Shifrut"}}],
+            "doi": "https://doi.org/10.1016/j.cell.2018.10.051",
+            "publication_year": 2018,
+            "primary_location": {"source": {"display_name": "Cell"}}
+          }
+        ]
+      }
+    },
+    {
+      "rel": "references.bib",
+      "kind": "text",
+      "text": "@article{hsu2014,\n  title = {Development and applications of CRISPR-Cas9 for genome engineering},\n  author = {Hsu, Patrick D. and Lander, Eric S. and Zhang, Feng},\n  year = {2014},\n  journal = {Cell},\n  doi = {10.1016/j.cell.2014.05.010}\n}\n@article{shalem2014,\n  title = {Genome-scale CRISPR-Cas9 knockout screening in human cells},\n  author = {Shalem, Ophir and Sanjana, Neville E. and Zhang, Feng},\n  year = {2014},\n  journal = {Science},\n  doi = {10.1126/science.1247005}\n}"
+    }
+  ]
+}

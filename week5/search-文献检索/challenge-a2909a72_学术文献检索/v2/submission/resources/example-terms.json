@@ -1,0 +1,13 @@
+{
+  "terms": [
+    {"concept": "CRISPR screen", "en": "CRISPR screen", "zh": "CRISPR筛选",
+     "synonyms": ["CRISPR-Cas9 knockout screening", "genome-scale CRISPR"]},
+    {"concept": "T cell", "en": "T cell", "zh": "T细胞",
+     "synonyms": ["T lymphocyte", "primary human T cells"]},
+    {"concept": "immune checkpoint", "en": "immune checkpoint", "zh": "免疫检查点",
+     "synonyms": ["PD-1", "CTLA-4"]}
+  ],
+  "synonym_map": {
+    "CRISPR screen": ["pooled CRISPR", "CRISPR knockout"]
+  }
+}

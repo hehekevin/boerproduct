@@ -1,0 +1,10 @@
+[
+  {"query_id": "Q1", "query_string": "\"CRISPR screen\" OR \"CRISPR-Cas9 knockout screening\"", "source": "Crossref",
+   "record": {"title": "CRISPR screens in primary human T cells", "authors": "Shifrut, Eric", "year": "2018", "doi": "10.1016/j.cell.2018.10.051"}},
+  {"query_id": "Q1", "query_string": "\"CRISPR screen\" OR \"CRISPR-Cas9 knockout screening\"", "source": "EuropePMC",
+   "record": {"title": "Identification of essential genes for cancer immunotherapy", "authors": "Patel SJ", "year": "2017", "doi": "10.1038/nature23477"}},
+  {"query_id": "Q2", "query_string": "\"host factor\" CRISPR", "source": "Crossref",
+   "record": {"title": "Genome-wide CRISPR screens reveal host factors for influenza virus", "authors": "Han, Jin", "year": "2019", "doi": "10.1038/s41586-019-1564-x"}},
+  {"query_id": "Q3", "query_string": "CRISPR-Cas9 genome engineering", "source": "bibtex",
+   "record": {"title": "Development and applications of CRISPR-Cas9 for genome engineering", "authors": "Hsu, Patrick D.", "year": "2014", "doi": "10.1016/j.cell.2014.05.010"}}
+]

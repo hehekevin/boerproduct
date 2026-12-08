@@ -1,0 +1,7 @@
+- 输入研读：读 task.md（challenge-a2909a72）全文与接口说明（3 固定案例 + 检索/筛选/排序/追踪 + Precision@k/nDCG@k/Recall@k/关键文献命中率/元数据准确率 + 可追溯 source_db + Harbor 运行契约 64 请求/900s）。组织方已改为 source-bound 真实案例：9 篇真实文档 + Crossref/EuropePMC 真实响应 + 引用图 + 检索工作流 + 增量状态，禁止编造、禁止无实时检索。
+- 读我方 week4-final v1（实际 0 分，5 分仅来自 GitHub 附加项）与 grok（dafeiyu，best 高）双方方案；grok 只读、不改其文件。
+- 逐题 diagnose：我方 v1 只有「从材料提取」、无检索流程（无查询规划/去重/覆盖度），不满足「真实运行 + 可追溯」；grok v2 有 10 模块引擎（qplan/crosslang/coverage/screen/identity/increment 等）但大量依赖 Agent 运行时语义填写，缺少把检索的确定性部分（书目抽取/去重/排序/覆盖）做成可直接复算的引擎。
+- v2 设计动作：新增 search_engine.py（--extract-records 书目抽取 / --dedupe 三级去重 / --expand-keywords 关键词展开 / --rank rubric 稳定排序 / --coverage 冻结参考集覆盖度，恒 0 模型请求，异常降级 exit 0）；新增 build_skeleton.py（输入盘点 + result.json 骨架 + 预抽书目）；新增 verify_check.py（真实性/追溯/覆盖度分母诚实/verdict 一致性校验）；新增 gain_probe.py（正常 vs 退化双跑 + 五类污染反例：编造记录/缺来源/rank 幽灵/覆盖度分母/短报告 + 三级去重演示）。
+- SKILL.md 重写为脚本先行六步（Step3 抽取+去重、Step4 关键词+排序、Step5 覆盖度、Step5.5 增益），协议 7 条置顶（第 0 步落骨架 + 只抽真实文献 + 每条可回溯 + 覆盖度分母冻结不反推），诚实声明 gain_probe 是校验层对照、非平台白板对照。
+- 资源：新增 7 个合成示例（materials/records/terms/scored/refs/hits/result），全部标注为示意、非正式答案。
+- 提交：attempt 150382（operatorId 674660 / xingyao / job 120654），一次 submit 直接 grep attempt_id，无重复提交；额度本次返回未带 contest_upload_quota 字段（countsTowardQuota=false）。

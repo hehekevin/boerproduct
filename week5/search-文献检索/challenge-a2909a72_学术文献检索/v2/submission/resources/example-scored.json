@@ -1,0 +1,11 @@
+{
+  "scored": [
+    {"record_id": "R01", "scores": {"relevance": 2, "method": 2, "evidence": 2},
+     "notes": "直接研究 T 细胞 CRISPR 筛选，方法与问题高度匹配，Cell 权威来源"},
+    {"record_id": "R02", "scores": {"relevance": 2, "method": 1, "evidence": 1},
+     "notes": "宿主因子筛选，主题相关但对象为流感病毒，方法与证据强度中等"},
+    {"record_id": "R03", "scores": {"relevance": 1, "method": 1, "evidence": 1},
+     "notes": "癌症免疫疗法必需基因，间接相关"}
+  ],
+  "rubric": {"relevance": "主题相关性 0/1/2", "method": "方法匹配度 0/1/2", "evidence": "证据强度 0/1/2"}
+}

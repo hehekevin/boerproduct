@@ -1,0 +1,8 @@
+[
+  {"id": "REF1", "title": "CRISPR screens in primary human T cells", "authors": "Shifrut, Eric", "year": "2018", "doi": "10.1016/j.cell.2018.10.051"},
+  {"id": "REF2", "title": "Genome-wide CRISPR screens reveal host factors for influenza virus", "authors": "Han, Jin", "year": "2019", "doi": "10.1038/s41586-019-1564-x"},
+  {"id": "REF3", "title": "Identification of essential genes for cancer immunotherapy", "authors": "Patel SJ", "year": "2017", "doi": "10.1038/nature23477"},
+  {"id": "REF4", "title": "Development and applications of CRISPR-Cas9 for genome engineering", "authors": "Hsu, Patrick D.", "year": "2014", "doi": "10.1016/j.cell.2014.05.010"},
+  {"id": "REF5", "title": "Genome-scale CRISPR-Cas9 knockout screening in human cells", "authors": "Shalem, Ophir", "year": "2014", "doi": "10.1126/science.1247005"},
+  {"id": "REF6", "title": "A pooled CRISPR screen in mouse models", "authors": "Doe, Jane", "year": "2010", "doi": "", "usable": false}
+]

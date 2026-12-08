@@ -1,0 +1,117 @@
+{
+ "_note": "示意输出（合成案例，非正式答案、非真实专利/论文）：演示 Agent 逐条语义判定后、脚本机械复算通过时的最终态。所有号码/著录项/摘录均为虚构。",
+ "case_id": "demo-patent-001",
+ "status": "answered",
+ "result": {
+  "research_question": {
+   "question": "固态锂电池硫化物电解质涂层技术主题的专利布局与相关技术文献",
+   "scope": "专利文献（公开号/同族/法律状态）+ 技术文献（论文与专利的相互引证）",
+   "time_range": "2018-2026"
+  },
+  "criteria": {
+   "inclusion": [
+    {"criterion_id": "IN-01", "text": "专利条目，技术主题为硫化物固态电解质及其涂层结构"},
+    {"criterion_id": "IN-02", "text": "与目标专利 US20200123456A1 同族（共享优先权）或相同公开号"},
+    {"criterion_id": "IN-03", "text": "技术文献主题与硫化物电解质涂层直接相关，且与目标专利存在可回证的引证关系"}
+   ],
+   "exclusion": [
+    {"criterion_id": "EX-01", "text": "技术主题无关（非硫化物固态电解质/涂层领域）"},
+    {"criterion_id": "EX-02", "text": "与既有条目重复（同号转载/镜像记录），归并保留原始登记条目"}
+   ]
+  },
+  "sources": [
+   {"source_id": "src-uspto", "boundary": "green", "label": "USPTO 官方传真快照（授权语料）", "query_date": "2026-12-08"},
+   {"source_id": "src-agg", "boundary": "red", "label": "二手聚合站转载页（仅登记存在性，不引用原文）", "query_date": "2026-12-08"},
+   {"source_id": "src-paper", "boundary": "green", "label": "对比科学论文（授权语料）", "query_date": "2026-12-08"}
+  ],
+  "items": [
+   {"item_id": "P01", "kind": "patent", "raw_number": "US 2020/0123456 A1",
+    "norm_number": "US20200123456A1", "title": "Solid-state electrolyte composition with sulfide-based conductor",
+    "priority_numbers": ["US 16/123,456"], "application_number": "US 16/123,456",
+    "family_id": "F-US16123456",
+    "relevance": "direct", "label": "keep", "confidence": "high",
+    "criteria_hit": ["IN-01", "IN-02"],
+    "evidence": [
+     {"quote": "a solid electrolyte layer comprising a sulfide-based conductor and a coating layer having a thickness of 5 to 50 nm", "location": "candidates[0].abstract"}
+    ],
+    "legal_status": {"status": "active（快照转述）", "source": "src-uspto", "query_date": "2026-12-08", "lag_note": "官方实时状态未知，以登记快照为准"},
+    "cross_refs": [], "tech_points": [{"point_id": "tp-P01-1", "quote": "coating layer having a thickness of 5 to 50 nm", "location": "P01.abstract"}],
+    "duplicate_of": null, "missing_metadata": [], "judged": true,
+    "_text": {"title": "Solid-state electrolyte composition with sulfide-based conductor", "abstract": "United States patent application publication. The invention relates to a solid-state electrolyte composition comprising a sulfide-based solid conductor and a protective coating layer, improving cycle stability of all-solid-state lithium batteries. Claim 1 (verbatim): a solid electrolyte layer comprising a sulfide-based conductor and a coating layer having a thickness of 5 to 50 nm."}
+   },
+   {"item_id": "P02", "kind": "patent", "raw_number": "EP 3987654 A1",
+    "norm_number": "EP3987654A1", "title": "Solid-state electrolyte composition with sulfide-based conductor (EP counterpart)",
+    "priority_numbers": ["US 16/123,456"], "application_number": null,
+    "family_id": "F-US16123456",
+    "relevance": "direct", "label": "keep", "confidence": "high",
+    "criteria_hit": ["IN-01", "IN-02"],
+    "evidence": [
+     {"quote": "a solid electrolyte layer comprising a sulfide-based conductor and a coating layer having a thickness of 5 to 50 nm", "location": "candidates[1].abstract"}
+    ],
+    "legal_status": {"status": "active（快照转述）", "source": "src-uspto", "query_date": "2026-12-08", "lag_note": "同族成员，官方实时状态未知"},
+    "cross_refs": [], "tech_points": [{"point_id": "tp-P02-1", "quote": "counterpart of US 2020/0123456 A1 sharing priority US 16/123,456", "location": "P02.abstract"}],
+    "duplicate_of": null, "missing_metadata": [], "judged": true,
+    "_text": {"title": "Solid-state electrolyte composition with sulfide-based conductor (EP counterpart)", "abstract": "European publication EP 3987654 A1, counterpart of US 2020/0123456 A1 sharing priority US 16/123,456. Claim 1 recites the same scope: a solid electrolyte layer comprising a sulfide-based conductor and a coating layer having a thickness of 5 to 50 nm."}
+   },
+   {"item_id": "P03", "kind": "patent", "raw_number": "US 2020/0123456 A1",
+    "norm_number": "US20200123456A1", "title": "US 2020/0123456 A1 mirror page",
+    "priority_numbers": [], "application_number": null,
+    "family_id": null,
+    "relevance": "direct", "label": "exclude", "confidence": "high",
+    "criteria_hit": [], "excluded_by": ["EX-02"], "duplicate_of": "P01",
+    "evidence": [], "legal_status": {}, "cross_refs": [], "tech_points": [],
+    "missing_metadata": ["priority"], "judged": true,
+    "_text": {"title": "US 2020/0123456 A1 mirror page", "abstract": "Aggregator mirror record of US 2020/0123456 A1 (same publication number, scraped page). No priority metadata available on the mirrored page."}
+   },
+   {"item_id": "P04", "kind": "patent", "raw_number": "WO 2021/098765 A1",
+    "norm_number": "WO2021098765A1", "title": "PCT publication in the same technical field",
+    "priority_numbers": [], "application_number": null,
+    "family_id": null,
+    "relevance": "indirect", "label": "pending", "confidence": "medium",
+    "criteria_hit": ["IN-01"], "pending_reason": "优先权字段在传真中被 OCR 截断，族归属不明，需回官方库核对",
+    "evidence": [], "legal_status": {}, "cross_refs": [], "tech_points": [],
+    "missing_metadata": ["priority"], "judged": true,
+    "_text": {"title": "PCT publication in the same technical field", "abstract": "PCT publication WO 2021/098765 A1 in the field of sulfide solid electrolyte coatings. OCR boundary retained: the priority field is truncated in the facsimile. Claim excerpt (verbatim): a cathode comprising the solid electrolyte of any one of claims 1-8."}
+   },
+   {"item_id": "P05", "kind": "paper", "raw_number": null,
+    "norm_number": null, "title": "Sulfide-based solid electrolytes for all-solid-state lithium batteries: coating strategies",
+    "priority_numbers": [], "application_number": null,
+    "family_id": null,
+    "relevance": "direct", "label": "keep", "confidence": "high",
+    "criteria_hit": ["IN-03"],
+    "evidence": [
+     {"quote": "coating layers of 5-50 nm markedly improve interfacial stability of sulfide electrolytes", "location": "candidates[4].abstract"}
+    ],
+    "legal_status": {}, "cross_refs": [{"target": "P01", "quote": "Cites US 2020/0123456 A1 as representative coating patent", "location": "candidates[4].abstract"}],
+    "tech_points": [{"point_id": "tp-P05-1", "quote": "coating strategies for sulfide-based solid electrolytes", "location": "P05.abstract"}],
+    "duplicate_of": null, "missing_metadata": [], "judged": true,
+    "_text": {"title": "Sulfide-based solid electrolytes for all-solid-state lithium batteries: coating strategies", "abstract": "Technical review of coating strategies for sulfide-based solid electrolytes. Cites US 2020/0123456 A1 as representative coating patent. The review states (verbatim): coating layers of 5-50 nm markedly improve interfacial stability of sulfide electrolytes."}
+   },
+   {"item_id": "P06", "kind": "paper", "raw_number": null,
+    "norm_number": null, "title": "Perovskite solar cell efficiency improvements",
+    "priority_numbers": [], "application_number": null,
+    "family_id": null,
+    "relevance": "irrelevant", "label": "exclude", "confidence": "high",
+    "criteria_hit": [], "excluded_by": ["EX-01"],
+    "evidence": [], "legal_status": {}, "cross_refs": [], "tech_points": [],
+    "duplicate_of": null, "missing_metadata": [], "judged": true,
+    "_text": {"title": "Perovskite solar cell efficiency improvements", "abstract": "Study on perovskite solar cell efficiency improvements. Not related to sulfide solid electrolytes or lithium batteries."}
+   }
+  ],
+  "family_groups": [
+   {"family_id": "F-US16123456", "key": "US16123456", "key_kind": "priority", "member_ids": ["P01", "P02"], "scope": "simple", "evidence": "共享优先权 US 16/123,456"}
+  ],
+  "topic_match": {"keywords": ["sulfide", "solid-state electrolyte", "coating layer", "lithium battery"], "ipc_codes": ["H01M10/0562"], "hit_items": ["P01", "P02", "P04", "P05"], "miss_items": ["P03", "P06"]},
+  "screening": {"ordered_ids": ["P01", "P02", "P05", "P04", "P03", "P06"], "rule": "label 层级(keep<pending<exclude) → relevance 层级(direct<indirect<irrelevant) → confidence 降序 → item_id 升序"},
+  "coverage": {"total_candidates": 6, "judged_items": 6, "keep": 3, "pending": 1, "exclude": 2, "families_merged": 1, "duplicates_merged": 1},
+  "verdict": "screened",
+  "verdict_basis": "3 keep / 1 pending / 2 exclude；1 族归并 + 1 镜像去重；号码/证据/登记/排序均通过机械复算"
+ },
+ "claims": [
+  {"claim_id": "c-01", "source_id": "P01", "kind": "reported",
+   "evidence": [{"quote": "a solid electrolyte layer comprising a sulfide-based conductor and a coating layer having a thickness of 5 to 50 nm"}],
+   "text": "目标专利 US20200123456A1 的权利要求限定硫化物电解质 + 涂层（5-50 nm）"}
+ ],
+ "uncertainties": {"summary": "P04 优先权字段 OCR 截断，族归属 pending；所有 legal_status 为登记快照转述，官方实时状态未知", "human_review": ["P04 回官方库核对优先权号与族归属"]},
+ "changelog": [{"step": "step0", "change": "build_skeleton 落骨架"}, {"step": "step4", "change": "Agent 逐条判定 + 脚本机械复算 PASS"}]
+}

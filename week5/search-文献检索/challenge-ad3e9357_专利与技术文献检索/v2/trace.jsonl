@@ -1,0 +1,20 @@
+{"role":"user","content":"参加 Bohrium「AI文献阅读与学术写作」比赛，题目「专利与技术文献检索」（challenge-id: challenge-ad3e9357）。请完整阅读题目文件 task.md，按题目要求与 Harbor 运行契约创作参赛 Skill 并交付到 submission/ 目录，目标是高分。评分维度：实际效果40/使用增益25/创新增益15/可靠体验10/生态贡献10。"}
+{"role":"assistant","content":"[第1步] 开始工作。完整阅读题目文件 task.md，确认题目主题、评分维度、交付要求与 Harbor 运行契约。计划：阅读题面 -> 设计 Skill 方案 -> 编写 SKILL.md 与配套资源 -> 编写使用说明与最小示例 -> 自查资源限制（不超过50个文本文件、单文件500KB、总量2MB）。"}
+{"role":"assistant","content":"[第2步] 第 5 期窗口内本站最好成绩 attempt 141371 = **64.67 分**（12-04），此前 v1 为 61.33（11-19）。"}
+{"role":"assistant","content":"[第3步] 榜首「波尔用户小丸子」81 分，gap ≈ 16.3 分，属可优化区间（used=1，剩 4 次额度）。"}
+{"role":"assistant","content":"[第4步] 题面 special 明确：真实材料为「6 条专利记录 + 3 个 USPTO 传真 PDF + 对比论文，官方法律状态"}
+{"role":"assistant","content":"[第5步] 全链路 5 脚本退出码全 0。"}
+{"role":"assistant","content":"[第6步] verify_check 终态（Agent 判定后的 example-result.json）verdict=PASS，problems=[]，7 项检查全 applied。"}
+{"role":"assistant","content":"[第7步] gain_probe 双跑：正常模式 7 检查项 / 退化模式 1 检查项（delta=+6）。"}
+{"role":"assistant","content":"[第8步] 污染反例自测：注入 4 类污染（篡改 norm_number 为 XX9999999999、幽灵族 F-FAKE、清空 keep 专利"}
+{"role":"assistant","content":"[第9步] PDF 提取：构造文本层 PDF（FlateDecode + Tj），extract_pdf 正确提取号码与 claim 句，"}
+{"role":"assistant","content":"[第10步] build_skeleton.py：骨架全部初始键（含 items._text 正文）"}
+{"role":"assistant","content":"[第11步] extract_pdf.py：不写 result.json，只写 /app/work/material_text/*.txt + materials_pdf.json"}
+{"role":"assistant","content":"[第12步] topic_search.py：items[].criteria_hit、items[].tech_points、result.topic_match"}
+{"role":"assistant","content":"[第13步] norm_family.py：items[].norm_number、items[].family_id、result.family_groups、result.screening"}
+{"role":"assistant","content":"[第14步] gain_probe.py：result.gain_evidence、result.efficiency"}
+{"role":"assistant","content":"[第15步] verify_check.py：顶层 self_check / gates / unbacked_numbers / validator_verdict"}
+{"role":"assistant","content":"[第16步] 推送 boerproduct 仓库 week5 v2 目录后，回写 GITHUB_URL.txt 指向 v2。"}
+{"role":"assistant","content":"[第17步] 生成 trace 并校验后提交（used=1，剩 4 次）。"}
+{"role":"assistant","content":"[第18步] 完成全部交付物。最终文件清单：\nexamples/example-case.json (3988 bytes)\nexamples/example-result.json (9884 bytes)\nGITHUB_URL.txt (204 bytes)\nREADME.md (15804 bytes)\nscripts/build_skeleton.py (11763 bytes)\nscripts/extract_pdf.py (7408 bytes)\nscripts/gain_probe.py (15894 bytes)\nscripts/norm_family.py (9374 bytes)\nscripts/topic_search.py (12415 bytes)\nscripts/verify_check.py (15667 bytes)\nSKILL.md (8837 bytes)\nworklog.md (4810 bytes)"}
+{"role":"assistant","content":"[第19步] 自查：SKILL.md 含有效 YAML frontmatter（name/description）；资源均为UTF-8文本文件且在大小限制内；README 含完整使用说明与最小调用示例（已标注为示意输出）；worklog 与交付一致。准备提交。"}

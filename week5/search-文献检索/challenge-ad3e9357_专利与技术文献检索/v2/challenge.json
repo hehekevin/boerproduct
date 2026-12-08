@@ -1,0 +1,96 @@
+{
+  "armiId": "ARMI:2611.000153v1",
+  "attempts": 22,
+  "benchmarkId": null,
+  "content": "### 专利与技术文献检索：科研检索：找到文献，也保留筛选依据\n\n#### 1. 题目介绍\n\n你需要围绕“专利与技术文献检索”制作一个可被 Agent 调用的 Skill，在组织方提供的 3 个固定科研案例上完成实际任务，并交付能够被复核的结果。  \n检索并筛选与科研问题相关的文献，输出可追溯的候选集、排序/筛选依据和遗漏说明。\n\n组织方为本题准备 3 个固定案例。每个案例包含任务说明、科研材料、必要的输入约束和评分所需的证据范围；案例会以相同内容分别交给基础 Agent 和加载参赛 Skill 的 Agent。你不需要自带正式测试案例，也不需要提交预先写好的答案。\n\n1. 明确研究问题和检索范围。\n2. 设计或改进检索、筛选、排序或追踪流程。\n3. 对每条结果保留来源和相关性依据。\n4. 对无结果、冲突、缺失元数据和权限问题明确说明。\n\n技术查新、专利研究和企业研发情报，需要同时理解专利族、权利要求、技术主题和技术文献来源。一次真实检索往往要同时回答五件事：这件专利保护什么、它与同族其他成员什么关系、现在是否有效、同一技术主题还有谁在做、这些信息自己是否有权访问与展示。五件事落在不同数据源、不同字段口径和不同使用许可上，任一环含糊，结论就不能用于研发决策。\n\n现有 Agent 常把技术主题当关键词丢进通用搜索，再从网页摘要拼出答案：公开号与授权号混用，优先权和申请日混为一谈，关键词命中的几件不同专利被当成同一族，法律状态引用的是几年前的转载页面，遇到需登录的商业库直接尝试抓取，或在只有二手聚合站数据时仍以\"官方著录项\"的口吻给结论。这类输出看起来完整，但字段、族关系和状态都经不起回官方库核对。\n\n本课题聚焦检索范围界定、字段抽取与规范化、专利族归并与口径说明、法律状态核验、技术主题与技术文献发现，以及上述环节的证据留存。课题不负责专利撰写、侵权判定、自由实施分析结论与专利价值评估，也不替代专利律师或法律意见；不绕过付费墙、不上传受限数据、不对外展示受限库原文。\n\n因此判断本课题是否做对，不看查了多少库、抓了多少条，而看三件事：结果是否只来自有授权的来源并标注库名、版本与查询日期；专利号、同族与法律状态是否对得上官方登记；检索与核验过程能否被他人按记录复跑。\n\n可选择的突破方向：  \n优先考虑以下五个方向，也允许提出其他具有明确专利或技术情报价值的检索问题。\n\n1. 专利号/族： 从公开号、申请号、授权号或优先权号出发定位专利，处理号码格式规范化、同族归并与去重、简单族与扩展族的口径差异。\n2. 技术主题： 用关键词、分类号（IPC/CPC）、申请人与引证关系组合检索，形成可解释的主题检索式，并区分专利文献与技术文献的不同检索逻辑。\n3. 法律状态： 核验授权、失效、撤回、驳回、审中等状态及其生效日，说明状态来源、查询日期与可能的滞后，不把转载页面当登记依据。\n4. 授权边界： 逐项记录数据源许可、字段可展示范围、留存期限与企业保密要求，形成绿/黄/红依赖分级和对应的能力降级方案。\n5. 风险分级： 对检索结论标注证据强度与不确定性，例如字段缺失、状态过期、同族口径不明、库覆盖不全，并给出人工复核建议。\n\n参赛者只需要选择一个明确问题，形成能够真实运行、独立验证、持续改进的最小成果。\n\n平台固定运行 3 个案例，比较不加载 Skill 与加载参赛 Skill 时的实际结果。双方使用相同案例输入、任务要求和可比条件；需要相对比较的评分项使用组织方预先固定的白板。白板是对照结果，不是参赛者答案。\n\n#### 2. 评分维度概要\n\n原题满分 **100 分**。GitHub 公开作品链接为额外附加分，最高加 **5 分**。综合三个固定案例的实际表现和提交材料评分，各评分项只计一次；本节只展示评分维度、分值和考察内容，不展示内部详细分档。\n\n| 评分维度 | 分值 | 评分点及分值 | 考察内容 |\n|-|-|-|-|\n| 实际效果 | 40 分 | 任务完成度 15 分；结果正确性 15 分；结果完整性 5 分；结果可核验性 5 分 | \\*\\* 评价是否在授权范围内走通一次完整检索：识别检索对象、选择可用数据源、取回结果并交付可核对的分析结论。**；** 评价公开号、申请号、授权号是否真实存在且格式规范，专利与检索意图是否对应，同族关系与法律状态是否与官方登记一致，权利要求描述是否越界。**；** 评价是否覆盖任务要求的检索面：目标专利及其同族、同主题的技术文献、法律状态与权利范围、授权与保密限制。**；** 评价检索式、来源与版本、查询日期、原始返回、字段抽取规则与人工核验能否被独立复核。\\*\\* |\n| 使用增益 | 25 分 | 质量增益 15 分；效率增益 5 分；增益可验证性 5 分 | \\*\\* 评价相同输入、相同授权数据源与权限下，加载 Skill 后相比基础 Agent 是否提升检索与核验质量。**；** 评价是否减少逐条回官方库核对、跨库切换与重复检索的工时。**；** 评价是否通过公平对照证明质量或效率改善，即同批专利或主题、同权限、同评分口径。\\*\\* |\n| 创新增益 | 15 分 | 新增能力 5 分；方法改进 5 分；创新证据 5 分 | \\*\\* 评价是否形成基础 Agent 或现有方案不具备、或难以稳定实现的能力，例如号码规范化、同族自动归并并标注口径、法律状态变更追踪、受限数据下的能力降级。**；** 评价检索式构造、同族判定规则、字段映射、状态核验流程是否带来实质改进。**；** 评价是否证明创新点相对已有方案的边界和价值，比较对象可以是商用专利数据库、通用检索 Agent 或人工查新流程。\\*\\* |\n| 可靠体验 | 10 分 | 调用与易用性 3 分；运行稳定性 4 分；异常处理 3 分 | \\*\\* 评价 Agent 是否能正确触发和调用，用户是否能按说明完成一次含号码定位与主题检索的完整任务。**；** 评价在不同库、不同国家/语言输入和重复运行下能否持续产出可用结果。**；** 评价对限流、鉴权失败、检索无命中、法律状态冲突、字段缺失、授权不足等情况的识别与处置能力。\\*\\* |\n| 生态贡献 | 10 分 | 文档完整性 3 分；资源可复用性 4 分；分享推广价值 3 分 | \\*\\* 评价使用说明、依赖、字段口径、授权范围、示例、限制和维护信息是否齐全。**；** 评价 Skill 本体、脚本、检索式模板、字段映射表、同族归并规则、题集与授权核验清单能否被他人复用。**；** 评价是否沉淀可分享的查新案例、同族与状态处理方法、授权核验经验和真实应用价值。\\*\\* |\n\n质量与增益以平台固定案例、基础 Agent/Skill Agent 对照结果和可核验记录为依据；文字自述不能替代实际运行证据。\n\n**GitHub 公开作品链接（5 分）**　提交本题作品的 GitHub 公开链接。评审无需登录即可打开链接并找到本次提交的作品，得 5 分。缺交或经核实链接无效，本项得 0 分，其他评分项按原规则计分。\n\n#### 3. 交付要求\n\n**提交材料**\n\n参赛者只提交 Skill 及其必要资源；平台统一使用本题固定的 3 个案例运行 Skill。\n\n| 材料 | 必需内容 | 交付标准 |\n|-|-|-|\n| Skill 本体 | `SKILL.md`，以及实际使用的提示、规则或处理流程；写清用途、适用条件、调用方式、输入输出和异常处理。 | 平台能据此加载并执行给定案例，不能用预制答案代替实际运行。 |\n| 运行必需的脚本与资源 | 实际依赖的脚本、配置、模板、词表或其他资源；写清版本、安装方式、路径、来源和使用条件。 | 文件齐备、路径有效，不依赖作者未说明的个人文件或手工操作。 |\n| 使用与方法说明 | 完整调用步骤、输入输出解释、关键方法、适用场景、限制、失败处理和自查方法。 | 其他人或 Agent 可按说明独立使用，说明与提交版本一致。 |\n| 最小调用示例 | 至少一组输入、调用方式和示意输出；示意输出须标明为示例。 | 足以说明接口和完整使用流程，不冒充正式案例结果。 |\n\n**Skill 运行后的输出要求**\n\n每个案例返回一份结构化结果，保留输入标识、主结果、证据/来源定位、运行状态和不确定性。\n\n| 内容 | 字段与要求 |\n|-|-|\n| 检索结果 | 候选文献、排序/筛选结果、元数据和来源定位；完成标准：结果与检索范围、相关性依据和缺失项一致 |\n| 证据记录 | 查询、筛选、排序或追踪依据；完成标准：他人可按记录复核每条结果 |\n| 状态说明 | 空结果、冲突、权限或接口异常；完成标准：不补造文献，明确已完成和未完成部分 |\n\n正式测试案例、白板和测评结果由平台提供或生成，参赛者无须另交三个测试案例、白板或预先生成的正式答案。材料缺失、无法判断和运行失败要分别说明。\n\n**本题作品的 GitHub 公开链接**　请在提交材料中填写作品所在的 GitHub 仓库、目录或文件链接。如一个仓库包含多个作品，请直接链接到本题作品所在位置，或在链接旁注明目录或文件名。提交前请用未登录 GitHub 的浏览器窗口打开一次，确认能看到作品。\n\n请在提交目录根路径放置 `GITHUB_URL.txt`，第一行写 GitHub 链接。如需指定作品文件，可在第二行写本次提交目录中的相对文件路径。\n\n## Harbor技术提交约定\n\n# Runtime contract\nThis is a Skill authoring task. Create /app/submission/SKILL.md and any required text resources. Use valid name/description YAML frontmatter. Do not submit prepared answers or formal test outputs. The evaluator installs the actual Skill under /skills/weekly-skill, then runs official DeepSeek Harness on each fixed original case.\n\nAt execution time original input is /input/case.json and task.md. Material and artifacts are provided according to the topic; PDF parsing receives the actual PDF without a pre-extracted answer layer. Read actual files instead of assuming source content from labels. Work under /app/work; final actual results and editable artifacts belong under /app/output, including result.json with all original output_contract fields and case_id. Include honest status, sources, uncertainty and change records. Editable Office/slide/diagram outputs should also have real rendered PDF/PNG previews for inspection. A partial result must identify its limits. Do not fabricate missing software state or scientific data.\n\nModel, source/case versions, runtime, budgets and actual native traces are recorded by the platform; do not invent benchmark scores. Execution budget: 64 model requests, 900 seconds, 16384 tokens per response including reasoning. Save honest partial deliverables early and improve incrementally. Three cases, three repetitions per condition; actual service failures are paused separately. The platform provides/generates any required comparison; participants do not provide hidden tests or whiteboards. Skill resources: at most 50 UTF-8 text files, 500KB each and 2MB total, no symlinks. Runtime artifacts may be binary and are retained independently of final JSON validity.\n\n实际输入文件和原论文是事实依据；不依据错误的领域标签补造数据。\n\n\nProvided resources and preinstalled tools are listed in `environment/resources.yaml`.\n\n\n## Concrete patent source scope\nActual finite6patent record corpus with3originalUSPTO facsimiles, actual scientific comparison papers, distinct number/topicqueries and source-located claim versions; currentofficiallegalstatus unknown, observedlinks not exhaustivefamilies/equalclaimscope, WOmergedOCRboundary retained. Original16modelrubric unchanged.\n",
+  "contentGated": false,
+  "datasets": [],
+  "difficulty": 1,
+  "disc": null,
+  "figureData": {
+    "basePath": "figures/challenge-ad3e9357",
+    "figures": []
+  },
+  "figures": [
+    0,
+    0
+  ],
+  "hackathon": null,
+  "hackathonSeasonId": null,
+  "hasContent": true,
+  "id": "challenge-ad3e9357",
+  "origin": "community",
+  "resources": [
+    {
+      "kind": "data",
+      "name": "interface-example"
+    },
+    {
+      "kind": "document",
+      "name": "execution-contract"
+    },
+    {
+      "kind": "tool",
+      "name": "scientific-python"
+    },
+    {
+      "kind": "document",
+      "name": "scientific-tools-provenance"
+    },
+    {
+      "kind": "tool",
+      "name": "official-deepseek-harness"
+    },
+    {
+      "kind": "tool",
+      "name": "pdf-text-tool"
+    },
+    {
+      "kind": "tool",
+      "name": "pdf-render-tool"
+    },
+    {
+      "kind": "tool",
+      "name": "ocr-tool"
+    },
+    {
+      "kind": "tool",
+      "name": "latex-compiler"
+    },
+    {
+      "kind": "tool",
+      "name": "office-renderer"
+    },
+    {
+      "kind": "tool",
+      "name": "browser-automation"
+    },
+    {
+      "kind": "tool",
+      "name": "font-discovery"
+    }
+  ],
+  "reviewStatus": "approved",
+  "roundEndAt": null,
+  "roundId": null,
+  "roundSeq": null,
+  "roundStartAt": null,
+  "scoring": {
+    "expected_metrics": [],
+    "formula_summary": "No automated scoring; reviewers grade attempts manually.",
+    "grader_name": null,
+    "protocol_url": "/api/protocol",
+    "score_range": [
+      0,
+      100
+    ],
+    "strategy": "human_review_only"
+  },
+  "stars": 0,
+  "status": "open",
+  "submittedBy": "mingjunxu-dpa",
+  "tags": [],
+  "title": "专利与技术文献检索",
+  "title_zh": null,
+  "visibility": "public"
+}

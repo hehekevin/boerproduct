@@ -1,0 +1,5 @@
+{
+  "case_id": "C01",
+  "output_contract": ["case_id", "result", "evidence", "status", "uncertainties"],
+  "edit_requirements": "清理讨论成稿中的冗余防御性表达，保留必要科学限定。"
+}

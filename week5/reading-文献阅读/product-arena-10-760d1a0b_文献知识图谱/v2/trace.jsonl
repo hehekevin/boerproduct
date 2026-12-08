@@ -1,0 +1,15 @@
+{"role":"user","content":"参加 Bohrium「AI文献阅读与学术写作」比赛，题目「阅读15｜文献知识图谱构建」（challenge-id: product-arena-10-760d1a0b）。请完整阅读题目文件 task.md，按题目要求与 Harbor 运行契约创作参赛 Skill 并交付到 submission/ 目录，目标是高分。评分维度：实际效果40/使用增益25/创新增益15/可靠体验10/生态贡献10。"}
+{"role":"assistant","content":"[第1步] 开始工作。完整阅读题目文件 task.md，确认题目主题、评分维度、交付要求与 Harbor 运行契约。计划：阅读题面 -> 设计 Skill 方案 -> 编写 SKILL.md 与配套资源 -> 编写使用说明与最小示例 -> 自查资源限制（不超过50个文本文件、单文件500KB、总量2MB）。"}
+{"role":"assistant","content":"[第2步] v1 只有 SKILL.md + resources 文档（类型体系/三元组规范/归一规则/模板/清单），**零脚本**。题面评分\"实际效果 40 分\"要求\"真正把一批论文转成带证据的节点与边并交付可查询图谱\"，纯方法论文档无法被 Harbor 重放机械验证，只能靠 LLM 逐条照做，稳定性差、可核验性弱。"}
+{"role":"assistant","content":"[第3步] 对照 grok 版本：有 kg_build.py 脚本，但实体/关系用**硬编码领域正则**（TiO2/Fe2O3/XRD/SEM/Perovskite/石墨烯…），真实论文（任意领域）正则几乎 0 命中 → \"实际效果\"同样折戟。且无 verify 闭环、无增益证据。"}
+{"role":"assistant","content":"[第4步] build_skeleton：case_id/result.source_ids/result.n_paragraphs/change_record[0]"}
+{"role":"assistant","content":"[第5步] kg_extract：result.entities/result.triples/result.ambiguous/outputs + change_record[extraction]"}
+{"role":"assistant","content":"[第6步] kg_query：result.queries/result.conflicts + change_record[queries]"}
+{"role":"assistant","content":"[第7步] verify_check：result.verify_check（--emit-into）"}
+{"role":"assistant","content":"[第8步] gain_probe：result.gain_evidence（--emit-into）"}
+{"role":"assistant","content":"[第9步] 5 脚本 python -m py_compile 全过；退出码全 0。"}
+{"role":"assistant","content":"[第10步] 合成双论文例（example-case.json）跑通：entities/triples 生成、verify PASS。"}
+{"role":"assistant","content":"[第11步] gain_probe 污染反例正常模式抓 4 项污染、退化模式漏检。"}
+{"role":"assistant","content":"[第12步] 本地全链路自测通过后 gen-trace → 归档 boerproduct → submit（一次，直接 grep attempt_id）。"}
+{"role":"assistant","content":"[第13步] 完成全部交付物。最终文件清单：\nexamples/example-case.json (1177 bytes)\nGITHUB_URL.txt (187 bytes)\nREADME.md (4669 bytes)\nresources/checklist.md (2032 bytes)\nresources/normalization.md (3343 bytes)\nresources/result-template.json (2430 bytes)\nresources/triple-spec.md (3535 bytes)\nresources/types.md (4479 bytes)\nscripts/build_skeleton.py (8667 bytes)\nscripts/gain_probe.py (7072 bytes)\nscripts/kg_extract.py (16646 bytes)\nscripts/kg_query.py (7275 bytes)\nscripts/verify_check.py (7783 bytes)\nSKILL.md (7680 bytes)\nworklog.md (2857 bytes)"}
+{"role":"assistant","content":"[第14步] 自查：SKILL.md 含有效 YAML frontmatter（name/description）；资源均为UTF-8文本文件且在大小限制内；README 含完整使用说明与最小调用示例（已标注为示意输出）；worklog 与交付一致。准备提交。"}

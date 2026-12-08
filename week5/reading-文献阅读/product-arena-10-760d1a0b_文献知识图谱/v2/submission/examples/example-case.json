@@ -1,0 +1,29 @@
+{
+  "case_id": "demo-kg-001",
+  "output_contract": {
+    "entity_types": ["method", "dataset", "task", "metric"],
+    "relation_types": ["uses", "outperforms", "achieves", "improves"],
+    "min_queries": 3
+  },
+  "papers": [
+    {
+      "source_id": "P1",
+      "paper_id": "P1",
+      "title": "A lightweight model for text classification",
+      "paragraphs": [
+        {"id": "p1", "text": "We propose a lightweight model based on a transformer for text classification. The model uses the AG News dataset for evaluation."},
+        {"id": "p2", "text": "Our model outperforms the baseline LSTM and achieves 92.3 percent accuracy on the test set."},
+        {"id": "p3", "text": "The attention mechanism improves the classification accuracy."}
+      ]
+    },
+    {
+      "source_id": "P2",
+      "paper_id": "P2",
+      "title": "Evaluating transformers on document classification",
+      "paragraphs": [
+        {"id": "p1", "text": "We evaluate a transformer model for document classification on the AG News dataset."},
+        {"id": "p2", "text": "The transformer achieves 89.1 percent accuracy, lower than the lightweight model reported previously."}
+      ]
+    }
+  ]
+}

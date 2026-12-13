@@ -1,0 +1,6 @@
+{
+  "case_id": "C01",
+  "output_contract": ["case_id", "result", "evidence", "status", "uncertainties"],
+  "genre": "临床观察性研究的讨论正文",
+  "scope": "中文，约 250-400 字，按研究记录与提纲起草完整讨论正文；正文不附来源表或自评表"
+}

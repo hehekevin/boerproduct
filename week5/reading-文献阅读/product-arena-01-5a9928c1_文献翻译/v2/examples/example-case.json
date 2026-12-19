@@ -1,0 +1,11 @@
+{
+ "case_id": "demo-trans-001",
+ "title": "Translation demo",
+ "output_contract": {
+  "translated_units": null,
+  "glossary": null,
+  "bilingual_md": null,
+  "verification": null,
+  "status": null
+ }
+}

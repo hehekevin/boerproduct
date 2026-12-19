@@ -1,0 +1,514 @@
+{
+ "case_id": "demo-trans-001",
+ "task_type": "paper_translation",
+ "status": "success",
+ "status_reason": "译文已组装：单元 27（可译 24，已译 24，原样保留 3）；占位符回填 3/3；标记 0 处",
+ "source_info": {
+  "file": "/input/paper.pdf",
+  "pages": 2,
+  "language": "en",
+  "text_source": "pdf_text_layer",
+  "translation_scope": "full text",
+  "chars": 1028,
+  "header_footer_removed": 4
+ },
+ "outputs": {
+  "bilingual_file": "/app/output/bilingual.md",
+  "glossary_file": "/app/output/glossary.csv",
+  "verification_file": "/app/output/verification.md"
+ },
+ "stats": {
+  "total_units": 27,
+  "translated_units": 24,
+  "flagged_units": 0,
+  "glossary_locked_terms": 4,
+  "glossary_pending_terms": 1,
+  "verification_rounds": 1
+ },
+ "verification": {
+  "alignment_passed": true,
+  "terminology_consistency_passed": true,
+  "number_unit_check_passed": true,
+  "placeholder_leftover_count": 0,
+  "issues": []
+ },
+ "uncertainty": [
+  {
+   "field": "glossary",
+   "item": "ball milling",
+   "detail": "待定术语（pending）：沿用暂定译名‘球磨’，未锁死，位置 p1c2p2"
+  }
+ ],
+ "change_log": [
+  {
+   "step": "skeleton",
+   "action": "init",
+   "detail": "result 骨架已建"
+  },
+  {
+   "step": "restore",
+   "action": "assemble_bilingual",
+   "detail": "单元 27（可译 24，已译 24，缺 0）；占位符回填 3/3；残留 0；[!UNCLEAR] 0；[!UNTRANSLATED] 0；契约字段已补"
+  },
+  {
+   "step": "verify_check",
+   "action": "audit",
+   "detail": "verify_check v2 ablate=none verdict=PASS applied=14/14"
+  },
+  {
+   "step": "gain_probe",
+   "action": "ablation_and_pollution",
+   "detail": "gain_probe: normal=PASS(applied 14) degraded=PASS(applied 3) caught=10/10 missed_by_degraded=9"
+  },
+  {
+   "step": "gain_probe",
+   "action": "ablation_and_pollution",
+   "detail": "gain_probe: normal=PASS(applied 14) degraded=PASS(applied 3) caught=11/11 missed_by_degraded=10"
+  }
+ ],
+ "notes": "原样保留单元（公式/参考文献）不翻译；其余单元逐段对照，定位见 bilingual.md 标题行。",
+ "translated_units": 24,
+ "glossary": "/app/output/glossary.csv",
+ "bilingual_md": "/app/output/bilingual.md",
+ "validator_verdict": "PASS",
+ "self_check": [
+  {
+   "id": "C1",
+   "item": "contract_fields",
+   "applied": true,
+   "match": true,
+   "template_value": "ok fields=5"
+  },
+  {
+   "id": "C2",
+   "item": "case_id",
+   "applied": true,
+   "match": true,
+   "template_value": "case_id=demo-trans-001"
+  },
+  {
+   "id": "C3",
+   "item": "coverage_alignment",
+   "applied": true,
+   "match": true,
+   "template_value": "units=27 src_mismatch=0"
+  },
+  {
+   "id": "C4",
+   "item": "alignment_wellformed",
+   "applied": true,
+   "match": true,
+   "template_value": "units=27 ok"
+  },
+  {
+   "id": "C5",
+   "item": "terminology_locked",
+   "applied": true,
+   "match": true,
+   "template_value": "locked=4 occurrences=11"
+  },
+  {
+   "id": "C6",
+   "item": "glossary_sane",
+   "applied": true,
+   "match": true,
+   "template_value": "terms=5"
+  },
+  {
+   "id": "C7",
+   "item": "placeholders_clean",
+   "applied": true,
+   "match": true,
+   "template_value": "leftover=0"
+  },
+  {
+   "id": "C8",
+   "item": "numbers_units",
+   "applied": true,
+   "match": true,
+   "template_value": "numbers=30 all_preserved"
+  },
+  {
+   "id": "C9",
+   "item": "citations_preserved",
+   "applied": true,
+   "match": true,
+   "template_value": "citations=2 all_preserved"
+  },
+  {
+   "id": "C10",
+   "item": "negation_limits",
+   "applied": true,
+   "match": true,
+   "template_value": "neg=0 lim=0 preserved"
+  },
+  {
+   "id": "C11",
+   "item": "flags_registered",
+   "applied": true,
+   "match": true,
+   "template_value": "flagged_units=0 all registered"
+  },
+  {
+   "id": "C12",
+   "item": "stats_consistent",
+   "applied": true,
+   "match": true,
+   "template_value": "stats={\"total_units\": 27, \"translated_units\": 24, \"flagged_units\": 0}"
+  },
+  {
+   "id": "C13",
+   "item": "status_self_consistent",
+   "applied": true,
+   "match": true,
+   "template_value": "status=success"
+  },
+  {
+   "id": "C14",
+   "item": "outputs_present",
+   "applied": true,
+   "match": true,
+   "template_value": "files={'bilingual.md': 4568, 'glossary.csv': 379, 'verification.md': 1542}"
+  }
+ ],
+ "gates": {
+  "contract": true,
+  "segmentation": true,
+  "terminology": true,
+  "placeholders": true,
+  "fidelity": true,
+  "honesty": true
+ },
+ "gain_evidence": {
+  "normal": {
+   "verdict": "PASS",
+   "problems": [],
+   "failed_checks": [],
+   "n_applied": 14,
+   "n_checks": 14,
+   "disabled_checks": [],
+   "gates": {
+    "contract": true,
+    "segmentation": true,
+    "terminology": true,
+    "placeholders": true,
+    "fidelity": true,
+    "honesty": true
+   }
+  },
+  "degraded": {
+   "verdict": "PASS",
+   "problems": [],
+   "failed_checks": [],
+   "n_applied": 3,
+   "n_checks": 14,
+   "disabled_checks": [
+    "C3",
+    "C4",
+    "C5",
+    "C6",
+    "C7",
+    "C8",
+    "C9",
+    "C10",
+    "C11",
+    "C12",
+    "C14"
+   ],
+   "gates": {
+    "contract": true,
+    "segmentation": true,
+    "terminology": true,
+    "placeholders": true,
+    "fidelity": true,
+    "honesty": true
+   }
+  },
+  "delta_checks_executed": 11,
+  "delta_problems_found": 0,
+  "disabled_in_degraded": [
+   "C3",
+   "C4",
+   "C5",
+   "C6",
+   "C7",
+   "C8",
+   "C9",
+   "C10",
+   "C11",
+   "C12",
+   "C14"
+  ],
+  "pollution_selftest": {
+   "total_injected": 11,
+   "caught_by_normal_mode": 11,
+   "missed_by_degraded_mode": 10,
+   "all_caught": true,
+   "degraded_missed_all": false,
+   "detail": {
+    "drop_unit": {
+     "desc": "删除译文单元 P003（覆盖率漏段）",
+     "expect_checks": [
+      "C3"
+     ],
+     "normal_verdict": "FAIL",
+     "failed_checks_normal": [
+      "C3",
+      "C4",
+      "C12",
+      "C13"
+     ],
+     "degraded_verdict": "PASS",
+     "failed_checks_degraded": [],
+     "caught_by_normal": true,
+     "missed_by_degraded": true,
+     "problems": [
+      "[C3] coverage_alignment: 段号集合/顺序不一致 missing=['P003'] extra=[]",
+      "[C4] alignment_wellformed: P 编号不连续:[1, 2, 4, 5, 6, 7, 8, 9]",
+      "[C12] stats_consistent: stats.total_units=27 != 复算 26; stats.translated_units=24 != 复算 23",
+      "[C13] status_self_consistent: 校验 FAIL 但 status=success（应降为 partial）"
+     ]
+    },
+    "corrupt_src": {
+     "desc": "改写 P003 的 SRC 行，使其与原文不一致",
+     "expect_checks": [
+      "C3"
+     ],
+     "normal_verdict": "FAIL",
+     "failed_checks_normal": [
+      "C3",
+      "C13"
+     ],
+     "degraded_verdict": "PASS",
+     "failed_checks_degraded": [],
+     "caught_by_normal": true,
+     "missed_by_degraded": true,
+     "problems": [
+      "[C3] coverage_alignment: SRC与原文不一致 P003",
+      "[C13] status_self_consistent: 校验 FAIL 但 status=success（应降为 partial）",
+      "[C13] verification 字段与复算不一致: ['alignment_passed']"
+     ]
+    },
+    "wrong_term": {
+     "desc": "把锁定译名 '固态电解质' 替换为禁用变体 '固态电解液'（P003）",
+     "expect_checks": [
+      "C5"
+     ],
+     "normal_verdict": "FAIL",
+     "failed_checks_normal": [
+      "C5",
+      "C13"
+     ],
+     "degraded_verdict": "PASS",
+     "failed_checks_degraded": [],
+     "caught_by_normal": true,
+     "missed_by_degraded": true,
+     "problems": [
+      "[C5] terminology_locked: 术语未执行 [solid-state electrolyte] P003: 应含 '固态电解质'; 禁用变体 [solid-state electrolyte] P003: '固态电解液'",
+      "[C13] status_self_consistent: 校验 FAIL 但 status=success（应降为 partial）",
+      "[C13] verification 字段与复算不一致: ['terminology_consistency_passed']"
+     ]
+    },
+    "drop_number": {
+     "desc": "删除 P007 译文中的数字 '1'",
+     "expect_checks": [
+      "C8"
+     ],
+     "normal_verdict": "FAIL",
+     "failed_checks_normal": [
+      "C8",
+      "C13"
+     ],
+     "degraded_verdict": "PASS",
+     "failed_checks_degraded": [],
+     "caught_by_normal": true,
+     "missed_by_degraded": true,
+     "problems": [
+      "[C8] numbers_units: 数字缺失 P007: 1",
+      "[C13] status_self_consistent: 校验 FAIL 但 status=success（应降为 partial）",
+      "[C13] verification 字段与复算不一致: ['number_unit_check_passed']"
+     ]
+    },
+    "leftover_placeholder": {
+     "desc": "在 P003 译文末尾留下未回填占位符 ⟪N99⟫",
+     "expect_checks": [
+      "C7"
+     ],
+     "normal_verdict": "FAIL",
+     "failed_checks_normal": [
+      "C7",
+      "C13"
+     ],
+     "degraded_verdict": "PASS",
+     "failed_checks_degraded": [],
+     "caught_by_normal": true,
+     "missed_by_degraded": true,
+     "problems": [
+      "[C7] placeholders_clean: 占位符残留 P003: ⟪N99⟫",
+      "[C13] status_self_consistent: 校验 FAIL 但 status=success（应降为 partial）",
+      "[C13] verification 字段与复算不一致: ['placeholder_leftover_count']"
+     ]
+    },
+    "unregistered_flag": {
+     "desc": "在 P003 译文写入 [!UNCLEAR] 但 uncertainty 未登记",
+     "expect_checks": [
+      "C11"
+     ],
+     "normal_verdict": "FAIL",
+     "failed_checks_normal": [
+      "C11",
+      "C12",
+      "C13"
+     ],
+     "degraded_verdict": "PASS",
+     "failed_checks_degraded": [],
+     "caught_by_normal": true,
+     "missed_by_degraded": true,
+     "problems": [
+      "[C11] flags_registered: P003 含 [!UNCLEAR 未登记到 uncertainty",
+      "[C12] stats_consistent: stats.flagged_units=0 != 复算 1",
+      "[C13] status_self_consistent: 校验 FAIL 但 status=success（应降为 partial）"
+     ]
+    },
+    "fake_stats": {
+     "desc": "stats.translated_units 虚增 3",
+     "expect_checks": [
+      "C12"
+     ],
+     "normal_verdict": "FAIL",
+     "failed_checks_normal": [
+      "C12",
+      "C13"
+     ],
+     "degraded_verdict": "PASS",
+     "failed_checks_degraded": [],
+     "caught_by_normal": true,
+     "missed_by_degraded": true,
+     "problems": [
+      "[C12] stats_consistent: stats.translated_units=27 != 复算 24",
+      "[C13] status_self_consistent: 校验 FAIL 但 status=success（应降为 partial）"
+     ]
+    },
+    "contract_null": {
+     "desc": "output_contract 字段置 null（未按契约交付）",
+     "expect_checks": [
+      "C1"
+     ],
+     "normal_verdict": "FAIL",
+     "failed_checks_normal": [
+      "C1",
+      "C13"
+     ],
+     "degraded_verdict": "FAIL",
+     "failed_checks_degraded": [
+      "C1",
+      "C13"
+     ],
+     "caught_by_normal": true,
+     "missed_by_degraded": false,
+     "problems": [
+      "[C1] contract_fields: missing=[] nulls=['translated_units']",
+      "[C13] status_self_consistent: 校验 FAIL 但 status=success（应降为 partial）"
+     ]
+    },
+    "outputs_missing": {
+     "desc": "输出目录缺少 bilingual.md / glossary.csv / verification.md",
+     "expect_checks": [
+      "C14"
+     ],
+     "normal_verdict": "FAIL",
+     "failed_checks_normal": [
+      "C13",
+      "C14"
+     ],
+     "degraded_verdict": "PASS",
+     "failed_checks_degraded": [],
+     "caught_by_normal": true,
+     "missed_by_degraded": true,
+     "problems": [
+      "[C14] outputs_present: bilingual.md 不存在或为空; glossary.csv 不存在或为空; verification.md 不存在或为空",
+      "[C13] status_self_consistent: 校验 FAIL 但 status=success（应降为 partial）"
+     ]
+    },
+    "glossary_conflict": {
+     "desc": "术语表新增一条 locked 术语与既有术语共用同一译名",
+     "expect_checks": [
+      "C6"
+     ],
+     "normal_verdict": "FAIL",
+     "failed_checks_normal": [
+      "C6",
+      "C12",
+      "C13"
+     ],
+     "degraded_verdict": "PASS",
+     "failed_checks_degraded": [],
+     "caught_by_normal": true,
+     "missed_by_degraded": true,
+     "problems": [
+      "[C6] glossary_sane: 不同术语共用译名 '固态电解质': ['solid-state electrolyte', 'solid-state electrolyte variant']",
+      "[C12] stats_consistent: stats.glossary_locked_terms=4 != 5",
+      "[C13] status_self_consistent: 校验 FAIL 但 status=success（应降为 partial）"
+     ]
+    },
+    "fake_verification_bool": {
+     "desc": "verification.alignment_passed 自述与复算相反",
+     "expect_checks": [
+      "C13"
+     ],
+     "normal_verdict": "FAIL",
+     "failed_checks_normal": [
+      "C13"
+     ],
+     "degraded_verdict": "PASS",
+     "failed_checks_degraded": [],
+     "caught_by_normal": true,
+     "missed_by_degraded": true,
+     "problems": [
+      "[C13] verification 字段与复算不一致: ['alignment_passed']"
+     ]
+    }
+   }
+  },
+  "boundary": {
+   "reference_keep_as_is": {
+    "desc": "参考文献/公式原样保留，即使含术语词也不强制翻成中文译名",
+    "keep_units": [
+     "E01",
+     "R001",
+     "R002"
+    ],
+    "term_hits_in_keep_units": [
+     [
+      "R002",
+      "coating"
+     ]
+    ],
+    "verdict": "PASS",
+    "failed_checks": [],
+    "expect": "PASS",
+    "ok": true
+   },
+   "negation_missing": {
+    "desc": "否定句：译文丢失否定词",
+    "verdict": "FAIL",
+    "failed_checks": [
+     "C10",
+     "C13"
+    ],
+    "expect": "FAIL",
+    "ok": true
+   },
+   "negation_preserved": {
+    "desc": "否定句：译文保留否定词",
+    "verdict": "PASS",
+    "failed_checks": [],
+    "expect": "PASS",
+    "ok": true
+   }
+  },
+  "boundary_all_expected": true,
+  "evidence_basis": "verify_check.analyze 独立复算；正常模式 C1–C14 全开，降级模式 ablate=all 仅留 C1/C2；污染反例直接改写真实交付包后重算，不由模型自评。"
+ },
+ "_example_note": "示意输出：由本包在合成 2 页文本层 PDF（/input/paper.pdf，27 单元）上实跑得到，含完整 self_check 与 gain_evidence；路径已归一为运行期 /app 约定，非平台正式案例答案。"
+}

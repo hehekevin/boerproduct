@@ -1,0 +1,80 @@
+{
+ "_comment": "result.json 结构示例（字段取值示意，非某真实案例结果）。output_contract 的字段名以运行时 /input/case.json 为准；restore 会按字段名语义自动补齐仍为 null 的契约键。",
+ "case_id": "<取自 /input/case.json 的 case_id>",
+ "task_type": "paper_translation",
+ "status": "success | partial | failed | blocked",
+ "status_reason": "译文已组装：单元 N（可译 n，已译 m，原样保留 k）；占位符回填 r/p；标记 f 处",
+ "source_info": {
+  "file": "/input/paper.pdf",
+  "pages": 8,
+  "language": "en",
+  "text_source": "pdf_text_layer | plain_text | none",
+  "translation_scope": "full text",
+  "chars": 18000,
+  "header_footer_removed": 16
+ },
+ "outputs": {
+  "bilingual_file": "/app/output/bilingual.md",
+  "glossary_file": "/app/output/glossary.csv",
+  "verification_file": "/app/output/verification.md"
+ },
+ "stats": {
+  "total_units": 120,
+  "translated_units": 108,
+  "flagged_units": 2,
+  "glossary_locked_terms": 18,
+  "glossary_pending_terms": 2,
+  "verification_rounds": 1
+ },
+ "verification": {
+  "alignment_passed": true,
+  "terminology_consistency_passed": true,
+  "number_unit_check_passed": true,
+  "placeholder_leftover_count": 0,
+  "issues": []
+ },
+ "uncertainty": [
+  {"field": "glossary", "item": "annealing", "detail": "待定术语（pending）：沿用暂定译名‘退火’，未锁死，位置 p3c1p4"},
+  {"field": "translation", "unit_id": "P045", "detail": "原文指代不明确，已在译文中标注 [!UNCLEAR]"}
+ ],
+ "change_log": [
+  {"step": "skeleton", "action": "init", "detail": "result 骨架已建"},
+  {"step": "restore", "action": "assemble_bilingual", "detail": "单元 120（可译 108，已译 108，缺 0）；占位符回填 42/42；残留 0；[!UNCLEAR] 0；[!UNTRANSLATED] 0；契约字段已补"},
+  {"step": "verify_check", "action": "audit", "detail": "verify_check v2 ablate=none verdict=PASS applied=14/14"},
+  {"step": "gain_probe", "action": "ablation_and_pollution", "detail": "gain_probe: normal=PASS(applied 14) degraded=PASS(applied 3) caught=11/11 missed_by_degraded=10"}
+ ],
+ "notes": "原样保留单元（公式/参考文献）不翻译；其余单元逐段对照，定位见 bilingual.md 标题行。",
+
+ "translated_units": 108,
+ "glossary": "/app/output/glossary.csv",
+ "bilingual_md": "/app/output/bilingual.md",
+
+ "validator_verdict": "PASS",
+ "self_check": [
+  {"id": "C1", "item": "contract_fields", "applied": true, "match": true, "template_value": "ok fields=5"},
+  {"id": "C2", "item": "case_id", "applied": true, "match": true, "template_value": "case_id=<id>"},
+  {"id": "C3", "item": "coverage_alignment", "applied": true, "match": true, "template_value": "units=120 src_mismatch=0"},
+  {"id": "C4", "item": "alignment_wellformed", "applied": true, "match": true, "template_value": "units=120 ok"},
+  {"id": "C5", "item": "terminology_locked", "applied": true, "match": true, "template_value": "locked=18 occurrences=64"},
+  {"id": "C6", "item": "glossary_sane", "applied": true, "match": true, "template_value": "terms=20"},
+  {"id": "C7", "item": "placeholders_clean", "applied": true, "match": true, "template_value": "leftover=0"},
+  {"id": "C8", "item": "numbers_units", "applied": true, "match": true, "template_value": "numbers=143 all_preserved"},
+  {"id": "C9", "item": "citations_preserved", "applied": true, "match": true, "template_value": "citations=27 all_preserved"},
+  {"id": "C10", "item": "negation_limits", "applied": true, "match": true, "template_value": "neg=9 lim=6 preserved"},
+  {"id": "C11", "item": "flags_registered", "applied": true, "match": true, "template_value": "flagged_units=2 all registered"},
+  {"id": "C12", "item": "stats_consistent", "applied": true, "match": true, "template_value": "{\"total_units\": 120, \"translated_units\": 108, \"flagged_units\": 2}"},
+  {"id": "C13", "item": "status_self_consistent", "applied": true, "match": true, "template_value": "status=partial"},
+  {"id": "C14", "item": "outputs_present", "applied": true, "match": true, "template_value": "files={...}"}
+ ],
+ "gates": {
+  "contract": true,
+  "segmentation": true,
+  "terminology": true,
+  "placeholders": true,
+  "fidelity": true,
+  "honesty": true
+ },
+ "gain_evidence": {
+  "_comment": "由 gain_probe.py 写入：normal/degraded 双跑、delta_checks_executed、pollution_selftest（11 类污染）、boundary（3 个边界用例）、evidence_basis"
+ }
+}

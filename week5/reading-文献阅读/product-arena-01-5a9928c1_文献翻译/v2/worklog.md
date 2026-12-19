@@ -1,0 +1,21 @@
+# worklog — product-arena-01-5a9928c1（Reading 03 · Research Paper Translation）v2
+
+## 历史（v1，第2期高点回灌）
+- v1 包 8 个文本文件：SKILL.md（七阶段 + 强制执行协议）、README.md、worklog.md、resources/（terminology-template/segment-map-template/result-template/checklist）、scripts/verify_alignment.py（仅 1 个校验脚本）；历史提交 141599=77.67，场最高 85。
+- v1 诊断（本机复核）：文本获取、分段编号、术语抽取、占位符保护全靠 SKILL 口述，无确定性脚本；verify_alignment 仅 5 类粗检、退出码 1/0、无 ablate/self_check/gates；result 顶层字段硬编码，与平台 output_contract 不一致时易留 null；无增益证据、无实跑示例、缺 SUBMISSION.md。
+
+## v2 重做（2026-12-19）
+- 重新读题（84 行 task.md）：四问（术语稳/段落全/关系准/可核验）+ 五方向（术语一致性、长文分段、双语对照、译文核验、结果复核复用）+ 输出要求（结构化结果 + 证据定位 + 运行状态）+ 交付（SKILL/脚本资源/说明/最小调用示例/SUBMISSION 三块/GITHUB_URL.txt）；Runtime：/input/case.json + task.md，平台有 pdf-text-tool/ocr-tool，64 请求/900 秒/16384 tokens。
+- 设计决策：把 v1 口述流程拆成确定性脚本链（7 个）：build_skeleton → segment_units（含 pdf_text 库）→ glossary_tool(candidates/lock/audit) → protect_fill(protect/restore) → verify_check(C1–C14/ablate/emit) → gain_probe(双跑+污染+边界)，模型只做「定术语 + 分批翻译」两件事。
+- 写 build_skeleton.py：output_contract 兼容 dict/list/fields|required_fields；默认 10 键骨架；材料自动发现（PDF 优先，txt/md 次之）；写 work/ledger.json（契约字段台账）与 work/skill_marker.json。
+- 复用并写入 pdf_text.py（PDF 文字层：逐页 /Contents、Flate/LZW/ASCII85、ToUnicode CMap、Tm/Td 坐标、文字线合并）。
+- 写 segment_units.py：load_pages（PDF→pdf_text；txt 按 --- page N ---）/ clean_pages（纯页码 + 跨页重复页首页尾带 y>730 或 y<70）/ two_col_mid 双栏判定 / classify_line（标题、编号章节、图注、表注、公式、参考文献）/ build_blocks（行距分段、行尾连字符粘合、跨页沿用 in_refs 状态）/ finalize（P/F/T/E/R 编号、location p<c>p、title/abstract 识别）/ 跨页未完结段合并（定位区间 + merged_from）；输出 units.json + segment_map.csv；空文字层标 text_source=none + note=no_text_layer。
+- 写 glossary_tool.py：candidates（缩写、首字母大写短语（≥2 词或 ≥2 次）、2–3gram 频次≥3）；lock（去重、variant 分号、locked/pending 规范化、补 first_location、缺译名/变体含译名/译名冲突 → errors/conflicts + ok=false）；audit（跳过 equation/reference、每批 4 单元、context_prev 80 字符、terms_in_batch、glossary_all 含 [禁用: variant]、masked_src、5 条硬指令）。
+- 写 protect_fill.py：_mask 保留已有占位符；title/section 不掩码；图注表注保留 Figure/Table/图/表 编号前缀；数字/单位、引用、交叉引用 ⟪N/C/R/E⟫ 掩码。restore：占位符回填、缺草稿 [!UNTRANSLATED]、漏占位符 [!UNCLEAR: 占位符缺失]、未登记占位符清除并记 leftover、组装 bilingual.md、更新 stats/source_info/status、按契约字段名语义自动补齐（含 list 契约）、0 单元 → failed + no_text_layer + uncertainty。
+- 写 verify_check.py：C1–C14 独立复算（契约齐全非 null / case_id / 段号序列与 SRC 逐字 / 段号良构 / locked 术语与禁用变体（跳过 reference/equation）/ 术语表自洽 / 占位符残留与回填 / 数字归一 / 引用逐字 / 否定与限定词 / 标记登记 uncertainty / stats 复算（translated 排除原样保留单元）/ status 与 verdict 自洽 + verification 四布尔与计数比对 / 产物齐备与类型）；analyze(..., ablate) 退化仅保留 C1/C2/C14；--emit-into 写 validator_verdict/self_check/gates/verification/stats.verification_rounds；emit 后复算保持幂等。
+- 写 gain_probe.py：from verify_check import analyze；正常 14 项 vs 退化 3 项双跑；11 类污染（漏段/改原文/术语变体/丢数字/占位符残留/未登记 [!UNCLEAR]/stats 虚增/契约置 null/产物缺失/术语表冲突/verification 自述造假）；3 个边界（参考文献原样含术语不误杀、否定缺失 C10、否定保留）；写 result.gain_evidence 与 work/gain_evidence.json。
+- 全链实测（合成 2 页文本层 PDF）：build_skeleton contract 5；segment_units 27 单元（title1/section6/paragraph14/figcap2/tabcap1/equation1/ref2）hf_removed=4；glossary candidates 7 → lock 5 条 locked4/pending1 ok=true；protect 占位符 3（仅纯数值行）；audit 6 批 24 译 3 原样；restore 27 块、回填 3/3、status=success、契约 5 字段补齐；verify PASS 14/14 gates 全 true（数字 30/30、引用 2/2、locked 术语 11 处、残留 0）；gain normal PASS(14)/degraded PASS(3) delta=11 污染 11/11 抓到、退化漏检 10/11、边界 3/3；result.json ≈11.4KB。
+- 边界实测：纯文本输入 + list 契约（9 单元、PASS 14/14、gain 污染 11/11 边界 3/3）；无文字层空内容流 PDF（chars=0 → text_source=none、units=0、status=failed + no_text_layer、verify PASS 12 applied、不编造）；[!UNCLEAR]/[指代] 未登记 → C11 FAIL，登记后 PASS(partial)。
+- 修 bug 记录：protect 曾把 1. Introduction 与 Figure 1. 前缀数字掩码 → title/section 跳过 + caption 前缀保留；verify C5 曾对参考文献原样保留的英文术语误判 → 跳过 reference/equation；C12 translated_units 口径与 restore 不一致（含原样保留单元）→ 复算排除原样保留；verify emit 曾保留旧 issues 与旧 verification 布尔导致二次运行 C13 自欺 → 改为直接覆写并 emit 后复算；gain 边界用例契约取键曾只认 dict → 改用 verify_check.contract_keys（兼容 list）。
+- 文档：SKILL.md 重写（协议 6 条 + 七步命令 + 14 项校验表 + 异常降级表 + 资源边界）；README.md（文件清单/格式约定/命令速查/10 项自测表 S1–S10/v1→v2 诊断表/限制）；SUBMISSION.md（好任务四问对应表 + 好作品 7 脚本 + 好效果 v1→v2 对照）；resources/result-template.json 更新；examples/（example-case.json + 实跑 example-result.json + README）。
+- 本地 pre_submit_check ok → 发布 boerproduct v2 → 生成 trace 并 validate → dry-run → submit（只提交一次，观察 contest_upload_quota）。

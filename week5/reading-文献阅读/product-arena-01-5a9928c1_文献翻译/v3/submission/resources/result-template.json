@@ -1,0 +1,47 @@
+{
+  "_notice": "骨架模板：所有占位符必须替换为真实值；verification_auto 与 gain_evidence 由脚本 --emit-into 回写，不得手填",
+  "case_id": "REPLACE_WITH_ACTUAL_CASE_ID",
+  "task_type": "paper_translation",
+  "status": "partial",
+  "status_reason": "REPLACE_WITH_ACTUAL_REASON（partial 时列未完成单元号与原因）",
+  "source_info": {
+    "file": "",
+    "pages": 0,
+    "language": "en",
+    "text_source": "pdf_text_layer",
+    "translation_scope": "full text"
+  },
+  "outputs": {
+    "bilingual_file": "/app/output/bilingual.md",
+    "glossary_file": "/app/output/glossary.csv",
+    "verification_file": "/app/output/verification.md"
+  },
+  "stats": {
+    "total_units": 0,
+    "translated_units": 0,
+    "flagged_units": 0,
+    "glossary_locked_terms": 0,
+    "glossary_pending_terms": 0,
+    "verification_rounds": 1
+  },
+  "verification": {
+    "alignment_passed": false,
+    "terminology_consistency_passed": false,
+    "number_unit_check_passed": false,
+    "placeholder_leftover_count": 0,
+    "issues": []
+  },
+  "uncertainty": [],
+  "change_log": [],
+  "notes": "",
+  "verification_auto": {
+    "_note": "由 verify_alignment.py --emit-into 回写：{validator, verdict, gates, counts, stats, problems, checks}",
+    "validator": "academic-paper-translate/3.0",
+    "verdict": "REPLACE_BY_SCRIPT"
+  },
+  "gain_evidence": {
+    "_note": "由 gain_probe.py --emit-into 回写；预算不足时写 {\"available\": false, \"reason\": \"budget_exhausted\"}",
+    "available": false,
+    "reason": "REPLACE_BY_SCRIPT_OR_budget_exhausted"
+  }
+}

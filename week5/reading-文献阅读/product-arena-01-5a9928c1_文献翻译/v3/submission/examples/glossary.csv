@@ -1,0 +1,6 @@
+﻿term_en,term_zh,variant,category,first_location,status,note
+adsorption,吸附,吸附作用;吸附现象,process,P1,locked,统一译名（示意）
+activated carbon,活性炭,活性碳,material,P1,locked,材料名（示意）
+chemisorption,化学吸附,化学吸收,process,P3,locked,机理术语（示意）
+rate constant,速率常数,速率常量,kinetics,P3,locked,动力学术语（示意）
+pseudo-second-order,拟二级,伪二级,kinetics,P2,pending,待确认，不作强制（示意）

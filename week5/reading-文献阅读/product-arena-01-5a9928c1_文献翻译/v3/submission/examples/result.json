@@ -1,0 +1,277 @@
+{
+ "_notice": "示意输出（非平台正式案例结果，非正式答案）",
+ "case_id": "demo-translate-001",
+ "task_type": "literature_translation",
+ "status": "partial",
+ "status_reason": "P4 的 exact mechanism 表述含混，已译但标 [!UNCLEAR] 待人工复核；其余 7 个单元全部完成",
+ "source_info": {
+  "source_file": "examples/bilingual.md（示意输入）",
+  "source_lang": "en",
+  "target_lang": "zh",
+  "unit_count": 7
+ },
+ "outputs": {
+  "bilingual": "bilingual.md",
+  "glossary": "glossary.csv",
+  "result": "result.json"
+ },
+ "stats": {
+  "total_units": 7,
+  "translated_units": 7,
+  "flagged_units": 1
+ },
+ "verification": {
+  "alignment_passed": true,
+  "terminology_consistency_passed": true,
+  "number_unit_check_passed": true,
+  "placeholder_leftover_count": 0,
+  "issues": []
+ },
+ "uncertainty": [
+  {
+   "unit_id": "P4",
+   "type": "unclear",
+   "note": "exact mechanism 原文表述含混，译文按字面处理并标 [!UNCLEAR]，建议人工复核"
+  }
+ ],
+ "change_log": [
+  {
+   "unit_id": "P1",
+   "action": "translate",
+   "note": "按术语表锁定 adsorption=吸附、activated carbon=活性炭（示意）"
+  },
+  {
+   "unit_id": "P4",
+   "action": "flag_unclear",
+   "note": "保留原文不确定性，不补造机理判断（示意）"
+  }
+ ],
+ "notes": "示意输出，仅演示 11 个契约字段与核验器接口；verification_auto / gain_evidence 由脚本 --emit-into 回写，不手写。",
+ "verification_auto": {
+  "validator": "academic-paper-translate/3.0",
+  "verdict": "pass",
+  "gates": {
+   "alignment_complete": "enforced",
+   "glossary_enforced": "enforced",
+   "relation_fidelity": "enforced",
+   "traceable_result": "enforced"
+  },
+  "counts": {
+   "checks_total": 11,
+   "checks_applied": 11,
+   "checks_failed": 0,
+   "checks_skipped": 0,
+   "checks_passed": 11
+  },
+  "stats": {
+   "unit_total": 7,
+   "terminology": {
+    "locked_terms": 4,
+    "occurrences": 9,
+    "consistent": 9,
+    "rate": 1.0,
+    "banned_variant_hits": 0
+   },
+   "flagged_unclear": 1,
+   "flagged_untranslated": 0
+  },
+  "problems": [],
+  "checks": [
+   {
+    "id": "C1",
+    "item": "段落对齐：段号唯一、正文 P 连续无缺号、TGT 非空或标 UNTRANSLATED",
+    "expected": "零问题",
+    "applied": true,
+    "match": true,
+    "note": "ok"
+   },
+   {
+    "id": "C2",
+    "item": "单元结构：id|location|kind 齐备、SRC 非空、单元数>0",
+    "expected": "零问题",
+    "applied": true,
+    "match": true,
+    "note": "ok"
+   },
+   {
+    "id": "C3",
+    "item": "locked 术语在译文强制一致、禁用变体零命中（并算一致率）",
+    "expected": "零问题",
+    "applied": true,
+    "match": true,
+    "note": "一致率=1.0（9/9）"
+   },
+   {
+    "id": "C4",
+    "item": "术语表自洽：term_en 不重复、locked 有译名、变体≠译名、status 合法",
+    "expected": "零问题",
+    "applied": true,
+    "match": true,
+    "note": "ok"
+   },
+   {
+    "id": "C5",
+    "item": "数字保留：SRC 数字逐段在 TGT 出现",
+    "expected": "零问题",
+    "applied": true,
+    "match": true,
+    "note": "ok"
+   },
+   {
+    "id": "C6",
+    "item": "单位符号保留：SRC 数字后的单位符号在 TGT 出现",
+    "expected": "零问题",
+    "applied": true,
+    "match": true,
+    "note": "ok"
+   },
+   {
+    "id": "C7",
+    "item": "交叉引用标签：Fig./Table/Eq./Section/Ref. 在 TGT 有对应标签",
+    "expected": "零问题",
+    "applied": true,
+    "match": true,
+    "note": "ok"
+   },
+   {
+    "id": "C8",
+    "item": "否定与限定词：not/no/only/at least/may 等在 TGT 有对应表达",
+    "expected": "零问题",
+    "applied": true,
+    "match": true,
+    "note": "ok"
+   },
+   {
+    "id": "C9",
+    "item": "占位符残留：TGT 不得出现 SRC 不存在的 ⟪…⟫",
+    "expected": "零问题",
+    "applied": true,
+    "match": true,
+    "note": "ok"
+   },
+   {
+    "id": "C10",
+    "item": "[!UNCLEAR]/[!UNTRANSLATED]/[指代] 标记在 result.uncertainty 登记",
+    "expected": "零问题",
+    "applied": true,
+    "match": true,
+    "note": "ok"
+   },
+   {
+    "id": "C11",
+    "item": "result 契约/统计/自述诚实性：契约齐全、status 合法、stats 与双语一致、verification 不虚报",
+    "expected": "零问题",
+    "applied": true,
+    "match": true,
+    "note": "ok"
+   }
+  ]
+ },
+ "gain_evidence": {
+  "available": true,
+  "tool": "academic-paper-translate/3.0",
+  "mode": "mechanism_ablation",
+  "mechanism": "术语表强制：locked 术语全篇强制一致译名 + 禁用变体扫描 + 术语表自洽（C3/C4 → 闸门 glossary_enforced）",
+  "ablation_flag": "--ablate all",
+  "disabled_checks": [
+   "C3",
+   "C4"
+  ],
+  "mechanism_map": {
+   "glossary_enforced": {
+    "checks": [
+     "C3",
+     "C4"
+    ],
+    "ablatable": true,
+    "effect": "关闭后不再拦截术语不一致/禁用变体/术语表自相矛盾"
+   },
+   "relation_fidelity": {
+    "checks": [
+     "C5",
+     "C6",
+     "C7",
+     "C8",
+     "C9"
+    ],
+    "ablatable": false,
+    "effect": "始终开启：数字、单位、交叉引用、否定/限定、占位符"
+   },
+   "traceable_result": {
+    "checks": [
+     "C10",
+     "C11"
+    ],
+    "ablatable": false,
+    "effect": "始终开启：标记登记与 result 契约/统计/自述诚实性"
+   },
+   "alignment_complete": {
+    "checks": [
+     "C1",
+     "C2"
+    ],
+    "ablatable": false,
+    "effect": "始终开启：段号连续唯一、单元结构完备"
+   }
+  },
+  "failure_conditions": [
+   "仅对 locked 且 term_en 非空的术语强制；pending 术语只提示不拦截",
+   "术语匹配按英文子串（大小写不敏感），词形变化（复数/派生）可能漏配",
+   "数字/单位检查对 [!UNTRANSLATED] 单元跳过（未译单元由 C10/C11 管）",
+   "否定/限定词表为启发式正则，同义改写可能漏报或误报，需人工复核清单兜底",
+   "机制消融只证明「关掉术语强制后本校验器确实少拦一类缺陷」，不等于平台基础 Agent 白板对照"
+  ],
+  "input_digest_sha256_16": "f14b52a3b9ccb81f",
+  "full_arm": {
+   "verdict": "pass",
+   "checks_applied": 11,
+   "checks_failed": 0,
+   "gates": {
+    "alignment_complete": "enforced",
+    "glossary_enforced": "enforced",
+    "relation_fidelity": "enforced",
+    "traceable_result": "enforced"
+   },
+   "terminology": {
+    "locked_terms": 4,
+    "occurrences": 9,
+    "consistent": 9,
+    "rate": 1.0,
+    "banned_variant_hits": 0
+   }
+  },
+  "degraded_arm": {
+   "verdict": "pass",
+   "checks_applied": 9,
+   "checks_failed": 0,
+   "gates": {
+    "alignment_complete": "enforced",
+    "glossary_enforced": "skipped_ablation",
+    "relation_fidelity": "enforced",
+    "traceable_result": "enforced"
+   }
+  },
+  "delta": {
+   "checks_applied": -2,
+   "gates_skipped": [
+    "glossary_enforced"
+   ]
+  },
+  "pollution_selftest": {
+   "defects_total": 19,
+   "caught_by_full_arm": 19,
+   "caught_by_degraded_arm": 15,
+   "ablation_only_caught": [
+    "glossary_term_not_enforced",
+    "glossary_banned_variant",
+    "glossary_locked_missing_zh",
+    "glossary_status_invalid"
+   ]
+  },
+  "boundaries_selftest": {
+   "passed": 11,
+   "total": 11
+  },
+  "honest_note": "本增益证据为同输入机制消融（同一校验器分别跑完整臂与 --ablate all 臂），不是平台白板对照；平台基础 Agent 与 Skill Agent 的对照由评测方生成。"
+ }
+}

@@ -1,0 +1,40 @@
+{
+  "_notice": "示意案例（非平台正式测试案例，非正式答案），仅用于演示输入契约与调用方式",
+  "case_id": "demo-translate-001",
+  "task_type": "literature_translation",
+  "source_lang": "en",
+  "target_lang": "zh",
+  "material": {
+    "kind": "bilingual_source_unit_list",
+    "note": "示意：真实案例由平台提供 /input/case.json 与原文（PDF 或文本）"
+  },
+  "output_contract": {
+    "required_fields": [
+      "case_id",
+      "task_type",
+      "status",
+      "status_reason",
+      "source_info",
+      "outputs",
+      "stats",
+      "verification",
+      "uncertainty",
+      "change_log",
+      "notes"
+    ],
+    "outputs": ["bilingual.md", "glossary.csv", "result.json"],
+    "status_values": ["success", "partial", "failed", "blocked"],
+    "unit_id_rules": {
+      "paragraph": "P###（正文连续编号，不跳号）",
+      "figure_caption": "F##",
+      "table": "T##",
+      "equation": "E##",
+      "reference": "R###"
+    },
+    "marker_rules": [
+      "[!UNCLEAR: 原因] 原文语义不清或术语无把握",
+      "[!UNTRANSLATED: 原因] 未译单元，须同时登记 uncertainty",
+      "[指代: xxx] 指代对象按原文回填或注明存疑"
+    ]
+  }
+}

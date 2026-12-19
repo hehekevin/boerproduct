@@ -1,0 +1,26 @@
+{"role": "user", "content": "参加 Bohrium 产品赛（bohr-product）题目「公式解析与数学推理」（challenge-id: challenge-7c37626c）。请完整阅读题目文件 task.md，按题目要求与 Harbor 运行契约创作参赛 Skill 并交付到 submission/ 目录：SKILL.md（有效 name/description YAML frontmatter）+ 实际使用的脚本与文本资源 + 使用说明 + 最小调用示例 + SUBMISSION.md（好任务/好作品/好效果）+ GITHUB_URL.txt。评分维度：实际效果40/使用增益25/创新增益15/可靠体验10/生态贡献10 + GitHub 5。"}
+{"role": "assistant", "content": "[第1步] 阅读 task.md 与 /input 输入结构，确认题面要求、评分维度、交付契约与资源上限。"}
+{"role": "assistant", "content": "[第2步] 我历史提交：150423=65.6667、141375=64.6667、103826=65.6667、92133=62.3333；150306=pending_review；场最高 83。"}
+{"role": "assistant", "content": "[第3步] v2 诊断（对照 fresh 题面新增「本版明确的共同输入与可评范围」）："}
+{"role": "assistant", "content": "[第4步] 无「来源 ID / source-formulas ⊆ publisher-source」守恒校验；`source_locator` 未强制含来源 ID；"}
+{"role": "assistant", "content": "[第5步] 无结构保真校验（源 mfrac/msub/msup/msqrt/希腊字母 是否进 latex）；"}
+{"role": "assistant", "content": "[第6步] 无确定性总校验（C1–C14）与增益探针（正常/退化/污染/边界），无 `SUBMISSION.md`；"}
+{"role": "assistant", "content": "[第7步] 宣称「所有脚本退出码恒 0」但 mathml2latex/formula_check/schema_guard 实际返回 1/2/3；"}
+{"role": "assistant", "content": "[第8步] `formula_check` 的 gap 登记检查过粗（blob 含 \"gap\" 即放行）；`result_scaffold` 不补 `sources`；"}
+{"role": "assistant", "content": "[第9步] 缺失分支无专门守门（可填 computed、可反推公式、可冒充 answered）。"}
+{"role": "assistant", "content": "[第10步] 分支发现：`mathml2latex.py --discover` 判 catalog / missing（source-formulas 优先，其次 publisher-source）。"}
+{"role": "assistant", "content": "[第11步] 转换加固：保留来源 ID（id/xml:id/data-id/name）、输出 `source_locator`、`mathml_tags`、`greek` 供结构保真对照；"}
+{"role": "assistant", "content": "[第12步] 符号对账加固：剔除 `\\mathrm{}`/`\\text{}` 文本与多字母上下标；单字母上下标计入；保留白名单复算。"}
+{"role": "assistant", "content": "[第13步] 重写 `verify_check.py`：C1–C14（契约、status 诚实、目录覆盖、latex 规范、结构保真+来源守恒、变量 provenance、"}
+{"role": "assistant", "content": "[第14步] 新增 `gain_probe.py`：正常 14/14 vs 退化（仅 C1）1/14，差 13 项；22 类污染（19 类 catalog + 3 类 missing）"}
+{"role": "assistant", "content": "[第15步] `result_scaffold.py` 补 `sources` 与 `--formulas` 回填；`schema_guard.py` 退出码 0；`check_result.py` 兼容入口。"}
+{"role": "assistant", "content": "[第16步] 文档：SKILL.md（分支 2A/2B、C1–C14 表、异常表）、references/formula-rules.md、resources/{result-template.json,checklist.md}、"}
+{"role": "assistant", "content": "[第17步] 合成 catalog 探针（3 源节点 + publisher 4 节点）：discover=catalog；转换 3/3 full 保留来源 ID；"}
+{"role": "assistant", "content": "[第18步] gain_probe：verdict PASS；baseline 14、degraded 1、delta 13；22/22 污染被抓且 22/22 命中预期检查项；"}
+{"role": "assistant", "content": "[第19步] 真实缺失分支探针：discover=missing；verify_check PASS 14/14（连跑 2 次）。"}
+{"role": "assistant", "content": "[第20步] 畸形边界：截断 XML→partial 非空文本规范；未知实体→full 非空；纯文本→partial；`--discover` 缺失→missing；"}
+{"role": "assistant", "content": "[第21步] 提交包仅文本（≤50 文件、单文件 ≤500KB、总量 ≤2MB）；无第三方依赖（纯标准库）；不预置正式答案。"}
+{"role": "assistant", "content": "[第22步] 限制：mtable 矩阵转换有限（partial）；多字母缩写整体登记；文本通道不保证结构层级；缺失分支不反推不填 0。"}
+{"role": "assistant", "content": "[第23步] GitHub 链接见 `GITHUB_URL.txt`（指向 week5/.../challenge-7c37626c_公式解析/v3/submission）。"}
+{"role": "assistant", "content": "[第24步] 完成交付物并自查：文件清单共 21 个：\nGITHUB_URL.txt (181 bytes)\nREADME.md (9153 bytes)\nSKILL.md (14952 bytes)\nSUBMISSION.md (7196 bytes)\nworklog.md (3750 bytes)\nexamples/README.md (5166 bytes)\nexamples/example-case.json (343 bytes)\nexamples/example-publisher-source.xml.txt (1517 bytes)\nexamples/example-result.json (9204 bytes)\nexamples/example-source-formulas.xml.txt (877 bytes)\nexamples/example-verify_check.json (1512 bytes)\nreferences/formula-rules.md (3744 bytes)\nresources/checklist.md (2773 bytes)\nresources/result-template.json (1991 bytes)\nscripts/check_result.py (465 bytes)\nscripts/gain_probe.py (23609 bytes)\nscripts/mathml2latex.py (21556 bytes)\nscripts/result_scaffold.py (9448 bytes)\nscripts/schema_guard.py (5005 bytes)\nscripts/symbol_audit.py (8525 bytes)\nscripts/verify_check.py (46656 bytes)"}
+{"role": "assistant", "content": "[第25步] 自查通过：SKILL.md frontmatter 合法；脚本 py_compile 通过；全 UTF-8 文本；文件数/单文件/总量均在限内；示例链本地实测 PASS；准备提交。"}

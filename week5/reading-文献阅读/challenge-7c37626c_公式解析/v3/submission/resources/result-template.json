@@ -1,0 +1,40 @@
+{
+  "case_id": "<case.json 的 case_id>",
+  "status": "partial | answered | insufficient_evidence | input_error",
+  "sources": [
+    {"source_id": "source-formulas.xml", "file": "source-formulas.xml",
+     "kind": "formula_xml", "math_nodes": 0, "sha256": "<由转换清单回填>",
+     "branch": "catalog | missing", "note": "原样副本/派生子集说明"}
+  ],
+  "result": {
+    "formulas": [
+      {"formula_id": "<源节点 ID>", "source_id": "<源节点 ID>",
+       "source_locator": "source-formulas.xml#<ID>", "latex": "\\frac{...}{...}",
+       "conversion": "full | partial | failed", "ambiguity_notes": null}
+    ],
+    "variables": [
+      {"symbol": "η", "latex": "\\eta", "definition": "<原文定义>", "units": "%",
+       "range": null, "first_defined_at": "§1 p01",
+       "provenance": "原文定义 | 上下文推断 | 常识补充"}
+    ],
+    "derivations": [
+      {"step_no": 1, "expression": "…", "using": ["<假设/近似/边界条件>"],
+       "depends_on": ["<公式 ID 或前序步>"], "why_valid": "…", "gap": false}
+    ],
+    "verification": [
+      {"formula_id": "<公式 ID>", "inputs": [{"symbol": "P_out", "value": 1.42, "units": "W", "source": "§1 p01"}],
+       "expected": 44.65, "computed": 44.65, "within_tolerance": true,
+       "status": "verified | not_recomputable | conflict", "missing": [], "notes": "…"}
+    ],
+    "coverage": {"formulas_total": 0, "converted_full": 0, "variables_defined": 0,
+                 "derivation_steps": 0, "verified": 0, "not_recomputable": false}
+  },
+  "claims": [
+    {"claim_id": "k-01", "text": "…", "kind": "reported | inferred",
+     "source_id": "source-formulas.xml", "location": "source-formulas.xml#f1 / §1 p01",
+     "evidence": [{"paragraph_id": "p01", "quote": "<原文逐字引文>"}]}
+  ],
+  "uncertainties": {"unreported": [], "unverifiable": [], "conflicts": [], "human_review": [],
+                    "summary": "…"},
+  "changelog": [{"step": "discover", "change": "…"}]
+}

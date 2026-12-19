@@ -1,0 +1,89 @@
+{
+ "ok": true,
+ "verdict": "PASS",
+ "checks_executed": 14,
+ "checks_passed": 14,
+ "checks_failed": [],
+ "disabled": [],
+ "gates": {
+  "branch": "catalog",
+  "contract_ok": true,
+  "catalog_coverage_ok": true,
+  "symbols_ok": true,
+  "numeric_ok": true,
+  "missing_branch_honest": true,
+  "outputs_ok": true
+ },
+ "counts": {
+  "formulas": 3,
+  "variables": 8,
+  "derivations": 3,
+  "verification": 3,
+  "claims": 3,
+  "catalog_nodes": 3
+ },
+ "problems": [],
+ "n_problems": 0,
+ "checks": {
+  "C1": {
+   "ok": true,
+   "problems": []
+  },
+  "C2": {
+   "ok": true,
+   "problems": []
+  },
+  "C3": {
+   "ok": true,
+   "problems": []
+  },
+  "C4": {
+   "ok": true,
+   "problems": []
+  },
+  "C5": {
+   "ok": true,
+   "problems": []
+  },
+  "C6": {
+   "ok": true,
+   "problems": []
+  },
+  "C7": {
+   "ok": true,
+   "problems": []
+  },
+  "C8": {
+   "ok": true,
+   "problems": []
+  },
+  "C9": {
+   "ok": true,
+   "problems": []
+  },
+  "C10": {
+   "ok": true,
+   "problems": []
+  },
+  "C11": {
+   "ok": true,
+   "problems": []
+  },
+  "C12": {
+   "ok": true,
+   "problems": []
+  },
+  "C13": {
+   "ok": true,
+   "problems": []
+  },
+  "C14": {
+   "ok": true,
+   "problems": []
+  }
+ },
+ "evidence_basis": "确定性规则校验：源公式目录节点/来源 ID/结构标记对照源 XML，符号对账用 symbol_audit.extract_symbols，数值用相对误差复算",
+ "case_id": "probe-catalog-01",
+ "pre_verdict": "PASS",
+ "pre_failed": []
+}

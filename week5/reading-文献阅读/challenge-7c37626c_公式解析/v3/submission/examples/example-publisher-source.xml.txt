@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE article PUBLIC "-//NLM//DTD JATS (Z39.96) Journal Publishing DTD v1.2 20190208//EN" "JATS-journalpublishing1.dtd">
+<article xmlns:m="http://www.w3.org/1998/Math/MathML">
+ <body>
+  <sec id="s1"><title>1. Introduction</title>
+   <p id="p01">The energy conversion efficiency &eta; of the device is defined as
+    <m:math id="f1"><m:mrow><m:mi>&eta;</m:mi><m:mo>=</m:mo>
+      <m:mfrac><m:msub><m:mi>P</m:mi><m:mi>out</m:mi></m:msub>
+      <m:msub><m:mi>P</m:mi><m:mi>in</m:mi></m:msub></m:mfrac>
+      <m:mo>&times;</m:mo><m:mn>100</m:mn><m:mo>%</m:mo></m:mrow></m:math>,
+    where P<sub>out</sub> is output power and P<sub>in</sub> is input power (both in W).</p>
+   <p id="p02">The kinetic energy is
+    <m:math id="f2"><m:mrow><m:mi>E</m:mi><m:mo>=</m:mo><m:mfrac><m:mn>1</m:mn><m:mn>2</m:mn></m:mfrac>
+      <m:mi>m</m:mi><m:msup><m:mi>v</m:mi><m:mn>2</m:mn></m:msup></m:mrow></m:math>,
+    where m is mass (kg) and v is speed (m/s).</p>
+   <p id="p03">The characteristic length is
+    <m:math id="f3"><m:mrow><m:mi>&rho;</m:mi><m:mo>=</m:mo><m:msqrt><m:mfrac><m:mi>A</m:mi><m:mi>&pi;</m:mi></m:mfrac></m:msqrt></m:mrow></m:math>,
+    where A is area (m<sup>2</sup>).</p>
+   <p id="p04">An auxiliary relation <m:math id="f4"><m:mrow><m:mi>&Delta;</m:mi><m:mi>t</m:mi><m:mo>=</m:mo><m:msub><m:mi>t</m:mi><m:mi>f</m:mi></m:msub><m:mo>&minus;</m:mo><m:msub><m:mi>t</m:mi><m:mi>i</m:mi></m:msub></m:mrow></m:math> is given for reference.</p>
+  </sec>
+ </body>
+</article>

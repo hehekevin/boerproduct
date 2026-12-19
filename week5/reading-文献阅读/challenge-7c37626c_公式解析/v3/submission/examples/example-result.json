@@ -1,0 +1,358 @@
+{
+ "case_id": "probe-catalog-01",
+ "status": "partial",
+ "sources": [
+  {
+   "source_id": "source-formulas.xml",
+   "file": "source-formulas.xml",
+   "kind": "formula_xml",
+   "math_nodes": 3,
+   "sha256": "372cd5011e3b7900917be075d2d55f5c4055f15c75b88a9a35ae04bb0ffc23fb",
+   "branch": "catalog",
+   "note": "source-formulas.xml 为 publisher-source.xml 实际公式节点的派生子集，保留 MathML 分式/上下标与来源 ID（f1,f2,f3）；公式目录不是线性化答案或推导"
+  },
+  {
+   "source_id": "publisher-source.xml",
+   "file": "publisher-source.xml",
+   "kind": "publisher_xml",
+   "sha256": "35aca73981868870d78d6b2bc16a04d8473d72aed630a5b4761256a3a1195c36",
+   "note": "已提供原始出版商 XML 的原样副本（含 DOCTYPE/命名实体，带 f1–f4）"
+  },
+  {
+   "source_id": "case.json",
+   "file": "case.json",
+   "kind": "case_meta"
+  }
+ ],
+ "result": {
+  "formulas": [
+   {
+    "formula_id": "f1",
+    "source_id": "f1",
+    "source_locator": "source-formulas.xml#f1",
+    "latex": "\\eta = \\frac{P_{\\mathrm{out}}}{P_{\\mathrm{in}}} \\times 100 \\%",
+    "conversion": "full",
+    "ambiguity_notes": null
+   },
+   {
+    "formula_id": "f2",
+    "source_id": "f2",
+    "source_locator": "source-formulas.xml#f2",
+    "latex": "E = \\frac{1}{2} m v^{2}",
+    "conversion": "full",
+    "ambiguity_notes": null
+   },
+   {
+    "formula_id": "f3",
+    "source_id": "f3",
+    "source_locator": "source-formulas.xml#f3",
+    "latex": "\\rho = \\sqrt{\\frac{A}{\\pi}}",
+    "conversion": "full",
+    "ambiguity_notes": null
+   }
+  ],
+  "variables": [
+   {
+    "symbol": "η",
+    "latex": "\\eta",
+    "definition": "能量转换效率",
+    "units": "%",
+    "range": "0–100",
+    "first_defined_at": "§1 p01",
+    "provenance": "原文定义"
+   },
+   {
+    "symbol": "P",
+    "latex": "P",
+    "definition": "功率（P_out 输出功率、P_in 输入功率）",
+    "units": "W",
+    "range": null,
+    "first_defined_at": "§1 p01",
+    "provenance": "原文定义"
+   },
+   {
+    "symbol": "E",
+    "latex": "E",
+    "definition": "动能",
+    "units": "J",
+    "range": null,
+    "first_defined_at": "§1 p02",
+    "provenance": "原文定义"
+   },
+   {
+    "symbol": "m",
+    "latex": "m",
+    "definition": "质量",
+    "units": "kg",
+    "range": null,
+    "first_defined_at": "§1 p02",
+    "provenance": "原文定义"
+   },
+   {
+    "symbol": "v",
+    "latex": "v",
+    "definition": "速度",
+    "units": "m/s",
+    "range": null,
+    "first_defined_at": "§1 p02",
+    "provenance": "原文定义"
+   },
+   {
+    "symbol": "ρ",
+    "latex": "\\rho",
+    "definition": "特征长度",
+    "units": "m",
+    "range": null,
+    "first_defined_at": "§1 p03",
+    "provenance": "原文定义"
+   },
+   {
+    "symbol": "A",
+    "latex": "A",
+    "definition": "面积",
+    "units": "m^2",
+    "range": null,
+    "first_defined_at": "§1 p03",
+    "provenance": "原文定义"
+   },
+   {
+    "symbol": "π",
+    "latex": "\\pi",
+    "definition": "圆周率（数学常数）",
+    "units": "1",
+    "range": null,
+    "first_defined_at": "§1 p03",
+    "provenance": "常识补充"
+   }
+  ],
+  "derivations": [
+   {
+    "step_no": 1,
+    "expression": "\\eta = \\frac{P_{\\mathrm{out}}}{P_{\\mathrm{in}}} \\times 100\\%",
+    "using": [
+     "P_in > 0（效率定义域）",
+     "P_out 与 P_in 同为 W，比值无量纲"
+    ],
+    "depends_on": [
+     "f1"
+    ],
+    "why_valid": "效率定义为输出功率/输入功率×100%，与原文 f1 一致；分子分母各自保留 out/in 下标不合并",
+    "gap": false
+   },
+   {
+    "step_no": 2,
+    "expression": "E = \\frac{1}{2} m v^{2}",
+    "using": [
+     "经典低速近似 v ≪ c"
+    ],
+    "depends_on": [
+     "f2"
+    ],
+    "why_valid": "原文直接给出动能关系式，质量与速度平方的系数为 1/2",
+    "gap": false
+   },
+   {
+    "step_no": 3,
+    "expression": "\\rho = \\sqrt{A/\\pi}",
+    "using": [
+     "A 为面积、π 为圆周率（常识补充已登记）"
+    ],
+    "depends_on": [
+     "f3"
+    ],
+    "why_valid": "原文直接定义特征长度，未给出从面积到 ρ 的推导步骤，按直录处理并登记 gap",
+    "gap": true
+   }
+  ],
+  "verification": [
+   {
+    "formula_id": "f1",
+    "inputs": [
+     {
+      "symbol": "P_out",
+      "value": 1.42,
+      "units": "W",
+      "source": "§1 p01 合成示值"
+     },
+     {
+      "symbol": "P_in",
+      "value": 3.18,
+      "units": "W",
+      "source": "§1 p01 合成示值"
+     }
+    ],
+    "expected": 44.65,
+    "computed": 44.65,
+    "within_tolerance": true,
+    "status": "verified",
+    "missing": [],
+    "notes": "1.42/3.18*100=44.6541%≈44.65%，相对误差<0.01%"
+   },
+   {
+    "formula_id": "f2",
+    "inputs": [
+     {
+      "symbol": "m",
+      "value": 2.0,
+      "units": "kg",
+      "source": "§1 p02 合成示值"
+     },
+     {
+      "symbol": "v",
+      "value": 3.0,
+      "units": "m/s",
+      "source": "§1 p02 合成示值"
+     }
+    ],
+    "expected": 9.0,
+    "computed": 9.0,
+    "within_tolerance": true,
+    "status": "verified",
+    "missing": [],
+    "notes": "0.5*2.0*3.0^2=9.0 J"
+   },
+   {
+    "formula_id": "f3",
+    "inputs": [],
+    "expected": null,
+    "computed": null,
+    "within_tolerance": null,
+    "status": "not_recomputable",
+    "missing": [
+     "原文未给出面积 A 的数值，无法复算 ρ"
+    ],
+    "notes": "缺输入按 not_recomputable 登记，不反推数值、不填 0"
+   }
+  ],
+  "coverage": {
+   "formulas_total": 3,
+   "converted_full": 3,
+   "variables_defined": 8,
+   "derivation_steps": 3,
+   "verified": 2,
+   "not_recomputable": true
+  }
+ },
+ "claims": [
+  {
+   "claim_id": "k-01",
+   "text": "效率公式 η = P_out/P_in × 100% 已按 MathML 结构还原为 LaTeX 并核验 44.65%",
+   "kind": "reported",
+   "source_id": "source-formulas.xml",
+   "location": "source-formulas.xml#f1 / §1 p01",
+   "evidence": [
+    {
+     "paragraph_id": "p01",
+     "quote": "The energy conversion efficiency η of the device is defined as"
+    }
+   ]
+  },
+  {
+   "claim_id": "k-02",
+   "text": "动能公式 E = ½ m v² 保留上标层级并复算 9.0 J",
+   "kind": "reported",
+   "source_id": "source-formulas.xml",
+   "location": "source-formulas.xml#f2 / §1 p02",
+   "evidence": [
+    {
+     "paragraph_id": "p02",
+     "quote": "The kinetic energy is"
+    }
+   ]
+  },
+  {
+   "claim_id": "k-03",
+   "text": "特征长度 ρ = sqrt(A/π) 因缺 A 数值按 not_recomputable 登记",
+   "kind": "inferred",
+   "source_id": "source-formulas.xml",
+   "location": "source-formulas.xml#f3 / §1 p03",
+   "evidence": [
+    {
+     "paragraph_id": "p03",
+     "quote": "where A is area"
+    }
+   ]
+  }
+ ],
+ "uncertainties": {
+  "unreported": [
+   {
+    "type": "derivation_gap",
+    "step_no": 3,
+    "note": "f3 为原文直接定义，未给推导步骤"
+   }
+  ],
+  "unverifiable": [
+   {
+    "type": "formula",
+    "formula_id": "f3",
+    "note": "缺 A 数值，无法数值复算"
+   }
+  ],
+  "conflicts": [],
+  "human_review": [
+   {
+    "symbol": "π",
+    "note": "圆周率按常识补充并显式标注 provenance=常识补充"
+   }
+  ],
+  "summary": "catalog 分支：3 个源公式节点全部还原并保留来源 ID；2 个 verified、1 个 not_recomputable；1 个推导 gap 已登记。合成探针，非正式案例结果。"
+ },
+ "changelog": [
+  {
+   "step": "discover",
+   "change": "识别 branch=catalog：source-formulas.xml 3 节点、publisher-source.xml 4 节点"
+  },
+  {
+   "step": "convert",
+   "change": "mathml2latex 五级容错转换 3 个节点，全部 conversion=full，来源 ID/source_locator 保留"
+  },
+  {
+   "step": "variables",
+   "change": "8 个符号入变量表（7 原文定义 + 1 常识补充已登记）"
+  },
+  {
+   "step": "verify",
+   "change": "2 个 verified（相对误差<1%）、1 个 not_recomputable（缺 A）；verify_check 自检"
+  }
+ ],
+ "self_check": {
+  "verdict": "PASS",
+  "checks_failed": [],
+  "checks_passed": 13,
+  "checks_executed": 13,
+  "gates": {
+   "branch": "catalog",
+   "contract_ok": true,
+   "catalog_coverage_ok": true,
+   "symbols_ok": true,
+   "numeric_ok": true,
+   "missing_branch_honest": true,
+   "outputs_ok": true
+  },
+  "counts": {
+   "formulas": 3,
+   "variables": 8,
+   "derivations": 3,
+   "verification": 3,
+   "claims": 3,
+   "catalog_nodes": 3
+  },
+  "n_problems": 0,
+  "problems": [],
+  "recorded_by": "verify_check.py --emit-into",
+  "note": "内容级自检记录（C1–C12/C14；C13 自检一致性在下次运行复算）"
+ },
+ "gain_evidence": {
+  "verdict": "PASS",
+  "baseline_passed": 14,
+  "degraded_passed": 1,
+  "delta_checks_passed": 13,
+  "pollutions_total": 22,
+  "pollutions_caught": 22,
+  "pollutions_caught_by_expected": 22,
+  "pollutions_caught_in_degraded": 0,
+  "boundaries_pass": true,
+  "detail_file": "gain_evidence.json"
+ }
+}

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<source-formulas xmlns:m="http://www.w3.org/1998/Math/MathML" source="artifacts/publisher-source.xml">
+ <formula-node para="p01">
+  <m:math id="f1"><m:mrow><m:mi>&eta;</m:mi><m:mo>=</m:mo>
+    <m:mfrac><m:msub><m:mi>P</m:mi><m:mi>out</m:mi></m:msub>
+    <m:msub><m:mi>P</m:mi><m:mi>in</m:mi></m:msub></m:mfrac>
+    <m:mo>&times;</m:mo><m:mn>100</m:mn><m:mo>%</m:mo></m:mrow></m:math>
+ </formula-node>
+ <formula-node para="p02">
+  <m:math id="f2"><m:mrow><m:mi>E</m:mi><m:mo>=</m:mo><m:mfrac><m:mn>1</m:mn><m:mn>2</m:mn></m:mfrac>
+    <m:mi>m</m:mi><m:msup><m:mi>v</m:mi><m:mn>2</m:mn></m:msup></m:mrow></m:math>
+ </formula-node>
+ <formula-node para="p03">
+  <m:math id="f3"><m:mrow><m:mi>&rho;</m:mi><m:mo>=</m:mo><m:msqrt><m:mfrac><m:mi>A</m:mi><m:mi>&pi;</m:mi></m:mfrac></m:msqrt></m:mrow></m:math>
+ </formula-node>
+</source-formulas>

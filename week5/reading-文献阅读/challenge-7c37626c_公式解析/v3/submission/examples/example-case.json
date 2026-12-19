@@ -1,0 +1,6 @@
+{
+ "case_id": "probe-catalog-01",
+ "task": "解析论文公式为 LaTeX，给变量表、推导分步与数值核验（合成探针，非正式案例）",
+ "artifacts": ["artifacts/publisher-source.xml", "artifacts/source-formulas.xml"],
+ "output_contract": ["case_id", "status", "sources", "result", "claims", "uncertainties", "changelog"]
+}

@@ -1,0 +1,9 @@
+{
+ "tolerances": [
+  {
+   "metric": "RMSE",
+   "tolerance": "±10%",
+   "basis": "合成案例：论文 §3 声明 ±10% 容差（示意，非正式案例）"
+  }
+ ]
+}

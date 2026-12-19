@@ -1,0 +1,101 @@
+{
+ "_note": "result.json 结构模板（占位符，示意用法，非正式答案）。照抄键名后填真实值；未知保持 null/空数组，不要编造。",
+ "case_id": "<抄 /input/case.json 的 case_id>",
+ "status": "partial",
+ "result": {
+  "material_gaps": [],
+  "environment": {
+   "python_version": "<实际版本>",
+   "packages": "stdlib-only",
+   "seed": null,
+   "hardware_note": "<照实>"
+  },
+  "parameters": [
+   {
+    "parameter": "<名>",
+    "value": 0,
+    "source_class": "paper_explicit|code_inferred|self_set",
+    "source_location": "<§x/代码:行/self_set 理由>",
+    "conflict": null,
+    "recomputable": true,
+    "missing_for_recompute": null
+   }
+  ],
+  "candidates": [
+   {
+    "candidate_id": "<A>",
+    "entry": "<file.py::fn>",
+    "ran": true,
+    "run_log": "<关键输出>",
+    "failure_stage": null
+   }
+  ],
+  "metric_checks": [
+   {
+    "metric": "<指标>",
+    "candidate_id": "<A>",
+    "paper_value": 0,
+    "computed_value": 0,
+    "tolerance": "±10%（事前声明）",
+    "within_tolerance": true,
+    "notes": "<口径/合成试验说明>",
+    "recomputable": true,
+    "missing_for_recompute": null
+   }
+  ],
+  "attributions": [
+   {
+    "metric": "<指标(候选)>",
+    "delta": "<+x%>",
+    "attribution": "environment|data|implementation|paper_underspecification",
+    "evidence": "<具体位置>",
+    "follow_up": "<下一步>"
+   }
+  ],
+  "verdict": "reproduced|partially_reproduced|not_reproduced|cannot_verify",
+  "verdict_basis": "<一句话依据>"
+ },
+ "claims": [
+  {
+   "claim_id": "k-01",
+   "text": "<论文摘录+本方计算值+差异说明>",
+   "kind": "reported|inferred",
+   "source_id": "<来源 id>",
+   "location": "<§x / metric_checks[0]>",
+   "evidence": [
+    {
+     "paragraph_id": "<段>",
+     "quote": "<材料中逐字存在的原句>"
+    }
+   ]
+  }
+ ],
+ "uncertainties": {
+  "unreported": [],
+  "unverifiable": [],
+  "conflicts": [],
+  "human_review": [],
+  "summary": ""
+ },
+ "changelog": [
+  {
+   "step": "S0",
+   "change": "<做了什么>"
+  }
+ ],
+ "verification": {
+  "verdict": "fail",
+  "gates": {
+   "tolerance_recompute": "enforced",
+   "tolerance_declared": "skipped_not_provided",
+   "claims_coverage": "enforced",
+   "quote_verbatim": "skipped_not_provided"
+  },
+  "checks": [],
+  "problems": []
+ },
+ "gain_evidence": {
+  "available": false,
+  "reason": "budget_exhausted"
+ }
+}

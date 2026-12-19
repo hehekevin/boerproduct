@@ -1,0 +1,28 @@
+{
+  "_comment": "result.json 骨架模板（v3）。result 内的键必须与 /input/case.json 的 output_contract 一一对应（build_skeleton.py 会自动落骨架）；非规范键名由 pdf_structure.py 按词根别名回填，映射不了填 unknown + uncertainty。最后跑 verify_check.py --emit-into 写入 validator_verdict/self_check/gates/unbacked_numbers。",
+  "case_id": "REPLACE_WITH_CASE_ID",
+  "status": "partial",
+  "status_reason": "skeleton created, awaiting extraction",
+  "result": {
+    "sections": null,
+    "paragraphs": null,
+    "figures": null,
+    "tables": null,
+    "formulas": null,
+    "references": null
+  },
+  "evidence": {
+    "pdf_path": "REPLACE_WITH_PDF_PATH",
+    "pages": [],
+    "coverage": {}
+  },
+  "uncertainty": [],
+  "changes": [
+    { "step": "skeleton", "note": "骨架已建，契约键来自 output_contract" }
+  ],
+  "validator_verdict": "PASS",
+  "self_check": [],
+  "gates": {},
+  "unbacked_numbers": [],
+  "changelog": []
+}

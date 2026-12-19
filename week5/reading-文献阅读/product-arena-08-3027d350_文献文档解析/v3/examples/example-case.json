@@ -1,0 +1,12 @@
+{
+ "case_id": "demo-pdfparse-001",
+ "title": "Reading 01 demo",
+ "output_contract": {
+  "sections": null,
+  "paragraphs": null,
+  "figures": null,
+  "tables": null,
+  "formulas": null,
+  "references": null
+ }
+}

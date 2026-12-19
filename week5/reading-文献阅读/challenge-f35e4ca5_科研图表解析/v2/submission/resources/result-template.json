@@ -1,0 +1,138 @@
+{
+  "_note": "结构模板（占位符，示意用法，非正式答案）。照抄键名后逐项填真实值；unknown 处保持 null/空数组，不要编造。",
+  "case_id": "<抄 /input/case.json 的 case_id>",
+  "status": "partial",
+  "status_reason": "<非 answered 时写原因与人工接管位置>",
+  "result": {
+    "objects": [
+      {
+        "object_id": "<工单 object_id>",
+        "kind": "image|table",
+        "file": "<相对 /input 的路径>",
+        "image_class": "photo|schematic|plot|unknown",
+        "status": "parsed|not_applicable|unreadable|unprocessed",
+        "axes": [
+          {
+            "name": "x",
+            "scale": "linear|log",
+            "start": 0,
+            "step": 0,
+            "end": 0,
+            "units": "<轴单位>",
+            "unit_not_labeled": false
+          }
+        ],
+        "elements": {
+          "series": [],
+          "legend": [
+            {
+              "label": "<逐字图例>",
+              "color": "<颜色原文>"
+            }
+          ],
+          "colors": {},
+          "error_bars": null,
+          "significance": [],
+          "scale_bar": null,
+          "subplots": []
+        },
+        "readings": [
+          {
+            "label": "<系列@x=值>",
+            "x": 0,
+            "y": 0,
+            "units": "<与轴一致>",
+            "approx": true,
+            "reading_error": "±半格",
+            "how": "pixel_calibrated_sampling|vision|table_lookup",
+            "source_locator": "Fig.1 px=(x,y)"
+          }
+        ],
+        "table": {
+          "columns": [],
+          "rows": [],
+          "structure_notes": ""
+        },
+        "gaps": [],
+        "qualitative": "",
+        "source_locator": "<Fig.n / Table n>"
+      }
+    ]
+  },
+  "object_inventory": {
+    "images": 0,
+    "tables": 0,
+    "parsed": 0,
+    "not_applicable": 0,
+    "unreadable": 0
+  },
+  "claims": [
+    {
+      "claim_id": "C1",
+      "text": "<区分图中直接可读/合理推断>",
+      "kind": "reported|inferred",
+      "source_id": "<来源 id>",
+      "location": "<Fig.n / Table n>",
+      "evidence": [
+        {
+          "paragraph_id": "<段 id>",
+          "quote": "<=40字，材料中逐字存在的引文"
+        }
+      ]
+    }
+  ],
+  "uncertainties": {
+    "unreported": [],
+    "unverifiable": [],
+    "conflicts": [],
+    "human_review": [],
+    "summary": ""
+  },
+  "changelog": [
+    {
+      "step": "stage0",
+      "change": "<做了什么>",
+      "model_requests": 0,
+      "seconds": 0,
+      "tool_calls": 0
+    }
+  ],
+  "verification": {
+    "gates": {
+      "numeric_backevidence": "enforced",
+      "legend_category_count": "enforced",
+      "color_mapping": "enforced|skipped_not_provided",
+      "axis_range": "enforced|skipped_not_provided"
+    },
+    "checks": [],
+    "unbacked_readings": [],
+    "all_pass": false,
+    "verdict": "fail",
+    "problems": []
+  },
+  "gain_evidence": {
+    "verdict": "fail",
+    "arms": {},
+    "metrics": {
+      "arm_full": {},
+      "arm_degraded": {},
+      "delta_full_minus_degraded": {}
+    },
+    "pollution_ablation": {},
+    "mechanism_metric_map": [],
+    "boundaries": [],
+    "failure_conditions": []
+  },
+  "efficiency": {
+    "stages_executed": 0,
+    "model_requests": null,
+    "seconds_total": null,
+    "tool_calls": null,
+    "objects_delivered": 0,
+    "readings_emitted": 0,
+    "checks_executed": 0,
+    "gates_enforced": 0,
+    "how_collected": "",
+    "reproduce": ""
+  }
+}

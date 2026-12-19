@@ -1,0 +1,14 @@
+- 重读题面（Reading 02: Interpreting Scientific Figures，challenge-f35e4ca5）：组织方 3 个固定案例；交付 Skill（SKILL.md + 脚本 + 示例 + SUBMISSION.md + GITHUB_URL.txt）；预算 64 模型请求 / 900 秒；文本文件 ≤50、单文件 ≤500KB、总量 ≤2MB；示例必须标「示意，非正式答案」。
+- 复盘上一版提交（attempt 141374，12-04）：状态 pending_review、score 0、countsTowardQuota=false（未出分、未计额度）。检查包内文件发现提交根目录混入 `--workdir/fixture-chart.png`（5055 字节二进制 PNG，目录名来自把 `--workdir` 相对路径参数写错），违反"提交包只收文本"硬约束 → 判定这是未评测的直接原因。
+- 以 v1 的 chart2data v6 为基线新建 v2 目录（不覆盖旧版）：整包复制并剔除 `--workdir/` 与 `__pycache__`，旧版开发记录移存 resources/worklog-v6-dev.md，提交包变为纯文本。
+- 复核 SKILL.md（133 行，≤150）：确认协议 8 条（抄契约/立即落骨架/每步写盘/广度优先/48 请求 700 秒熔断/写盘前 JSON 自检/失败也交付/校验器退出码恒 0）与四阶段流程完整；把脚本定位一句改为校验式 find（命中且 $SK/chart_check.py 存在才采用，空结果回退 /skills/weekly-skill/scripts）。
+- 重跑自检链①：build_workorder.py --case examples/example-case.json --input-root examples → images=1 tables=1，输出骨架 result.json，退出码 0（示意图片 artifacts/demo-fig1.png 缺失按缺口提示）。
+- 重跑自检链②：schema_guard.py → verdict=pass（case_id=demo-chart-001，output_contract 字段齐、claims 引文逐字回证），退出码 0。
+- 重跑自检链③：chart_check.py → verdict=pass，8 个闸门全 enforced（numeric_backevidence/legend_category_count/color_mapping/axis_range/legend_series_map/unit_consistency/reading_locator/table_fidelity），3 条近似读数无逐字回证降级 human_review，退出码 0。
+- 重跑自检链④：metrics_embed.py → verdict=pass，checks_applied 14 vs 消融臂 5（差 9），gain_evidence 五项两套数字与 efficiency 已回写 result.json，退出码 0。
+- 重跑自检链⑤：gain_probe.py --selftest --workdir 临时目录 → verdict=pass；像素双臂 full（读数准确率 1.0 / 数值回证率 0.6667 / 图例一致率 1.0 / 人工核对 2 / 步骤 9）vs degraded（0.1667 / 0.0 / 0.0 / 6 / 7）。
+- 重跑污染自测：gain_probe.py --pollute → 注入 8 类缺陷，正常臂 8/8 命中、退化臂 6/8（漏 reading_locator 与 numeric_backevidence），verdict=pass，退出码 0。
+- 新增 resources/result-template.json：result.json 结构模板（占位符，非正式答案），覆盖 case_id/status/status_reason/result/claims/uncertainties/changelog/verification/gain_evidence/efficiency。
+- 编写 SUBMISSION.md 三块：好任务（图表解析三类可信要求）／好作品（四阶段流程、5 脚本职责、输入输出、本次 v2 改动）／好效果（自检表、双臂对照、闸门消融、污染 8/8 vs 6/8、诚实边界）。
+- 更新 README.md：资源清单补 SUBMISSION.md、resources/result-template.json、resources/worklog-v6-dev.md，版本与维护记 v7（v2 包）条目并保留 v6/v5/v4；GITHUB_URL.txt 第一行指向 boerproduct week5/reading-文献阅读/challenge-f35e4ca5_科研图表解析/v2/submission。
+- 交付核对：pre_submit_check.py 逐项通过（文本文件数/单文件与总量大小/UTF-8/无二进制/脚本数/SKILL 行数/SUBMISSION 三块/GITHUB_URL 格式），归档 boerproduct 并 push 后提交一次。

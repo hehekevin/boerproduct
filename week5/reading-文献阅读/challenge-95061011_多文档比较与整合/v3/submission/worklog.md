@@ -1,0 +1,13 @@
+- 重读最新题面（fresh/task.md 与 challenge.json）：发现 organizer revision v2 追加段——必须读 /input/comparison-workorder.json 与全部语料，矩阵每格绑定 source_document_id + paragraph_id，定量综合前检验 task/metric/units/material/pollutant/budget 六维可比性，保留全部 not_comparable 与 unreported，不合并不同数据集/染料（单篇摘要不算多文档比较）。
+- 诊断 v2（doc-compare-r4，历史 best 71/65，赛道最高 83）：cmd_conflicts 中 diffs 未初始化 NameError 被 except 降级吞掉（冲突候选实际缺失）；paragraph_id 模型自拟无法逐字回证；--comparable 逻辑冗余且 metric_value 混入口径聚类导致指标被误判不可比；无 skeleton/契约补齐/SUBMISSION/examples。
+- 确定 v3 方案：8 脚本流水线 build_skeleton → doc_index(+pdf_text, --grep) → extract_check（逐字回证/补缺格/口径）→ compare_engine（--matrix/--comparable/--conflicts/--render/--finalize）→ verify_check（C1–C14 + gates + --ablate + --emit-into）→ check_result（兼容入口）→ gain_probe（正常 vs --ablate all + 17 污染 + 3 边界）。
+- 写 build_skeleton.py：契约 dict/list/str 兼容、工单自动发现、docs×fields×dims 台账、缺格补 not_reported 骨架。
+- 写 doc_index.py：PDF/txt/md/csv/json 解析为稳定 paragraph_id（p<页>-<段>）、section 归属、numbers 抽取、corpus.json + paragraphs.tsv；无文字层记 no_text_layer 不 OCR；--grep 定位证据。
+- 写 extract_check.py：quote 逐字回证 scope（paragraph/document/other_document/missing）、缺格自动补 not_reported、数值格 units|context 检查、not_comparable 原因必填、papers_checked 标注 verification。
+- 写 compare_engine.py 并修 fill_contract 条件表达式 SyntaxError；修 dim_fields 排除 *_value 取值字段；新增 comparable_dims/full/subset/blocked/comparable_subset（非阻塞维度同口径交集）/comparable_pairs（same/different/missing/fully_comparable/can_pool）；--render 产 comparison_matrix.md/csv；--finalize 按契约键语义补齐。
+- 合成 3 文档 × 12 字段测试集实跑：doc_index 33 段；extract_check ok:true 36 格（33/2/1）34 条 paragraph 引文 0 error；引擎 comparable 输出 metric/units full、pollutant subset_only、task/material/budget not_comparable、comparable_subset=[D01,D02]、pooled=false；conflicts 产出方向冲突与数值差 2 候选。
+- 写 verify_check.py（C1–C14）：corpus 逐字回证、全格覆盖、六维门控与 classes 自洽、禁混池、pairwise/conflicts/claims/synthesis 双文档引文、未报告/不可比登记、coverage 实数一致、verification 防自欺（emit 只写 C1–C12/C14 内容结论）、产物渲染覆盖；修 parse_ablate 命名（C4→C4 非 C04）与 ALL_CHECKS 编号。
+- 写 gain_probe.py：真实 result 副本上注入 17 类污染（覆盖 C3–C14）与 3 边界（干净基线/单检查项消融/复算确定性），完整明细写 gain_evidence.json、result.json 写紧凑版防超限。
+- 全链本地实跑：verify PASS 14/14（重复运行稳定）；gain normal PASS(14) vs degraded PASS(1) delta=13，污染 17/17 抓到、退化 17/17 漏检、边界 3/3；PDF 边界 2 页真实 PDF 索引 26 段可 grep。
+- 写 SKILL.md（name: doc-compare-r5，协议 7 条 + 八步流程 + schema + C1–C14 + 异常表 + 资源限制）、README（含 v2→v3 对照与实测）、SUBMISSION（好任务/好作品/好效果）、resources（field_dictionary/example-workorder/result-template/checklist）、examples（example-case/example-result/README）、GITHUB_URL。
+- 清理 __pycache__，pre_submit_check 校验 ok；发布 boerproduct week5/reading-文献阅读/challenge-95061011_多文档比较与整合/v3；gen_trace + trace validate；dry-run 后 submit 一次（记录 attempt 与额度）。

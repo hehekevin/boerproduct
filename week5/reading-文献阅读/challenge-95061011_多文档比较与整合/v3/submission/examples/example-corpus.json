@@ -1,0 +1,462 @@
+{
+ "schema": "compare/corpus@3",
+ "docs": [
+  {
+   "source_document_id": "D01",
+   "file": "D:\\hzm\\workbuddy\\2026-11-11-12-12-42\\w5redo\\tcmp01\\in\\D01_gcn_tio2.txt",
+   "kind": "txt",
+   "pages": 1,
+   "chars": 1043,
+   "no_text_layer": false,
+   "paragraphs": [
+    {
+     "paragraph_id": "p1-1",
+     "page": 1,
+     "section": "",
+     "kind": "text",
+     "text": "Graphitic carbon nitride composites for methylene blue removal",
+     "numbers": []
+    },
+    {
+     "paragraph_id": "p1-2",
+     "page": 1,
+     "section": "Abstract",
+     "kind": "heading",
+     "text": "Abstract",
+     "numbers": []
+    },
+    {
+     "paragraph_id": "p1-3",
+     "page": 1,
+     "section": "Abstract",
+     "kind": "text",
+     "text": "We investigate graphitic carbon nitride (g-C3N4) composites for the removal of methylene blue from water. The composite catalyst removed 92.5 % of methylene blue within 60 min under visible light at pH 7. The cost of the composite was estimated at 12 USD per kg.",
+     "numbers": [
+      "92.5 %",
+      "60 min",
+      "7",
+      "12"
+     ]
+    },
+    {
+     "paragraph_id": "p1-4",
+     "page": 1,
+     "section": "1. Introduction",
+     "kind": "heading",
+     "text": "1. Introduction",
+     "numbers": [
+      "1"
+     ]
+    },
+    {
+     "paragraph_id": "p1-5",
+     "page": 1,
+     "section": "1. Introduction",
+     "kind": "text",
+     "text": "Methylene blue is a model dye pollutant in wastewater. Graphitic carbon nitride is a visible-light photocatalyst.",
+     "numbers": []
+    },
+    {
+     "paragraph_id": "p1-6",
+     "page": 1,
+     "section": "2. Methods",
+     "kind": "heading",
+     "text": "2. Methods",
+     "numbers": [
+      "2"
+     ]
+    },
+    {
+     "paragraph_id": "p1-7",
+     "page": 1,
+     "section": "2. Methods",
+     "kind": "text",
+     "text": "The composite was prepared by thermal polymerization at 550 °C. Photocatalytic tests used 50 mg catalyst in 100 mL of 10 mg/L methylene blue solution under a 300 W xenon lamp. Each experiment was repeated three times.",
+     "numbers": [
+      "550 °C",
+      "50 mg",
+      "100 mL",
+      "10 mg/L",
+      "300 W"
+     ]
+    },
+    {
+     "paragraph_id": "p1-8",
+     "page": 1,
+     "section": "3. Results",
+     "kind": "heading",
+     "text": "3. Results",
+     "numbers": [
+      "3"
+     ]
+    },
+    {
+     "paragraph_id": "p1-9",
+     "page": 1,
+     "section": "3. Results",
+     "kind": "text",
+     "text": "The composite catalyst removed 92.5 % of methylene blue within 60 min at pH 7. This removal efficiency improved compared with pristine TiO2 (71.0 %) under the same conditions.",
+     "numbers": [
+      "92.5 %",
+      "60 min",
+      "7",
+      "71.0 %"
+     ]
+    },
+    {
+     "paragraph_id": "p1-10",
+     "page": 1,
+     "section": "4. Conclusion",
+     "kind": "heading",
+     "text": "4. Conclusion",
+     "numbers": [
+      "4"
+     ]
+    },
+    {
+     "paragraph_id": "p1-11",
+     "page": 1,
+     "section": "4. Conclusion",
+     "kind": "text",
+     "text": "Graphitic carbon nitride composites outperform TiO2 for methylene blue removal under visible light. A limitation is that long-term stability was not reported.",
+     "numbers": []
+    }
+   ],
+   "sections": [
+    {
+     "heading": "Abstract",
+     "paragraph_id": "p1-2",
+     "page": 1
+    },
+    {
+     "heading": "1. Introduction",
+     "paragraph_id": "p1-4",
+     "page": 1
+    },
+    {
+     "heading": "2. Methods",
+     "paragraph_id": "p1-6",
+     "page": 1
+    },
+    {
+     "heading": "3. Results",
+     "paragraph_id": "p1-8",
+     "page": 1
+    },
+    {
+     "heading": "4. Conclusion",
+     "paragraph_id": "p1-10",
+     "page": 1
+    }
+   ],
+   "note": ""
+  },
+  {
+   "source_document_id": "D02",
+   "file": "D:\\hzm\\workbuddy\\2026-11-11-12-12-42\\w5redo\\tcmp01\\in\\D02_tio2_uv.txt",
+   "kind": "txt",
+   "pages": 1,
+   "chars": 696,
+   "no_text_layer": false,
+   "paragraphs": [
+    {
+     "paragraph_id": "p1-1",
+     "page": 1,
+     "section": "",
+     "kind": "text",
+     "text": "UV-TiO2 degradation of methylene blue at low pH",
+     "numbers": []
+    },
+    {
+     "paragraph_id": "p1-2",
+     "page": 1,
+     "section": "Abstract",
+     "kind": "heading",
+     "text": "Abstract",
+     "numbers": []
+    },
+    {
+     "paragraph_id": "p1-3",
+     "page": 1,
+     "section": "Abstract",
+     "kind": "text",
+     "text": "TiO2 was used for methylene blue degradation under UV light. The removal efficiency was 64.0 % after 60 min at pH 3.",
+     "numbers": [
+      "64.0 %",
+      "60 min",
+      "3"
+     ]
+    },
+    {
+     "paragraph_id": "p1-4",
+     "page": 1,
+     "section": "1. Introduction",
+     "kind": "heading",
+     "text": "1. Introduction",
+     "numbers": [
+      "1"
+     ]
+    },
+    {
+     "paragraph_id": "p1-5",
+     "page": 1,
+     "section": "1. Introduction",
+     "kind": "text",
+     "text": "Titanium dioxide is a widely used photocatalyst for dye degradation under ultraviolet light.",
+     "numbers": []
+    },
+    {
+     "paragraph_id": "p1-6",
+     "page": 1,
+     "section": "2. Methods",
+     "kind": "heading",
+     "text": "2. Methods",
+     "numbers": [
+      "2"
+     ]
+    },
+    {
+     "paragraph_id": "p1-7",
+     "page": 1,
+     "section": "2. Methods",
+     "kind": "text",
+     "text": "Commercial TiO2 (20 mg) was added to 100 mL of 20 mg/L methylene blue solution. The lamp was a 15 W UV lamp. Tests were run at pH 3 and 25 °C. No filter was used.",
+     "numbers": [
+      "20 mg",
+      "100 mL",
+      "20 mg/L",
+      "15 W",
+      "3",
+      "25 °C"
+     ]
+    },
+    {
+     "paragraph_id": "p1-8",
+     "page": 1,
+     "section": "3. Results",
+     "kind": "heading",
+     "text": "3. Results",
+     "numbers": [
+      "3"
+     ]
+    },
+    {
+     "paragraph_id": "p1-9",
+     "page": 1,
+     "section": "3. Results",
+     "kind": "text",
+     "text": "The removal efficiency was 64.0 % after 60 min at pH 3. Increasing pH decreased the degradation rate.",
+     "numbers": [
+      "64.0 %",
+      "60 min",
+      "3"
+     ]
+    },
+    {
+     "paragraph_id": "p1-10",
+     "page": 1,
+     "section": "4. Conclusion",
+     "kind": "heading",
+     "text": "4. Conclusion",
+     "numbers": [
+      "4"
+     ]
+    },
+    {
+     "paragraph_id": "p1-11",
+     "page": 1,
+     "section": "4. Conclusion",
+     "kind": "text",
+     "text": "Under UV light at pH 3, TiO2 removal is limited to 64.0 %. A limitation is that visible-light performance is not reported.",
+     "numbers": [
+      "3",
+      "64.0 %"
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "heading": "Abstract",
+     "paragraph_id": "p1-2",
+     "page": 1
+    },
+    {
+     "heading": "1. Introduction",
+     "paragraph_id": "p1-4",
+     "page": 1
+    },
+    {
+     "heading": "2. Methods",
+     "paragraph_id": "p1-6",
+     "page": 1
+    },
+    {
+     "heading": "3. Results",
+     "paragraph_id": "p1-8",
+     "page": 1
+    },
+    {
+     "heading": "4. Conclusion",
+     "paragraph_id": "p1-10",
+     "page": 1
+    }
+   ],
+   "note": ""
+  },
+  {
+   "source_document_id": "D03",
+   "file": "D:\\hzm\\workbuddy\\2026-11-11-12-12-42\\w5redo\\tcmp01\\in\\D03_gcn_mo.txt",
+   "kind": "txt",
+   "pages": 1,
+   "chars": 669,
+   "no_text_layer": false,
+   "paragraphs": [
+    {
+     "paragraph_id": "p1-1",
+     "page": 1,
+     "section": "",
+     "kind": "text",
+     "text": "Carbon nitride for methyl orange removal",
+     "numbers": []
+    },
+    {
+     "paragraph_id": "p1-2",
+     "page": 1,
+     "section": "Abstract",
+     "kind": "heading",
+     "text": "Abstract",
+     "numbers": []
+    },
+    {
+     "paragraph_id": "p1-3",
+     "page": 1,
+     "section": "Abstract",
+     "kind": "text",
+     "text": "Graphitic carbon nitride removed 88.0 % of methyl orange within 90 min under visible light at pH 6. The material cost was 8 USD per kg.",
+     "numbers": [
+      "88.0 %",
+      "90 min",
+      "6",
+      "8"
+     ]
+    },
+    {
+     "paragraph_id": "p1-4",
+     "page": 1,
+     "section": "1. Introduction",
+     "kind": "heading",
+     "text": "1. Introduction",
+     "numbers": [
+      "1"
+     ]
+    },
+    {
+     "paragraph_id": "p1-5",
+     "page": 1,
+     "section": "1. Introduction",
+     "kind": "text",
+     "text": "Methyl orange is an anionic dye pollutant. Carbon nitride photocatalysts can degrade anionic dyes.",
+     "numbers": []
+    },
+    {
+     "paragraph_id": "p1-6",
+     "page": 1,
+     "section": "2. Methods",
+     "kind": "heading",
+     "text": "2. Methods",
+     "numbers": [
+      "2"
+     ]
+    },
+    {
+     "paragraph_id": "p1-7",
+     "page": 1,
+     "section": "2. Methods",
+     "kind": "text",
+     "text": "Graphitic carbon nitride (40 mg) was dispersed in 100 mL of 15 mg/L methyl orange solution under a 300 W xenon lamp. Experiments were performed in triplicate.",
+     "numbers": [
+      "40 mg",
+      "100 mL",
+      "15 mg/L",
+      "300 W"
+     ]
+    },
+    {
+     "paragraph_id": "p1-8",
+     "page": 1,
+     "section": "3. Results",
+     "kind": "heading",
+     "text": "3. Results",
+     "numbers": [
+      "3"
+     ]
+    },
+    {
+     "paragraph_id": "p1-9",
+     "page": 1,
+     "section": "3. Results",
+     "kind": "text",
+     "text": "Graphitic carbon nitride removed 88.0 % of methyl orange within 90 min at pH 6.",
+     "numbers": [
+      "88.0 %",
+      "90 min",
+      "6"
+     ]
+    },
+    {
+     "paragraph_id": "p1-10",
+     "page": 1,
+     "section": "4. Conclusion",
+     "kind": "heading",
+     "text": "4. Conclusion",
+     "numbers": [
+      "4"
+     ]
+    },
+    {
+     "paragraph_id": "p1-11",
+     "page": 1,
+     "section": "4. Conclusion",
+     "kind": "text",
+     "text": "Carbon nitride is effective for methyl orange removal. Limitation: regeneration cost was not evaluated.",
+     "numbers": []
+    }
+   ],
+   "sections": [
+    {
+     "heading": "Abstract",
+     "paragraph_id": "p1-2",
+     "page": 1
+    },
+    {
+     "heading": "1. Introduction",
+     "paragraph_id": "p1-4",
+     "page": 1
+    },
+    {
+     "heading": "2. Methods",
+     "paragraph_id": "p1-6",
+     "page": 1
+    },
+    {
+     "heading": "3. Results",
+     "paragraph_id": "p1-8",
+     "page": 1
+    },
+    {
+     "heading": "4. Conclusion",
+     "paragraph_id": "p1-10",
+     "page": 1
+    }
+   ],
+   "note": ""
+  }
+ ],
+ "stats": {
+  "n_docs": 3,
+  "n_paragraphs": 33,
+  "chars": 2408,
+  "no_text_layer": [],
+  "missing_files": []
+ }
+}

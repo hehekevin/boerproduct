@@ -1,0 +1,156 @@
+{
+ "_comment": "七组共同字段字典 + 六维可比性维度映射（可复用模板；实际评测以 /input/comparison-workorder.json 的 fields 为准，不得偷换字段含义）。",
+ "groups": {
+  "object": "对象（研究对象/污染物/材料）",
+  "data": "数据（样本量/数据集/划分）",
+  "method": "方法（制备/测试/光源/投加）",
+  "condition": "条件（pH/温度/浓度/预算）",
+  "metric": "指标（评价指标/数值/单位）",
+  "conclusion": "结论（主要发现/方向）",
+  "limitation": "局限（作者自述或未报告项）"
+ },
+ "fields": [
+  {
+   "field_id": "research_object",
+   "definition": "研究对象与反应体系",
+   "group": "对象",
+   "unit_expectation": "text",
+   "aliases": []
+  },
+  {
+   "field_id": "target_pollutant",
+   "definition": "目标污染物",
+   "group": "对象",
+   "unit_expectation": "text",
+   "aliases": []
+  },
+  {
+   "field_id": "material_system",
+   "definition": "催化材料体系",
+   "group": "对象",
+   "unit_expectation": "text",
+   "aliases": []
+  },
+  {
+   "field_id": "sample_size",
+   "definition": "实验样本量/重复数",
+   "group": "数据",
+   "unit_expectation": "count",
+   "aliases": []
+  },
+  {
+   "field_id": "method",
+   "definition": "实验方法/光源/催化剂投加",
+   "group": "方法",
+   "unit_expectation": "text",
+   "aliases": []
+  },
+  {
+   "field_id": "experimental_conditions",
+   "definition": "实验条件（pH、温度、浓度等）",
+   "group": "条件",
+   "unit_expectation": "text",
+   "aliases": []
+  },
+  {
+   "field_id": "budget",
+   "definition": "成本或能耗约束",
+   "group": "条件",
+   "unit_expectation": "text",
+   "aliases": []
+  },
+  {
+   "field_id": "evaluation_metric",
+   "definition": "评价指标",
+   "group": "指标",
+   "unit_expectation": "text",
+   "aliases": []
+  },
+  {
+   "field_id": "metric_value",
+   "definition": "主要定量结果（原值+单位）",
+   "group": "指标",
+   "unit_expectation": "number+unit",
+   "aliases": []
+  },
+  {
+   "field_id": "metric_unit",
+   "definition": "指标单位",
+   "group": "指标",
+   "unit_expectation": "unit",
+   "aliases": []
+  },
+  {
+   "field_id": "main_finding",
+   "definition": "主要结论及方向",
+   "group": "结论",
+   "unit_expectation": "text",
+   "aliases": []
+  },
+  {
+   "field_id": "limitation",
+   "definition": "局限性",
+   "group": "局限",
+   "unit_expectation": "text",
+   "aliases": []
+  }
+ ],
+ "comparability_dimensions": {
+  "task": [
+   "research_object"
+  ],
+  "metric": [
+   "evaluation_metric"
+  ],
+  "units": [
+   "metric_unit"
+  ],
+  "material": [
+   "material_system"
+  ],
+  "pollutant": [
+   "target_pollutant"
+  ],
+  "budget": [
+   "budget"
+  ]
+ },
+ "verdict_enum": {
+  "dimension": [
+   "full",
+   "subset_only",
+   "not_comparable",
+   "N/A"
+  ],
+  "pairwise": [
+   "same",
+   "partial",
+   "different",
+   "not_judged"
+  ],
+  "cell_status": [
+   "reported",
+   "not_reported",
+   "not_comparable"
+  ],
+  "attribution_dimension": [
+   "sample",
+   "method",
+   "metric",
+   "condition",
+   "object",
+   "scope",
+   "unattributable",
+   "material",
+   "pollutant",
+   "budget",
+   "task",
+   "units",
+   "dataset",
+   "design",
+   "population",
+   "instrument",
+   "other"
+  ]
+ }
+}

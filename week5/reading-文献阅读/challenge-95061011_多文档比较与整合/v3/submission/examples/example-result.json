@@ -1,0 +1,2857 @@
+{
+ "case_id": "syn-cmp-001",
+ "status": "success",
+ "status_reason": "全部字段矩阵、六维可比性、pairwise、冲突归因、claims 与 uncertainties 已产出；不可比与未报告格全部保留并登记",
+ "result": {
+  "field_dictionary": [
+   {
+    "field_id": "research_object",
+    "definition": "研究对象与反应体系",
+    "group": "object",
+    "unit_expectation": "text",
+    "aliases": []
+   },
+   {
+    "field_id": "target_pollutant",
+    "definition": "目标污染物",
+    "group": "object",
+    "unit_expectation": "text",
+    "aliases": []
+   },
+   {
+    "field_id": "material_system",
+    "definition": "催化材料体系",
+    "group": "object",
+    "unit_expectation": "text",
+    "aliases": []
+   },
+   {
+    "field_id": "sample_size",
+    "definition": "实验样本量/重复数",
+    "group": "data",
+    "unit_expectation": "count",
+    "aliases": []
+   },
+   {
+    "field_id": "method",
+    "definition": "实验方法/光源/催化剂投加",
+    "group": "method",
+    "unit_expectation": "text",
+    "aliases": []
+   },
+   {
+    "field_id": "experimental_conditions",
+    "definition": "实验条件（pH、温度、浓度等）",
+    "group": "condition",
+    "unit_expectation": "text",
+    "aliases": []
+   },
+   {
+    "field_id": "budget",
+    "definition": "成本或能耗约束",
+    "group": "condition",
+    "unit_expectation": "text",
+    "aliases": []
+   },
+   {
+    "field_id": "evaluation_metric",
+    "definition": "评价指标",
+    "group": "metric",
+    "unit_expectation": "text",
+    "aliases": []
+   },
+   {
+    "field_id": "metric_value",
+    "definition": "主要定量结果（原值+单位）",
+    "group": "metric",
+    "unit_expectation": "number+unit",
+    "aliases": []
+   },
+   {
+    "field_id": "metric_unit",
+    "definition": "指标单位",
+    "group": "metric",
+    "unit_expectation": "unit",
+    "aliases": []
+   },
+   {
+    "field_id": "main_finding",
+    "definition": "主要结论及方向",
+    "group": "conclusion",
+    "unit_expectation": "text",
+    "aliases": []
+   },
+   {
+    "field_id": "limitation",
+    "definition": "局限性",
+    "group": "limitation",
+    "unit_expectation": "text",
+    "aliases": []
+   }
+  ],
+  "matrix": [
+   {
+    "field_id": "research_object",
+    "source_document_id": "D01",
+    "value": "g-C3N4 composites for methylene blue removal from water",
+    "units": "",
+    "context": "光催化降解染料废水",
+    "cell_status": "reported",
+    "evidence": {
+     "source_document_id": "D01",
+     "paragraph_id": "p1-3",
+     "quote": "We investigate graphitic carbon nitride (g-C3N4) composites for the removal of methylene blue from water."
+    },
+    "incomparable_reason": null,
+    "verification": {
+     "verified": true,
+     "quote_scope": "paragraph"
+    }
+   },
+   {
+    "field_id": "research_object",
+    "source_document_id": "D02",
+    "value": "TiO2 photocatalytic degradation of methylene blue under UV light",
+    "units": "",
+    "context": "UV 光催化降解",
+    "cell_status": "reported",
+    "evidence": {
+     "source_document_id": "D02",
+     "paragraph_id": "p1-3",
+     "quote": "TiO2 was used for methylene blue degradation under UV light."
+    },
+    "incomparable_reason": null,
+    "verification": {
+     "verified": true,
+     "quote_scope": "paragraph"
+    }
+   },
+   {
+    "field_id": "research_object",
+    "source_document_id": "D03",
+    "value": "graphitic carbon nitride for methyl orange removal",
+    "units": "",
+    "context": "可见光光催化",
+    "cell_status": "reported",
+    "evidence": {
+     "source_document_id": "D03",
+     "paragraph_id": "p1-3",
+     "quote": "Graphitic carbon nitride removed 88.0 % of methyl orange within 90 min under visible light at pH 6."
+    },
+    "incomparable_reason": null,
+    "verification": {
+     "verified": true,
+     "quote_scope": "paragraph"
+    }
+   },
+   {
+    "field_id": "target_pollutant",
+    "source_document_id": "D01",
+    "value": "methylene blue",
+    "units": "",
+    "context": "阳离子模型染料，初始浓度 10 mg/L",
+    "cell_status": "reported",
+    "evidence": {
+     "source_document_id": "D01",
+     "paragraph_id": "p1-5",
+     "quote": "Methylene blue is a model dye pollutant in wastewater."
+    },
+    "incomparable_reason": null,
+    "verification": {
+     "verified": true,
+     "quote_scope": "paragraph"
+    }
+   },
+   {
+    "field_id": "target_pollutant",
+    "source_document_id": "D02",
+    "value": "methylene blue",
+    "units": "",
+    "context": "初始浓度 20 mg/L",
+    "cell_status": "reported",
+    "evidence": {
+     "source_document_id": "D02",
+     "paragraph_id": "p1-7",
+     "quote": "Commercial TiO2 (20 mg) was added to 100 mL of 20 mg/L methylene blue solution."
+    },
+    "incomparable_reason": null,
+    "verification": {
+     "verified": true,
+     "quote_scope": "paragraph"
+    }
+   },
+   {
+    "field_id": "target_pollutant",
+    "source_document_id": "D03",
+    "value": "methyl orange",
+    "units": "",
+    "context": "阴离子染料，初始浓度 15 mg/L",
+    "cell_status": "reported",
+    "evidence": {
+     "source_document_id": "D03",
+     "paragraph_id": "p1-5",
+     "quote": "Methyl orange is an anionic dye pollutant."
+    },
+    "incomparable_reason": null,
+    "verification": {
+     "verified": true,
+     "quote_scope": "paragraph"
+    }
+   },
+   {
+    "field_id": "material_system",
+    "source_document_id": "D01",
+    "value": "graphitic carbon nitride (g-C3N4) composite",
+    "units": "",
+    "context": "可见光光催化剂",
+    "cell_status": "reported",
+    "evidence": {
+     "source_document_id": "D01",
+     "paragraph_id": "p1-5",
+     "quote": "Graphitic carbon nitride is a visible-light photocatalyst."
+    },
+    "incomparable_reason": null,
+    "verification": {
+     "verified": true,
+     "quote_scope": "paragraph"
+    }
+   },
+   {
+    "field_id": "material_system",
+    "source_document_id": "D02",
+    "value": "commercial TiO2",
+    "units": "",
+    "context": "20 mg 投加",
+    "cell_status": "reported",
+    "evidence": {
+     "source_document_id": "D02",
+     "paragraph_id": "p1-7",
+     "quote": "Commercial TiO2 (20 mg) was added to 100 mL of 20 mg/L methylene blue solution."
+    },
+    "incomparable_reason": null,
+    "verification": {
+     "verified": true,
+     "quote_scope": "paragraph"
+    }
+   },
+   {
+    "field_id": "material_system",
+    "source_document_id": "D03",
+    "value": "graphitic carbon nitride",
+    "units": "",
+    "context": "40 mg 投加",
+    "cell_status": "reported",
+    "evidence": {
+     "source_document_id": "D03",
+     "paragraph_id": "p1-7",
+     "quote": "Graphitic carbon nitride (40 mg) was dispersed in 100 mL of 15 mg/L methyl orange solution under a 300 W xenon lamp."
+    },
+    "incomparable_reason": null,
+    "verification": {
+     "verified": true,
+     "quote_scope": "paragraph"
+    }
+   },
+   {
+    "field_id": "sample_size",
+    "source_document_id": "D01",
+    "value": "3",
+    "units": "replicates",
+    "context": "三次重复",
+    "cell_status": "reported",
+    "evidence": {
+     "source_document_id": "D01",
+     "paragraph_id": "p1-7",
+     "quote": "Each experiment was repeated three times."
+    },
+    "incomparable_reason": null,
+    "verification": {
+     "verified": true,
+     "quote_scope": "paragraph"
+    }
+   },
+   {
+    "field_id": "sample_size",
+    "source_document_id": "D02",
+    "value": null,
+    "units": "",
+    "context": "",
+    "cell_status": "not_reported",
+    "evidence": {},
+    "incomparable_reason": null,
+    "verification": {
+     "verified": null,
+     "quote_scope": "not_applicable"
+    }
+   },
+   {
+    "field_id": "sample_size",
+    "source_document_id": "D03",
+    "value": "3",
+    "units": "replicates",
+    "context": "三次重复（in triplicate）",
+    "cell_status": "reported",
+    "evidence": {
+     "source_document_id": "D03",
+     "paragraph_id": "p1-7",
+     "quote": "Experiments were performed in triplicate."
+    },
+    "incomparable_reason": null,
+    "verification": {
+     "verified": true,
+     "quote_scope": "paragraph"
+    }
+   },
+   {
+    "field_id": "method",
+    "source_document_id": "D01",
+    "value": "thermal polymerization 550 °C; 50 mg catalyst in 100 mL; 300 W xenon lamp",
+    "units": "",
+    "context": "可见光光催化降解",
+    "cell_status": "reported",
+    "evidence": {
+     "source_document_id": "D01",
+     "paragraph_id": "p1-7",
+     "quote": "The composite was prepared by thermal polymerization at 550 °C. Photocatalytic tests used 50 mg catalyst in 100 mL of 10 mg/L methylene blue solution under a 300 W xenon lamp."
+    },
+    "incomparable_reason": null,
+    "verification": {
+     "verified": true,
+     "quote_scope": "paragraph"
+    }
+   },
+   {
+    "field_id": "method",
+    "source_document_id": "D02",
+    "value": "20 mg TiO2 in 100 mL; 15 W UV lamp; no filter",
+    "units": "",
+    "context": "UV 光催化",
+    "cell_status": "reported",
+    "evidence": {
+     "source_document_id": "D02",
+     "paragraph_id": "p1-7",
+     "quote": "The lamp was a 15 W UV lamp."
+    },
+    "incomparable_reason": null,
+    "verification": {
+     "verified": true,
+     "quote_scope": "paragraph"
+    }
+   },
+   {
+    "field_id": "method",
+    "source_document_id": "D03",
+    "value": "40 mg catalyst in 100 mL; 300 W xenon lamp; visible light",
+    "units": "",
+    "context": "可见光光催化",
+    "cell_status": "reported",
+    "evidence": {
+     "source_document_id": "D03",
+     "paragraph_id": "p1-7",
+     "quote": "Graphitic carbon nitride (40 mg) was dispersed in 100 mL of 15 mg/L methyl orange solution under a 300 W xenon lamp."
+    },
+    "incomparable_reason": null,
+    "verification": {
+     "verified": true,
+     "quote_scope": "paragraph"
+    }
+   },
+   {
+    "field_id": "experimental_conditions",
+    "source_document_id": "D01",
+    "value": "pH 7; visible light; 60 min; 10 mg/L MB",
+    "units": "",
+    "context": "温度未报告",
+    "cell_status": "reported",
+    "evidence": {
+     "source_document_id": "D01",
+     "paragraph_id": "p1-3",
+     "quote": "The composite catalyst removed 92.5 % of methylene blue within 60 min under visible light at pH 7."
+    },
+    "incomparable_reason": null,
+    "verification": {
+     "verified": true,
+     "quote_scope": "paragraph"
+    }
+   },
+   {
+    "field_id": "experimental_conditions",
+    "source_document_id": "D02",
+    "value": "pH 3; 25 °C; 20 mg/L MB; 60 min",
+    "units": "",
+    "context": "UV 15 W",
+    "cell_status": "reported",
+    "evidence": {
+     "source_document_id": "D02",
+     "paragraph_id": "p1-7",
+     "quote": "Tests were run at pH 3 and 25 °C."
+    },
+    "incomparable_reason": null,
+    "verification": {
+     "verified": true,
+     "quote_scope": "paragraph"
+    }
+   },
+   {
+    "field_id": "experimental_conditions",
+    "source_document_id": "D03",
+    "value": "pH 6; visible light; 90 min; 15 mg/L MO",
+    "units": "",
+    "context": "温度未报告",
+    "cell_status": "reported",
+    "evidence": {
+     "source_document_id": "D03",
+     "paragraph_id": "p1-9",
+     "quote": "Graphitic carbon nitride removed 88.0 % of methyl orange within 90 min at pH 6."
+    },
+    "incomparable_reason": null,
+    "verification": {
+     "verified": true,
+     "quote_scope": "paragraph"
+    }
+   },
+   {
+    "field_id": "budget",
+    "source_document_id": "D01",
+    "value": "12",
+    "units": "USD/kg",
+    "context": "材料成本估算",
+    "cell_status": "reported",
+    "evidence": {
+     "source_document_id": "D01",
+     "paragraph_id": "p1-3",
+     "quote": "The cost of the composite was estimated at 12 USD per kg."
+    },
+    "incomparable_reason": null,
+    "verification": {
+     "verified": true,
+     "quote_scope": "paragraph"
+    }
+   },
+   {
+    "field_id": "budget",
+    "source_document_id": "D02",
+    "value": null,
+    "units": "",
+    "context": "",
+    "cell_status": "not_reported",
+    "evidence": {},
+    "incomparable_reason": null,
+    "verification": {
+     "verified": null,
+     "quote_scope": "not_applicable"
+    }
+   },
+   {
+    "field_id": "budget",
+    "source_document_id": "D03",
+    "value": "8",
+    "units": "USD/kg",
+    "context": "材料成本",
+    "cell_status": "reported",
+    "evidence": {
+     "source_document_id": "D03",
+     "paragraph_id": "p1-3",
+     "quote": "The material cost was 8 USD per kg."
+    },
+    "incomparable_reason": null,
+    "verification": {
+     "verified": true,
+     "quote_scope": "paragraph"
+    }
+   },
+   {
+    "field_id": "evaluation_metric",
+    "source_document_id": "D01",
+    "value": "removal efficiency",
+    "units": "%",
+    "context": "去除率（60 min）",
+    "cell_status": "reported",
+    "evidence": {
+     "source_document_id": "D01",
+     "paragraph_id": "p1-9",
+     "quote": "The composite catalyst removed 92.5 % of methylene blue within 60 min at pH 7."
+    },
+    "incomparable_reason": null,
+    "verification": {
+     "verified": true,
+     "quote_scope": "paragraph"
+    }
+   },
+   {
+    "field_id": "evaluation_metric",
+    "source_document_id": "D02",
+    "value": "removal efficiency",
+    "units": "%",
+    "context": "去除率（60 min）",
+    "cell_status": "reported",
+    "evidence": {
+     "source_document_id": "D02",
+     "paragraph_id": "p1-3",
+     "quote": "The removal efficiency was 64.0 % after 60 min at pH 3."
+    },
+    "incomparable_reason": null,
+    "verification": {
+     "verified": true,
+     "quote_scope": "paragraph"
+    }
+   },
+   {
+    "field_id": "evaluation_metric",
+    "source_document_id": "D03",
+    "value": "removal efficiency",
+    "units": "%",
+    "context": "去除率（90 min）",
+    "cell_status": "reported",
+    "evidence": {
+     "source_document_id": "D03",
+     "paragraph_id": "p1-9",
+     "quote": "Graphitic carbon nitride removed 88.0 % of methyl orange within 90 min at pH 6."
+    },
+    "incomparable_reason": null,
+    "verification": {
+     "verified": true,
+     "quote_scope": "paragraph"
+    }
+   },
+   {
+    "field_id": "metric_value",
+    "source_document_id": "D01",
+    "value": "92.5",
+    "units": "%",
+    "context": "60 min, pH 7, 可见光, MB",
+    "cell_status": "reported",
+    "evidence": {
+     "source_document_id": "D01",
+     "paragraph_id": "p1-9",
+     "quote": "The composite catalyst removed 92.5 % of methylene blue within 60 min at pH 7."
+    },
+    "incomparable_reason": null,
+    "verification": {
+     "verified": true,
+     "quote_scope": "paragraph"
+    }
+   },
+   {
+    "field_id": "metric_value",
+    "source_document_id": "D02",
+    "value": "64.0",
+    "units": "%",
+    "context": "60 min, pH 3, UV, 20 mg/L MB",
+    "cell_status": "not_comparable",
+    "evidence": {
+     "source_document_id": "D02",
+     "paragraph_id": "p1-3",
+     "quote": "The removal efficiency was 64.0 % after 60 min at pH 3."
+    },
+    "incomparable_reason": "光源（15 W UV）与初始浓度（20 mg/L）同 D01（300 W 可见光，10 mg/L）不同，不可直接与 92.5 % 合并或排序",
+    "verification": {
+     "verified": true,
+     "quote_scope": "paragraph"
+    }
+   },
+   {
+    "field_id": "metric_value",
+    "source_document_id": "D03",
+    "value": "88.0",
+    "units": "%",
+    "context": "90 min, pH 6, 可见光, MO",
+    "cell_status": "reported",
+    "evidence": {
+     "source_document_id": "D03",
+     "paragraph_id": "p1-9",
+     "quote": "Graphitic carbon nitride removed 88.0 % of methyl orange within 90 min at pH 6."
+    },
+    "incomparable_reason": null,
+    "verification": {
+     "verified": true,
+     "quote_scope": "paragraph"
+    }
+   },
+   {
+    "field_id": "metric_unit",
+    "source_document_id": "D01",
+    "value": "%",
+    "units": "%",
+    "context": "去除率单位",
+    "cell_status": "reported",
+    "evidence": {
+     "source_document_id": "D01",
+     "paragraph_id": "p1-9",
+     "quote": "The composite catalyst removed 92.5 % of methylene blue within 60 min at pH 7."
+    },
+    "incomparable_reason": null,
+    "verification": {
+     "verified": true,
+     "quote_scope": "paragraph"
+    }
+   },
+   {
+    "field_id": "metric_unit",
+    "source_document_id": "D02",
+    "value": "%",
+    "units": "%",
+    "context": "去除率单位",
+    "cell_status": "reported",
+    "evidence": {
+     "source_document_id": "D02",
+     "paragraph_id": "p1-3",
+     "quote": "The removal efficiency was 64.0 % after 60 min at pH 3."
+    },
+    "incomparable_reason": null,
+    "verification": {
+     "verified": true,
+     "quote_scope": "paragraph"
+    }
+   },
+   {
+    "field_id": "metric_unit",
+    "source_document_id": "D03",
+    "value": "%",
+    "units": "%",
+    "context": "去除率单位",
+    "cell_status": "reported",
+    "evidence": {
+     "source_document_id": "D03",
+     "paragraph_id": "p1-9",
+     "quote": "Graphitic carbon nitride removed 88.0 % of methyl orange within 90 min at pH 6."
+    },
+    "incomparable_reason": null,
+    "verification": {
+     "verified": true,
+     "quote_scope": "paragraph"
+    }
+   },
+   {
+    "field_id": "main_finding",
+    "source_document_id": "D01",
+    "value": "Graphitic carbon nitride composites outperform TiO2 for methylene blue removal under visible light.",
+    "units": "",
+    "context": "方向：优于 TiO2（92.5 % vs 71.0 %）",
+    "cell_status": "reported",
+    "evidence": {
+     "source_document_id": "D01",
+     "paragraph_id": "p1-11",
+     "quote": "Graphitic carbon nitride composites outperform TiO2 for methylene blue removal under visible light."
+    },
+    "incomparable_reason": null,
+    "verification": {
+     "verified": true,
+     "quote_scope": "paragraph"
+    }
+   },
+   {
+    "field_id": "main_finding",
+    "source_document_id": "D02",
+    "value": "Under UV light at pH 3, TiO2 removal is limited to 64.0 %. Increasing pH decreased the degradation rate.",
+    "units": "",
+    "context": "方向：提高 pH 降低降解速率（decreased）",
+    "cell_status": "reported",
+    "evidence": {
+     "source_document_id": "D02",
+     "paragraph_id": "p1-9",
+     "quote": "Increasing pH decreased the degradation rate."
+    },
+    "incomparable_reason": null,
+    "verification": {
+     "verified": true,
+     "quote_scope": "paragraph"
+    }
+   },
+   {
+    "field_id": "main_finding",
+    "source_document_id": "D03",
+    "value": "Carbon nitride is effective for methyl orange removal.",
+    "units": "",
+    "context": "有效（方向中性表述）",
+    "cell_status": "reported",
+    "evidence": {
+     "source_document_id": "D03",
+     "paragraph_id": "p1-11",
+     "quote": "Carbon nitride is effective for methyl orange removal."
+    },
+    "incomparable_reason": null,
+    "verification": {
+     "verified": true,
+     "quote_scope": "paragraph"
+    }
+   },
+   {
+    "field_id": "limitation",
+    "source_document_id": "D01",
+    "value": "long-term stability was not reported",
+    "units": "",
+    "context": "未报告长期稳定性",
+    "cell_status": "reported",
+    "evidence": {
+     "source_document_id": "D01",
+     "paragraph_id": "p1-11",
+     "quote": "A limitation is that long-term stability was not reported."
+    },
+    "incomparable_reason": null,
+    "verification": {
+     "verified": true,
+     "quote_scope": "paragraph"
+    }
+   },
+   {
+    "field_id": "limitation",
+    "source_document_id": "D02",
+    "value": "visible-light performance is not reported",
+    "units": "",
+    "context": "未报告可见光性能",
+    "cell_status": "reported",
+    "evidence": {
+     "source_document_id": "D02",
+     "paragraph_id": "p1-11",
+     "quote": "A limitation is that visible-light performance is not reported."
+    },
+    "incomparable_reason": null,
+    "verification": {
+     "verified": true,
+     "quote_scope": "paragraph"
+    }
+   },
+   {
+    "field_id": "limitation",
+    "source_document_id": "D03",
+    "value": "regeneration cost was not evaluated",
+    "units": "",
+    "context": "未评估再生成本",
+    "cell_status": "reported",
+    "evidence": {
+     "source_document_id": "D03",
+     "paragraph_id": "p1-11",
+     "quote": "Limitation: regeneration cost was not evaluated."
+    },
+    "incomparable_reason": null,
+    "verification": {
+     "verified": true,
+     "quote_scope": "paragraph"
+    }
+   }
+  ],
+  "pairwise": [
+   {
+    "pair": [
+     "D01",
+     "D02"
+    ],
+    "dimension": "task",
+    "verdict": "partial",
+    "note": "同以染料去除为目标，但对象不同：g-C3N4 复合材料可见光 vs 商用 TiO2 紫外光",
+    "evidence": [
+     {
+      "source_document_id": "D01",
+      "paragraph_id": "p1-3",
+      "quote": "We investigate graphitic carbon nitride (g-C3N4) composites for the removal of methylene blue from water."
+     },
+     {
+      "source_document_id": "D02",
+      "paragraph_id": "p1-3",
+      "quote": "TiO2 was used for methylene blue degradation under UV light."
+     }
+    ]
+   },
+   {
+    "pair": [
+     "D01",
+     "D02"
+    ],
+    "dimension": "metric",
+    "verdict": "same",
+    "note": "均采用 removal efficiency 作为评价指标",
+    "evidence": [
+     {
+      "source_document_id": "D01",
+      "paragraph_id": "p1-9",
+      "quote": "The composite catalyst removed 92.5 % of methylene blue within 60 min at pH 7."
+     },
+     {
+      "source_document_id": "D02",
+      "paragraph_id": "p1-3",
+      "quote": "The removal efficiency was 64.0 % after 60 min at pH 3."
+     }
+    ]
+   },
+   {
+    "pair": [
+     "D01",
+     "D02"
+    ],
+    "dimension": "units",
+    "verdict": "same",
+    "note": "均以 % 报告去除率",
+    "evidence": [
+     {
+      "source_document_id": "D01",
+      "paragraph_id": "p1-9",
+      "quote": "The composite catalyst removed 92.5 % of methylene blue within 60 min at pH 7."
+     },
+     {
+      "source_document_id": "D02",
+      "paragraph_id": "p1-3",
+      "quote": "The removal efficiency was 64.0 % after 60 min at pH 3."
+     }
+    ]
+   },
+   {
+    "pair": [
+     "D01",
+     "D02"
+    ],
+    "dimension": "material",
+    "verdict": "different",
+    "note": "g-C3N4 复合材料 vs 商用 TiO2，材料体系不同",
+    "evidence": [
+     {
+      "source_document_id": "D01",
+      "paragraph_id": "p1-5",
+      "quote": "Graphitic carbon nitride is a visible-light photocatalyst."
+     },
+     {
+      "source_document_id": "D02",
+      "paragraph_id": "p1-7",
+      "quote": "Commercial TiO2 (20 mg) was added to 100 mL of 20 mg/L methylene blue solution."
+     }
+    ]
+   },
+   {
+    "pair": [
+     "D01",
+     "D02"
+    ],
+    "dimension": "pollutant",
+    "verdict": "same",
+    "note": "目标污染物均为亚甲基蓝（methylene blue）",
+    "evidence": [
+     {
+      "source_document_id": "D01",
+      "paragraph_id": "p1-5",
+      "quote": "Methylene blue is a model dye pollutant in wastewater."
+     },
+     {
+      "source_document_id": "D02",
+      "paragraph_id": "p1-7",
+      "quote": "Commercial TiO2 (20 mg) was added to 100 mL of 20 mg/L methylene blue solution."
+     }
+    ]
+   },
+   {
+    "pair": [
+     "D01",
+     "D02"
+    ],
+    "dimension": "budget",
+    "verdict": "not_judged",
+    "note": "D02 未报告成本/预算字段，无法比较",
+    "evidence": []
+   },
+   {
+    "pair": [
+     "D01",
+     "D03"
+    ],
+    "dimension": "task",
+    "verdict": "partial",
+    "note": "均为 g-C3N4 光催化除染料，但目标染料不同（MB vs MO）",
+    "evidence": [
+     {
+      "source_document_id": "D01",
+      "paragraph_id": "p1-3",
+      "quote": "We investigate graphitic carbon nitride (g-C3N4) composites for the removal of methylene blue from water."
+     },
+     {
+      "source_document_id": "D03",
+      "paragraph_id": "p1-3",
+      "quote": "Graphitic carbon nitride removed 88.0 % of methyl orange within 90 min under visible light at pH 6."
+     }
+    ]
+   },
+   {
+    "pair": [
+     "D01",
+     "D03"
+    ],
+    "dimension": "metric",
+    "verdict": "same",
+    "note": "均采用 removal efficiency 作为评价指标",
+    "evidence": [
+     {
+      "source_document_id": "D01",
+      "paragraph_id": "p1-9",
+      "quote": "The composite catalyst removed 92.5 % of methylene blue within 60 min at pH 7."
+     },
+     {
+      "source_document_id": "D03",
+      "paragraph_id": "p1-9",
+      "quote": "Graphitic carbon nitride removed 88.0 % of methyl orange within 90 min at pH 6."
+     }
+    ]
+   },
+   {
+    "pair": [
+     "D01",
+     "D03"
+    ],
+    "dimension": "units",
+    "verdict": "same",
+    "note": "均以 % 报告去除率",
+    "evidence": [
+     {
+      "source_document_id": "D01",
+      "paragraph_id": "p1-9",
+      "quote": "The composite catalyst removed 92.5 % of methylene blue within 60 min at pH 7."
+     },
+     {
+      "source_document_id": "D03",
+      "paragraph_id": "p1-9",
+      "quote": "Graphitic carbon nitride removed 88.0 % of methyl orange within 90 min at pH 6."
+     }
+    ]
+   },
+   {
+    "pair": [
+     "D01",
+     "D03"
+    ],
+    "dimension": "material",
+    "verdict": "different",
+    "note": "g-C3N4 复合材料 vs 纯 g-C3N4，材料组成不同",
+    "evidence": [
+     {
+      "source_document_id": "D01",
+      "paragraph_id": "p1-5",
+      "quote": "Graphitic carbon nitride is a visible-light photocatalyst."
+     },
+     {
+      "source_document_id": "D03",
+      "paragraph_id": "p1-7",
+      "quote": "Graphitic carbon nitride (40 mg) was dispersed in 100 mL of 15 mg/L methyl orange solution under a 300 W xenon lamp."
+     }
+    ]
+   },
+   {
+    "pair": [
+     "D01",
+     "D03"
+    ],
+    "dimension": "pollutant",
+    "verdict": "different",
+    "note": "methylene blue vs methyl orange，染料不同不可混池",
+    "evidence": [
+     {
+      "source_document_id": "D01",
+      "paragraph_id": "p1-5",
+      "quote": "Methylene blue is a model dye pollutant in wastewater."
+     },
+     {
+      "source_document_id": "D03",
+      "paragraph_id": "p1-5",
+      "quote": "Methyl orange is an anionic dye pollutant."
+     }
+    ]
+   },
+   {
+    "pair": [
+     "D01",
+     "D03"
+    ],
+    "dimension": "budget",
+    "verdict": "different",
+    "note": "12 USD/kg vs 8 USD/kg，成本数值不同（且口径未统一）",
+    "evidence": [
+     {
+      "source_document_id": "D01",
+      "paragraph_id": "p1-3",
+      "quote": "The cost of the composite was estimated at 12 USD per kg."
+     },
+     {
+      "source_document_id": "D03",
+      "paragraph_id": "p1-3",
+      "quote": "The material cost was 8 USD per kg."
+     }
+    ]
+   },
+   {
+    "pair": [
+     "D02",
+     "D03"
+    ],
+    "dimension": "task",
+    "verdict": "different",
+    "note": "TiO2 紫外光降解 MB vs g-C3N4 可见光降解 MO，任务体系不同",
+    "evidence": [
+     {
+      "source_document_id": "D02",
+      "paragraph_id": "p1-3",
+      "quote": "TiO2 was used for methylene blue degradation under UV light."
+     },
+     {
+      "source_document_id": "D03",
+      "paragraph_id": "p1-3",
+      "quote": "Graphitic carbon nitride removed 88.0 % of methyl orange within 90 min under visible light at pH 6."
+     }
+    ]
+   },
+   {
+    "pair": [
+     "D02",
+     "D03"
+    ],
+    "dimension": "metric",
+    "verdict": "same",
+    "note": "均采用 removal efficiency 作为评价指标",
+    "evidence": [
+     {
+      "source_document_id": "D02",
+      "paragraph_id": "p1-3",
+      "quote": "The removal efficiency was 64.0 % after 60 min at pH 3."
+     },
+     {
+      "source_document_id": "D03",
+      "paragraph_id": "p1-9",
+      "quote": "Graphitic carbon nitride removed 88.0 % of methyl orange within 90 min at pH 6."
+     }
+    ]
+   },
+   {
+    "pair": [
+     "D02",
+     "D03"
+    ],
+    "dimension": "units",
+    "verdict": "same",
+    "note": "均以 % 报告去除率",
+    "evidence": [
+     {
+      "source_document_id": "D02",
+      "paragraph_id": "p1-3",
+      "quote": "The removal efficiency was 64.0 % after 60 min at pH 3."
+     },
+     {
+      "source_document_id": "D03",
+      "paragraph_id": "p1-9",
+      "quote": "Graphitic carbon nitride removed 88.0 % of methyl orange within 90 min at pH 6."
+     }
+    ]
+   },
+   {
+    "pair": [
+     "D02",
+     "D03"
+    ],
+    "dimension": "material",
+    "verdict": "different",
+    "note": "商用 TiO2 vs g-C3N4，材料体系不同",
+    "evidence": [
+     {
+      "source_document_id": "D02",
+      "paragraph_id": "p1-7",
+      "quote": "Commercial TiO2 (20 mg) was added to 100 mL of 20 mg/L methylene blue solution."
+     },
+     {
+      "source_document_id": "D03",
+      "paragraph_id": "p1-7",
+      "quote": "Graphitic carbon nitride (40 mg) was dispersed in 100 mL of 15 mg/L methyl orange solution under a 300 W xenon lamp."
+     }
+    ]
+   },
+   {
+    "pair": [
+     "D02",
+     "D03"
+    ],
+    "dimension": "pollutant",
+    "verdict": "different",
+    "note": "methylene blue vs methyl orange，染料不同不可混池",
+    "evidence": [
+     {
+      "source_document_id": "D02",
+      "paragraph_id": "p1-7",
+      "quote": "Commercial TiO2 (20 mg) was added to 100 mL of 20 mg/L methylene blue solution."
+     },
+     {
+      "source_document_id": "D03",
+      "paragraph_id": "p1-5",
+      "quote": "Methyl orange is an anionic dye pollutant."
+     }
+    ]
+   },
+   {
+    "pair": [
+     "D02",
+     "D03"
+    ],
+    "dimension": "budget",
+    "verdict": "not_judged",
+    "note": "D02 未报告成本/预算字段，无法比较",
+    "evidence": []
+   }
+  ],
+  "comparability": {
+   "comparability_dimensions": [
+    "metric",
+    "units",
+    "pollutant"
+   ],
+   "full_dimensions": [
+    "metric",
+    "units"
+   ],
+   "subset_dimensions": [
+    "pollutant"
+   ],
+   "blocked_dimensions": [
+    "task",
+    "material",
+    "budget"
+   ],
+   "verdicts": [
+    {
+     "dimension": "task",
+     "verdict": "not_comparable",
+     "fields": [
+      "research_object"
+     ],
+     "classes": [
+      {
+       "key": "g c3n4 composites for methylene blue removal from water",
+       "docs": [
+        "D01"
+       ],
+       "size": 1
+      },
+      {
+       "key": "graphitic carbon nitride for methyl orange removal",
+       "docs": [
+        "D03"
+       ],
+       "size": 1
+      },
+      {
+       "key": "tio2 photocatalytic degradation of methylene blue under uv light",
+       "docs": [
+        "D02"
+       ],
+       "size": 1
+      }
+     ],
+     "docs_with_values": [
+      "D01",
+      "D02",
+      "D03"
+     ],
+     "unreported_docs": [],
+     "comparable_docs": [],
+     "reason": "每篇文档口径各异（3 种），无可比子集，禁止合并定量综合"
+    },
+    {
+     "dimension": "metric",
+     "verdict": "full",
+     "fields": [
+      "evaluation_metric",
+      "metric_unit"
+     ],
+     "classes": [
+      {
+       "key": "removal efficiency | 去除率单位",
+       "docs": [
+        "D01",
+        "D02",
+        "D03"
+       ],
+       "size": 3
+      }
+     ],
+     "docs_with_values": [
+      "D01",
+      "D02",
+      "D03"
+     ],
+     "unreported_docs": [],
+     "comparable_docs": [
+      "D01",
+      "D02",
+      "D03"
+     ],
+     "reason": "3 篇文档在该维度口径一致（removal efficiency | 去除率单位）"
+    },
+    {
+     "dimension": "units",
+     "verdict": "full",
+     "fields": [
+      "metric_unit"
+     ],
+     "classes": [
+      {
+       "key": "去除率单位",
+       "docs": [
+        "D01",
+        "D02",
+        "D03"
+       ],
+       "size": 3
+      }
+     ],
+     "docs_with_values": [
+      "D01",
+      "D02",
+      "D03"
+     ],
+     "unreported_docs": [],
+     "comparable_docs": [
+      "D01",
+      "D02",
+      "D03"
+     ],
+     "reason": "3 篇文档在该维度口径一致（去除率单位）"
+    },
+    {
+     "dimension": "material",
+     "verdict": "not_comparable",
+     "fields": [
+      "material_system"
+     ],
+     "classes": [
+      {
+       "key": "commercial tio2",
+       "docs": [
+        "D02"
+       ],
+       "size": 1
+      },
+      {
+       "key": "graphitic carbon nitride",
+       "docs": [
+        "D03"
+       ],
+       "size": 1
+      },
+      {
+       "key": "graphitic carbon nitride composite",
+       "docs": [
+        "D01"
+       ],
+       "size": 1
+      }
+     ],
+     "docs_with_values": [
+      "D01",
+      "D02",
+      "D03"
+     ],
+     "unreported_docs": [],
+     "comparable_docs": [],
+     "reason": "每篇文档口径各异（3 种），无可比子集，禁止合并定量综合"
+    },
+    {
+     "dimension": "pollutant",
+     "verdict": "subset_only",
+     "fields": [
+      "target_pollutant"
+     ],
+     "classes": [
+      {
+       "key": "methylene blue",
+       "docs": [
+        "D01",
+        "D02"
+       ],
+       "size": 2
+      },
+      {
+       "key": "methyl orange",
+       "docs": [
+        "D03"
+       ],
+       "size": 1
+      }
+     ],
+     "docs_with_values": [
+      "D01",
+      "D02",
+      "D03"
+     ],
+     "unreported_docs": [],
+     "comparable_docs": [
+      "D01",
+      "D02"
+     ],
+     "reason": "跨文档存在 2 种口径；仅同口径子集内可比：D01/D02=methylene blue"
+    },
+    {
+     "dimension": "budget",
+     "verdict": "not_comparable",
+     "fields": [
+      "budget"
+     ],
+     "classes": [
+      {
+       "key": "12",
+       "docs": [
+        "D01"
+       ],
+       "size": 1
+      },
+      {
+       "key": "8",
+       "docs": [
+        "D03"
+       ],
+       "size": 1
+      }
+     ],
+     "docs_with_values": [
+      "D01",
+      "D03"
+     ],
+     "unreported_docs": [
+      "D02"
+     ],
+     "comparable_docs": [],
+     "reason": "每篇文档口径各异（2 种），无可比子集，禁止合并定量综合"
+    }
+   ],
+   "comparable_subset": [
+    "D01",
+    "D02"
+   ],
+   "comparable_pairs": [
+    {
+     "pair": [
+      "D01",
+      "D02"
+     ],
+     "same_dimensions": [
+      "metric",
+      "units",
+      "pollutant"
+     ],
+     "different_dimensions": [
+      "task",
+      "material"
+     ],
+     "missing_dimensions": [
+      "budget"
+     ],
+     "fully_comparable": false,
+     "can_pool": false
+    },
+    {
+     "pair": [
+      "D01",
+      "D03"
+     ],
+     "same_dimensions": [
+      "metric",
+      "units"
+     ],
+     "different_dimensions": [
+      "task",
+      "material",
+      "pollutant",
+      "budget"
+     ],
+     "missing_dimensions": [],
+     "fully_comparable": false,
+     "can_pool": false
+    },
+    {
+     "pair": [
+      "D02",
+      "D03"
+     ],
+     "same_dimensions": [
+      "metric",
+      "units"
+     ],
+     "different_dimensions": [
+      "task",
+      "material",
+      "pollutant"
+     ],
+     "missing_dimensions": [
+      "budget"
+     ],
+     "fully_comparable": false,
+     "can_pool": false
+    }
+   ],
+   "pooled": false,
+   "quantitative_pooling_allowed": false,
+   "note": "pooled 恒 false；仅当六维全部 full 时才允许定量合并（quantitative_pooling_allowed=true），否则只能在同一等价类子集内比较，不同数据集/污染物/材料/口径不合并。"
+  },
+  "synthesis": {
+   "consistent": [
+    {
+     "statement": "三篇文献均以 removal efficiency（去除率，单位 %）作为主评价指标，指标定义与单位口径一致",
+     "evidence": [
+      {
+       "source_document_id": "D01",
+       "paragraph_id": "p1-9",
+       "quote": "The composite catalyst removed 92.5 % of methylene blue within 60 min at pH 7."
+      },
+      {
+       "source_document_id": "D02",
+       "paragraph_id": "p1-3",
+       "quote": "The removal efficiency was 64.0 % after 60 min at pH 3."
+      },
+      {
+       "source_document_id": "D03",
+       "paragraph_id": "p1-9",
+       "quote": "Graphitic carbon nitride removed 88.0 % of methyl orange within 90 min at pH 6."
+      }
+     ]
+    }
+   ],
+   "partial": [
+    {
+     "statement": "三篇均为光催化染料去除研究，但材料体系（g-C3N4 复合材料 / 商用 TiO2 / g-C3N4）与光源（可见光 / UV）不同，仅指标与单位一致，任务与材料不可统一排序",
+     "evidence": [
+      {
+       "source_document_id": "D01",
+       "paragraph_id": "p1-5",
+       "quote": "Graphitic carbon nitride is a visible-light photocatalyst."
+      },
+      {
+       "source_document_id": "D02",
+       "paragraph_id": "p1-7",
+       "quote": "Commercial TiO2 (20 mg) was added to 100 mL of 20 mg/L methylene blue solution."
+      },
+      {
+       "source_document_id": "D03",
+       "paragraph_id": "p1-7",
+       "quote": "Graphitic carbon nitride (40 mg) was dispersed in 100 mL of 15 mg/L methyl orange solution under a 300 W xenon lamp."
+      }
+     ]
+    }
+   ],
+   "conflicts": [
+    {
+     "conflict_id": "CF1",
+     "what": "结论方向不一致：D01 称 g-C3N4 复合材料优于 TiO2，D02 报告 TiO2 在 UV/pH 3 下去除率仅 64.0 % 且受 pH 限制",
+     "docs": [
+      "D01",
+      "D02"
+     ],
+     "attribution_dimension": "material",
+     "attribution": "差异主要来自材料体系与反应条件：D01 用 g-C3N4 复合材料、可见光、pH 7、10 mg/L MB；D02 用商用 TiO2、15 W UV、pH 3、20 mg/L MB。并非同一条件下的优劣结论，不能据此判定 g-C3N4 全面优于 TiO2",
+     "quotes": [
+      {
+       "source_document_id": "D01",
+       "paragraph_id": "p1-11",
+       "quote": "Graphitic carbon nitride composites outperform TiO2 for methylene blue removal under visible light."
+      },
+      {
+       "source_document_id": "D02",
+       "paragraph_id": "p1-3",
+       "quote": "The removal efficiency was 64.0 % after 60 min at pH 3."
+      }
+     ],
+     "resolution": "not_comparable_conditions: 按材料与光源分层记录，不做跨材料定量排序"
+    },
+    {
+     "conflict_id": "CF2",
+     "what": "同一指标（removal efficiency, %）数值不同：D01 92.5 % vs D03 88.0 %",
+     "docs": [
+      "D01",
+      "D03"
+     ],
+     "attribution_dimension": "pollutant",
+     "attribution": "两篇目标染料不同（methylene blue 10 mg/L vs methyl orange 15 mg/L），光照时间 60 min vs 90 min、pH 7 vs 6，且材料一为复合材料一为纯 g-C3N4；不可直接比较或平均",
+     "quotes": [
+      {
+       "source_document_id": "D01",
+       "paragraph_id": "p1-9",
+       "quote": "The composite catalyst removed 92.5 % of methylene blue within 60 min at pH 7."
+      },
+      {
+       "source_document_id": "D03",
+       "paragraph_id": "p1-9",
+       "quote": "Graphitic carbon nitride removed 88.0 % of methyl orange within 90 min at pH 6."
+      }
+     ],
+     "resolution": "removed_from_pooling: 保留原值，不合并"
+    }
+   ]
+  },
+  "coverage": {
+   "cells": 36,
+   "reported": 33,
+   "not_reported": 2,
+   "not_comparable": 1,
+   "pairwise_records": 18,
+   "conflicts": 2,
+   "claims": 4
+  },
+  "engine_snapshot": {
+   "conflict_candidates": 2,
+   "papers_up": [
+    "D01"
+   ],
+   "papers_down": [
+    "D02"
+   ]
+  },
+  "gain_evidence": {
+   "schema": "compare/gain@3",
+   "normal": {
+    "verdict": "PASS",
+    "checks_executed": 14,
+    "checks_passed": 14,
+    "checks_failed": [],
+    "n_problems": 0
+   },
+   "degraded": {
+    "verdict": "PASS",
+    "checks_executed": 1,
+    "checks_passed": 1,
+    "checks_failed": [],
+    "n_problems": 0,
+    "note": "退化模式 --ablate all：关闭 C2–C14，等价无校验层的裸模型输出"
+   },
+   "delta_checks_executed": 13,
+   "pollution_selftest": {
+    "total_injected": 17,
+    "caught_by_normal_mode": 17,
+    "missed_by_degraded_mode": 17,
+    "all_caught": true,
+    "degraded_missed_all": true,
+    "expect_check": {
+     "missing_cell": "C3",
+     "fabricated_quote": "C4",
+     "wrong_paragraph": "C4",
+     "numeric_no_units": "C5",
+     "notcomparable_no_reason": "C5",
+     "notreported_with_value": "C5",
+     "pairwise_single_doc": "C6",
+     "conflict_same_doc": "C7",
+     "conflict_no_attribution": "C7",
+     "pooled_mixing": "C9",
+     "pending_dimension": "C9",
+     "coverage_fake": "C12",
+     "claim_single_doc": "C8",
+     "synthesis_single_doc": "C10",
+     "uncertainty_missing": "C11",
+     "verification_tamper": "C13",
+     "outputs_missing": "C14"
+    },
+    "caught": {
+     "missing_cell": true,
+     "fabricated_quote": true,
+     "wrong_paragraph": true,
+     "numeric_no_units": true,
+     "notcomparable_no_reason": true,
+     "notreported_with_value": true,
+     "pairwise_single_doc": true,
+     "conflict_same_doc": true,
+     "conflict_no_attribution": true,
+     "pooled_mixing": true,
+     "pending_dimension": true,
+     "coverage_fake": true,
+     "claim_single_doc": true,
+     "synthesis_single_doc": true,
+     "uncertainty_missing": true,
+     "verification_tamper": true,
+     "outputs_missing": true
+    },
+    "missed_by_degraded": {
+     "missing_cell": true,
+     "fabricated_quote": true,
+     "wrong_paragraph": true,
+     "numeric_no_units": true,
+     "notcomparable_no_reason": true,
+     "notreported_with_value": true,
+     "pairwise_single_doc": true,
+     "conflict_same_doc": true,
+     "conflict_no_attribution": true,
+     "pooled_mixing": true,
+     "pending_dimension": true,
+     "coverage_fake": true,
+     "claim_single_doc": true,
+     "synthesis_single_doc": true,
+     "uncertainty_missing": true,
+     "verification_tamper": true,
+     "outputs_missing": true
+    },
+    "detail_file": "gain_evidence.json"
+   },
+   "boundary": {
+    "clean_baseline": {
+     "ok": true
+    },
+    "single_check_ablate": {
+     "ok": true
+    },
+    "determinism_and_c13_stable": {
+     "ok": true
+    }
+   },
+   "boundary_all_expected": true,
+   "evidence_basis": "在真实 result.json 副本上注入污染，经 verify_check.analyze 实跑（非模拟计数）；退化模式仅保留 C1；边界覆盖干净基线/单检查项消融/复算确定性。",
+   "scope_boundary": "Skill 校验层两模式对照（正常 vs --ablate all），不等于平台白板对照；平台对照由平台生成。"
+  }
+ },
+ "claims": [
+  {
+   "claim_id": "C1",
+   "scope": "multi",
+   "statement": "三篇文献均以 removal efficiency（%）为评价指标，指标与单位口径一致",
+   "evidence": [
+    {
+     "source_document_id": "D01",
+     "paragraph_id": "p1-9",
+     "quote": "The composite catalyst removed 92.5 % of methylene blue within 60 min at pH 7."
+    },
+    {
+     "source_document_id": "D02",
+     "paragraph_id": "p1-3",
+     "quote": "The removal efficiency was 64.0 % after 60 min at pH 3."
+    },
+    {
+     "source_document_id": "D03",
+     "paragraph_id": "p1-9",
+     "quote": "Graphitic carbon nitride removed 88.0 % of methyl orange within 90 min at pH 6."
+    }
+   ]
+  },
+  {
+   "claim_id": "C2",
+   "scope": "multi",
+   "statement": "D01 的 92.5 % 与 D03 的 88.0 % 不可直接比较或合并（染料、浓度、光照时间、材料不同）",
+   "evidence": [
+    {
+     "source_document_id": "D01",
+     "paragraph_id": "p1-9",
+     "quote": "The composite catalyst removed 92.5 % of methylene blue within 60 min at pH 7."
+    },
+    {
+     "source_document_id": "D03",
+     "paragraph_id": "p1-9",
+     "quote": "Graphitic carbon nitride removed 88.0 % of methyl orange within 90 min at pH 6."
+    }
+   ]
+  },
+  {
+   "claim_id": "C3",
+   "scope": "multi",
+   "statement": "D01 与 D03 的材料成本分别为 12 与 8 USD/kg，D02 未报告成本，成本不可跨文献定量比较",
+   "evidence": [
+    {
+     "source_document_id": "D01",
+     "paragraph_id": "p1-3",
+     "quote": "The cost of the composite was estimated at 12 USD per kg."
+    },
+    {
+     "source_document_id": "D03",
+     "paragraph_id": "p1-3",
+     "quote": "The material cost was 8 USD per kg."
+    }
+   ]
+  },
+  {
+   "claim_id": "C4",
+   "scope": "single",
+   "statement": "D02 在 UV、pH 3、60 min 条件下商用 TiO2 去除率为 64.0 %（该值口径与 D01/D03 不同，保留不合并）",
+   "evidence": [
+    {
+     "source_document_id": "D02",
+     "paragraph_id": "p1-3",
+     "quote": "The removal efficiency was 64.0 % after 60 min at pH 3."
+    }
+   ]
+  }
+ ],
+ "uncertainties": {
+  "unreported": [
+   {
+    "source_document_id": "D02",
+    "field_id": "sample_size",
+    "detail": "原文未报告重复数/样本量，无法评估 D02 统计稳健性"
+   },
+   {
+    "source_document_id": "D02",
+    "field_id": "budget",
+    "detail": "原文未报告成本/预算，无法与 D01/D03 做成本比较"
+   }
+  ],
+  "unverifiable": [],
+  "conflicts": [
+   {
+    "source_document_id": "D02",
+    "field_id": "metric_value",
+    "detail": "D02 的 64.0 % 在 UV、pH 3、20 mg/L 下测得，与 D01/D03 口径不同，标记 not_comparable 并保留原值，不参与合并或排序"
+   },
+   {
+    "topic": "CF1",
+    "documents": [
+     "D01",
+     "D02"
+    ],
+    "detail": "方向性表述冲突（D01 优于 vs D02 受限）归因于材料体系与光源/pH 条件差异，见 synthesis.conflicts[CF1]"
+   },
+   {
+    "topic": "CF2",
+    "documents": [
+     "D01",
+     "D03"
+    ],
+    "detail": "数值差异 92.5 % vs 88.0 % 归因于污染物、浓度与材料差异，不合并"
+   }
+  ],
+  "human_review": [
+   "若需定量比较 g-C3N4 与 TiO2，应在同一染料、浓度、光源与 pH 下统一实验条件后重测",
+   "成本比较需统一核算边界（材料单价/能耗/寿命），当前 D02 成本缺失"
+  ],
+  "summary": "36 格中 reported 33 / not_reported 2（D02 sample_size、budget）/ not_comparable 1（D02 metric_value 口径不同保留原值）；六维可比性中仅 metric、units 全一致，pollutant 仅 MB 子集（D01/D02）可比，task/material/budget 不可比；pooled=false，禁止跨染料/材料/条件合并定量综合。"
+ },
+ "changelog": [
+  {
+   "step": "skeleton",
+   "action": "init",
+   "detail": "result 骨架已建；契约 5 键；文档 3 篇；字段 12 个"
+  },
+  {
+   "step": "model_adjudication",
+   "action": "assemble_result",
+   "detail": "引擎产物回填 matrix/comparability + 模型裁决 pairwise 18 条 / conflicts 2 条 / claims 4 条"
+  },
+  {
+   "step": "finalize",
+   "action": "fill_contract",
+   "detail": "契约键补齐：comparison_matrix, comparability, conflicts, uncertainties, status"
+  },
+  {
+   "step": "verify_check",
+   "action": "emit_verification",
+   "detail": "verdict=PASS; 14/14 checks passed; failed=-"
+  },
+  {
+   "step": "gain_probe",
+   "action": "emit_gain_evidence",
+   "detail": "normal PASS(14 checks) vs degraded PASS(1 checks); pollution 17/17 caught, degraded missed 17/17; boundary_ok=True"
+  },
+  {
+   "step": "verify_check",
+   "action": "emit_verification",
+   "detail": "verdict=PASS; 14/14 checks passed; failed=-"
+  },
+  {
+   "step": "example",
+   "action": "annotate",
+   "detail": "公开合成示例结果，路径与输入在 /input 与 /app/output 下运行"
+  }
+ ],
+ "comparison_matrix": [
+  {
+   "field_id": "research_object",
+   "source_document_id": "D01",
+   "value": "g-C3N4 composites for methylene blue removal from water",
+   "units": "",
+   "context": "光催化降解染料废水",
+   "cell_status": "reported",
+   "evidence": {
+    "source_document_id": "D01",
+    "paragraph_id": "p1-3",
+    "quote": "We investigate graphitic carbon nitride (g-C3N4) composites for the removal of methylene blue from water."
+   },
+   "incomparable_reason": null,
+   "verification": {
+    "verified": true,
+    "quote_scope": "paragraph"
+   }
+  },
+  {
+   "field_id": "research_object",
+   "source_document_id": "D02",
+   "value": "TiO2 photocatalytic degradation of methylene blue under UV light",
+   "units": "",
+   "context": "UV 光催化降解",
+   "cell_status": "reported",
+   "evidence": {
+    "source_document_id": "D02",
+    "paragraph_id": "p1-3",
+    "quote": "TiO2 was used for methylene blue degradation under UV light."
+   },
+   "incomparable_reason": null,
+   "verification": {
+    "verified": true,
+    "quote_scope": "paragraph"
+   }
+  },
+  {
+   "field_id": "research_object",
+   "source_document_id": "D03",
+   "value": "graphitic carbon nitride for methyl orange removal",
+   "units": "",
+   "context": "可见光光催化",
+   "cell_status": "reported",
+   "evidence": {
+    "source_document_id": "D03",
+    "paragraph_id": "p1-3",
+    "quote": "Graphitic carbon nitride removed 88.0 % of methyl orange within 90 min under visible light at pH 6."
+   },
+   "incomparable_reason": null,
+   "verification": {
+    "verified": true,
+    "quote_scope": "paragraph"
+   }
+  },
+  {
+   "field_id": "target_pollutant",
+   "source_document_id": "D01",
+   "value": "methylene blue",
+   "units": "",
+   "context": "阳离子模型染料，初始浓度 10 mg/L",
+   "cell_status": "reported",
+   "evidence": {
+    "source_document_id": "D01",
+    "paragraph_id": "p1-5",
+    "quote": "Methylene blue is a model dye pollutant in wastewater."
+   },
+   "incomparable_reason": null,
+   "verification": {
+    "verified": true,
+    "quote_scope": "paragraph"
+   }
+  },
+  {
+   "field_id": "target_pollutant",
+   "source_document_id": "D02",
+   "value": "methylene blue",
+   "units": "",
+   "context": "初始浓度 20 mg/L",
+   "cell_status": "reported",
+   "evidence": {
+    "source_document_id": "D02",
+    "paragraph_id": "p1-7",
+    "quote": "Commercial TiO2 (20 mg) was added to 100 mL of 20 mg/L methylene blue solution."
+   },
+   "incomparable_reason": null,
+   "verification": {
+    "verified": true,
+    "quote_scope": "paragraph"
+   }
+  },
+  {
+   "field_id": "target_pollutant",
+   "source_document_id": "D03",
+   "value": "methyl orange",
+   "units": "",
+   "context": "阴离子染料，初始浓度 15 mg/L",
+   "cell_status": "reported",
+   "evidence": {
+    "source_document_id": "D03",
+    "paragraph_id": "p1-5",
+    "quote": "Methyl orange is an anionic dye pollutant."
+   },
+   "incomparable_reason": null,
+   "verification": {
+    "verified": true,
+    "quote_scope": "paragraph"
+   }
+  },
+  {
+   "field_id": "material_system",
+   "source_document_id": "D01",
+   "value": "graphitic carbon nitride (g-C3N4) composite",
+   "units": "",
+   "context": "可见光光催化剂",
+   "cell_status": "reported",
+   "evidence": {
+    "source_document_id": "D01",
+    "paragraph_id": "p1-5",
+    "quote": "Graphitic carbon nitride is a visible-light photocatalyst."
+   },
+   "incomparable_reason": null,
+   "verification": {
+    "verified": true,
+    "quote_scope": "paragraph"
+   }
+  },
+  {
+   "field_id": "material_system",
+   "source_document_id": "D02",
+   "value": "commercial TiO2",
+   "units": "",
+   "context": "20 mg 投加",
+   "cell_status": "reported",
+   "evidence": {
+    "source_document_id": "D02",
+    "paragraph_id": "p1-7",
+    "quote": "Commercial TiO2 (20 mg) was added to 100 mL of 20 mg/L methylene blue solution."
+   },
+   "incomparable_reason": null,
+   "verification": {
+    "verified": true,
+    "quote_scope": "paragraph"
+   }
+  },
+  {
+   "field_id": "material_system",
+   "source_document_id": "D03",
+   "value": "graphitic carbon nitride",
+   "units": "",
+   "context": "40 mg 投加",
+   "cell_status": "reported",
+   "evidence": {
+    "source_document_id": "D03",
+    "paragraph_id": "p1-7",
+    "quote": "Graphitic carbon nitride (40 mg) was dispersed in 100 mL of 15 mg/L methyl orange solution under a 300 W xenon lamp."
+   },
+   "incomparable_reason": null,
+   "verification": {
+    "verified": true,
+    "quote_scope": "paragraph"
+   }
+  },
+  {
+   "field_id": "sample_size",
+   "source_document_id": "D01",
+   "value": "3",
+   "units": "replicates",
+   "context": "三次重复",
+   "cell_status": "reported",
+   "evidence": {
+    "source_document_id": "D01",
+    "paragraph_id": "p1-7",
+    "quote": "Each experiment was repeated three times."
+   },
+   "incomparable_reason": null,
+   "verification": {
+    "verified": true,
+    "quote_scope": "paragraph"
+   }
+  },
+  {
+   "field_id": "sample_size",
+   "source_document_id": "D02",
+   "value": null,
+   "units": "",
+   "context": "",
+   "cell_status": "not_reported",
+   "evidence": {},
+   "incomparable_reason": null,
+   "verification": {
+    "verified": null,
+    "quote_scope": "not_applicable"
+   }
+  },
+  {
+   "field_id": "sample_size",
+   "source_document_id": "D03",
+   "value": "3",
+   "units": "replicates",
+   "context": "三次重复（in triplicate）",
+   "cell_status": "reported",
+   "evidence": {
+    "source_document_id": "D03",
+    "paragraph_id": "p1-7",
+    "quote": "Experiments were performed in triplicate."
+   },
+   "incomparable_reason": null,
+   "verification": {
+    "verified": true,
+    "quote_scope": "paragraph"
+   }
+  },
+  {
+   "field_id": "method",
+   "source_document_id": "D01",
+   "value": "thermal polymerization 550 °C; 50 mg catalyst in 100 mL; 300 W xenon lamp",
+   "units": "",
+   "context": "可见光光催化降解",
+   "cell_status": "reported",
+   "evidence": {
+    "source_document_id": "D01",
+    "paragraph_id": "p1-7",
+    "quote": "The composite was prepared by thermal polymerization at 550 °C. Photocatalytic tests used 50 mg catalyst in 100 mL of 10 mg/L methylene blue solution under a 300 W xenon lamp."
+   },
+   "incomparable_reason": null,
+   "verification": {
+    "verified": true,
+    "quote_scope": "paragraph"
+   }
+  },
+  {
+   "field_id": "method",
+   "source_document_id": "D02",
+   "value": "20 mg TiO2 in 100 mL; 15 W UV lamp; no filter",
+   "units": "",
+   "context": "UV 光催化",
+   "cell_status": "reported",
+   "evidence": {
+    "source_document_id": "D02",
+    "paragraph_id": "p1-7",
+    "quote": "The lamp was a 15 W UV lamp."
+   },
+   "incomparable_reason": null,
+   "verification": {
+    "verified": true,
+    "quote_scope": "paragraph"
+   }
+  },
+  {
+   "field_id": "method",
+   "source_document_id": "D03",
+   "value": "40 mg catalyst in 100 mL; 300 W xenon lamp; visible light",
+   "units": "",
+   "context": "可见光光催化",
+   "cell_status": "reported",
+   "evidence": {
+    "source_document_id": "D03",
+    "paragraph_id": "p1-7",
+    "quote": "Graphitic carbon nitride (40 mg) was dispersed in 100 mL of 15 mg/L methyl orange solution under a 300 W xenon lamp."
+   },
+   "incomparable_reason": null,
+   "verification": {
+    "verified": true,
+    "quote_scope": "paragraph"
+   }
+  },
+  {
+   "field_id": "experimental_conditions",
+   "source_document_id": "D01",
+   "value": "pH 7; visible light; 60 min; 10 mg/L MB",
+   "units": "",
+   "context": "温度未报告",
+   "cell_status": "reported",
+   "evidence": {
+    "source_document_id": "D01",
+    "paragraph_id": "p1-3",
+    "quote": "The composite catalyst removed 92.5 % of methylene blue within 60 min under visible light at pH 7."
+   },
+   "incomparable_reason": null,
+   "verification": {
+    "verified": true,
+    "quote_scope": "paragraph"
+   }
+  },
+  {
+   "field_id": "experimental_conditions",
+   "source_document_id": "D02",
+   "value": "pH 3; 25 °C; 20 mg/L MB; 60 min",
+   "units": "",
+   "context": "UV 15 W",
+   "cell_status": "reported",
+   "evidence": {
+    "source_document_id": "D02",
+    "paragraph_id": "p1-7",
+    "quote": "Tests were run at pH 3 and 25 °C."
+   },
+   "incomparable_reason": null,
+   "verification": {
+    "verified": true,
+    "quote_scope": "paragraph"
+   }
+  },
+  {
+   "field_id": "experimental_conditions",
+   "source_document_id": "D03",
+   "value": "pH 6; visible light; 90 min; 15 mg/L MO",
+   "units": "",
+   "context": "温度未报告",
+   "cell_status": "reported",
+   "evidence": {
+    "source_document_id": "D03",
+    "paragraph_id": "p1-9",
+    "quote": "Graphitic carbon nitride removed 88.0 % of methyl orange within 90 min at pH 6."
+   },
+   "incomparable_reason": null,
+   "verification": {
+    "verified": true,
+    "quote_scope": "paragraph"
+   }
+  },
+  {
+   "field_id": "budget",
+   "source_document_id": "D01",
+   "value": "12",
+   "units": "USD/kg",
+   "context": "材料成本估算",
+   "cell_status": "reported",
+   "evidence": {
+    "source_document_id": "D01",
+    "paragraph_id": "p1-3",
+    "quote": "The cost of the composite was estimated at 12 USD per kg."
+   },
+   "incomparable_reason": null,
+   "verification": {
+    "verified": true,
+    "quote_scope": "paragraph"
+   }
+  },
+  {
+   "field_id": "budget",
+   "source_document_id": "D02",
+   "value": null,
+   "units": "",
+   "context": "",
+   "cell_status": "not_reported",
+   "evidence": {},
+   "incomparable_reason": null,
+   "verification": {
+    "verified": null,
+    "quote_scope": "not_applicable"
+   }
+  },
+  {
+   "field_id": "budget",
+   "source_document_id": "D03",
+   "value": "8",
+   "units": "USD/kg",
+   "context": "材料成本",
+   "cell_status": "reported",
+   "evidence": {
+    "source_document_id": "D03",
+    "paragraph_id": "p1-3",
+    "quote": "The material cost was 8 USD per kg."
+   },
+   "incomparable_reason": null,
+   "verification": {
+    "verified": true,
+    "quote_scope": "paragraph"
+   }
+  },
+  {
+   "field_id": "evaluation_metric",
+   "source_document_id": "D01",
+   "value": "removal efficiency",
+   "units": "%",
+   "context": "去除率（60 min）",
+   "cell_status": "reported",
+   "evidence": {
+    "source_document_id": "D01",
+    "paragraph_id": "p1-9",
+    "quote": "The composite catalyst removed 92.5 % of methylene blue within 60 min at pH 7."
+   },
+   "incomparable_reason": null,
+   "verification": {
+    "verified": true,
+    "quote_scope": "paragraph"
+   }
+  },
+  {
+   "field_id": "evaluation_metric",
+   "source_document_id": "D02",
+   "value": "removal efficiency",
+   "units": "%",
+   "context": "去除率（60 min）",
+   "cell_status": "reported",
+   "evidence": {
+    "source_document_id": "D02",
+    "paragraph_id": "p1-3",
+    "quote": "The removal efficiency was 64.0 % after 60 min at pH 3."
+   },
+   "incomparable_reason": null,
+   "verification": {
+    "verified": true,
+    "quote_scope": "paragraph"
+   }
+  },
+  {
+   "field_id": "evaluation_metric",
+   "source_document_id": "D03",
+   "value": "removal efficiency",
+   "units": "%",
+   "context": "去除率（90 min）",
+   "cell_status": "reported",
+   "evidence": {
+    "source_document_id": "D03",
+    "paragraph_id": "p1-9",
+    "quote": "Graphitic carbon nitride removed 88.0 % of methyl orange within 90 min at pH 6."
+   },
+   "incomparable_reason": null,
+   "verification": {
+    "verified": true,
+    "quote_scope": "paragraph"
+   }
+  },
+  {
+   "field_id": "metric_value",
+   "source_document_id": "D01",
+   "value": "92.5",
+   "units": "%",
+   "context": "60 min, pH 7, 可见光, MB",
+   "cell_status": "reported",
+   "evidence": {
+    "source_document_id": "D01",
+    "paragraph_id": "p1-9",
+    "quote": "The composite catalyst removed 92.5 % of methylene blue within 60 min at pH 7."
+   },
+   "incomparable_reason": null,
+   "verification": {
+    "verified": true,
+    "quote_scope": "paragraph"
+   }
+  },
+  {
+   "field_id": "metric_value",
+   "source_document_id": "D02",
+   "value": "64.0",
+   "units": "%",
+   "context": "60 min, pH 3, UV, 20 mg/L MB",
+   "cell_status": "not_comparable",
+   "evidence": {
+    "source_document_id": "D02",
+    "paragraph_id": "p1-3",
+    "quote": "The removal efficiency was 64.0 % after 60 min at pH 3."
+   },
+   "incomparable_reason": "光源（15 W UV）与初始浓度（20 mg/L）同 D01（300 W 可见光，10 mg/L）不同，不可直接与 92.5 % 合并或排序",
+   "verification": {
+    "verified": true,
+    "quote_scope": "paragraph"
+   }
+  },
+  {
+   "field_id": "metric_value",
+   "source_document_id": "D03",
+   "value": "88.0",
+   "units": "%",
+   "context": "90 min, pH 6, 可见光, MO",
+   "cell_status": "reported",
+   "evidence": {
+    "source_document_id": "D03",
+    "paragraph_id": "p1-9",
+    "quote": "Graphitic carbon nitride removed 88.0 % of methyl orange within 90 min at pH 6."
+   },
+   "incomparable_reason": null,
+   "verification": {
+    "verified": true,
+    "quote_scope": "paragraph"
+   }
+  },
+  {
+   "field_id": "metric_unit",
+   "source_document_id": "D01",
+   "value": "%",
+   "units": "%",
+   "context": "去除率单位",
+   "cell_status": "reported",
+   "evidence": {
+    "source_document_id": "D01",
+    "paragraph_id": "p1-9",
+    "quote": "The composite catalyst removed 92.5 % of methylene blue within 60 min at pH 7."
+   },
+   "incomparable_reason": null,
+   "verification": {
+    "verified": true,
+    "quote_scope": "paragraph"
+   }
+  },
+  {
+   "field_id": "metric_unit",
+   "source_document_id": "D02",
+   "value": "%",
+   "units": "%",
+   "context": "去除率单位",
+   "cell_status": "reported",
+   "evidence": {
+    "source_document_id": "D02",
+    "paragraph_id": "p1-3",
+    "quote": "The removal efficiency was 64.0 % after 60 min at pH 3."
+   },
+   "incomparable_reason": null,
+   "verification": {
+    "verified": true,
+    "quote_scope": "paragraph"
+   }
+  },
+  {
+   "field_id": "metric_unit",
+   "source_document_id": "D03",
+   "value": "%",
+   "units": "%",
+   "context": "去除率单位",
+   "cell_status": "reported",
+   "evidence": {
+    "source_document_id": "D03",
+    "paragraph_id": "p1-9",
+    "quote": "Graphitic carbon nitride removed 88.0 % of methyl orange within 90 min at pH 6."
+   },
+   "incomparable_reason": null,
+   "verification": {
+    "verified": true,
+    "quote_scope": "paragraph"
+   }
+  },
+  {
+   "field_id": "main_finding",
+   "source_document_id": "D01",
+   "value": "Graphitic carbon nitride composites outperform TiO2 for methylene blue removal under visible light.",
+   "units": "",
+   "context": "方向：优于 TiO2（92.5 % vs 71.0 %）",
+   "cell_status": "reported",
+   "evidence": {
+    "source_document_id": "D01",
+    "paragraph_id": "p1-11",
+    "quote": "Graphitic carbon nitride composites outperform TiO2 for methylene blue removal under visible light."
+   },
+   "incomparable_reason": null,
+   "verification": {
+    "verified": true,
+    "quote_scope": "paragraph"
+   }
+  },
+  {
+   "field_id": "main_finding",
+   "source_document_id": "D02",
+   "value": "Under UV light at pH 3, TiO2 removal is limited to 64.0 %. Increasing pH decreased the degradation rate.",
+   "units": "",
+   "context": "方向：提高 pH 降低降解速率（decreased）",
+   "cell_status": "reported",
+   "evidence": {
+    "source_document_id": "D02",
+    "paragraph_id": "p1-9",
+    "quote": "Increasing pH decreased the degradation rate."
+   },
+   "incomparable_reason": null,
+   "verification": {
+    "verified": true,
+    "quote_scope": "paragraph"
+   }
+  },
+  {
+   "field_id": "main_finding",
+   "source_document_id": "D03",
+   "value": "Carbon nitride is effective for methyl orange removal.",
+   "units": "",
+   "context": "有效（方向中性表述）",
+   "cell_status": "reported",
+   "evidence": {
+    "source_document_id": "D03",
+    "paragraph_id": "p1-11",
+    "quote": "Carbon nitride is effective for methyl orange removal."
+   },
+   "incomparable_reason": null,
+   "verification": {
+    "verified": true,
+    "quote_scope": "paragraph"
+   }
+  },
+  {
+   "field_id": "limitation",
+   "source_document_id": "D01",
+   "value": "long-term stability was not reported",
+   "units": "",
+   "context": "未报告长期稳定性",
+   "cell_status": "reported",
+   "evidence": {
+    "source_document_id": "D01",
+    "paragraph_id": "p1-11",
+    "quote": "A limitation is that long-term stability was not reported."
+   },
+   "incomparable_reason": null,
+   "verification": {
+    "verified": true,
+    "quote_scope": "paragraph"
+   }
+  },
+  {
+   "field_id": "limitation",
+   "source_document_id": "D02",
+   "value": "visible-light performance is not reported",
+   "units": "",
+   "context": "未报告可见光性能",
+   "cell_status": "reported",
+   "evidence": {
+    "source_document_id": "D02",
+    "paragraph_id": "p1-11",
+    "quote": "A limitation is that visible-light performance is not reported."
+   },
+   "incomparable_reason": null,
+   "verification": {
+    "verified": true,
+    "quote_scope": "paragraph"
+   }
+  },
+  {
+   "field_id": "limitation",
+   "source_document_id": "D03",
+   "value": "regeneration cost was not evaluated",
+   "units": "",
+   "context": "未评估再生成本",
+   "cell_status": "reported",
+   "evidence": {
+    "source_document_id": "D03",
+    "paragraph_id": "p1-11",
+    "quote": "Limitation: regeneration cost was not evaluated."
+   },
+   "incomparable_reason": null,
+   "verification": {
+    "verified": true,
+    "quote_scope": "paragraph"
+   }
+  }
+ ],
+ "comparability": {
+  "comparability_dimensions": [
+   "metric",
+   "units",
+   "pollutant"
+  ],
+  "full_dimensions": [
+   "metric",
+   "units"
+  ],
+  "subset_dimensions": [
+   "pollutant"
+  ],
+  "blocked_dimensions": [
+   "task",
+   "material",
+   "budget"
+  ],
+  "verdicts": [
+   {
+    "dimension": "task",
+    "verdict": "not_comparable",
+    "fields": [
+     "research_object"
+    ],
+    "classes": [
+     {
+      "key": "g c3n4 composites for methylene blue removal from water",
+      "docs": [
+       "D01"
+      ],
+      "size": 1
+     },
+     {
+      "key": "graphitic carbon nitride for methyl orange removal",
+      "docs": [
+       "D03"
+      ],
+      "size": 1
+     },
+     {
+      "key": "tio2 photocatalytic degradation of methylene blue under uv light",
+      "docs": [
+       "D02"
+      ],
+      "size": 1
+     }
+    ],
+    "docs_with_values": [
+     "D01",
+     "D02",
+     "D03"
+    ],
+    "unreported_docs": [],
+    "comparable_docs": [],
+    "reason": "每篇文档口径各异（3 种），无可比子集，禁止合并定量综合"
+   },
+   {
+    "dimension": "metric",
+    "verdict": "full",
+    "fields": [
+     "evaluation_metric",
+     "metric_unit"
+    ],
+    "classes": [
+     {
+      "key": "removal efficiency | 去除率单位",
+      "docs": [
+       "D01",
+       "D02",
+       "D03"
+      ],
+      "size": 3
+     }
+    ],
+    "docs_with_values": [
+     "D01",
+     "D02",
+     "D03"
+    ],
+    "unreported_docs": [],
+    "comparable_docs": [
+     "D01",
+     "D02",
+     "D03"
+    ],
+    "reason": "3 篇文档在该维度口径一致（removal efficiency | 去除率单位）"
+   },
+   {
+    "dimension": "units",
+    "verdict": "full",
+    "fields": [
+     "metric_unit"
+    ],
+    "classes": [
+     {
+      "key": "去除率单位",
+      "docs": [
+       "D01",
+       "D02",
+       "D03"
+      ],
+      "size": 3
+     }
+    ],
+    "docs_with_values": [
+     "D01",
+     "D02",
+     "D03"
+    ],
+    "unreported_docs": [],
+    "comparable_docs": [
+     "D01",
+     "D02",
+     "D03"
+    ],
+    "reason": "3 篇文档在该维度口径一致（去除率单位）"
+   },
+   {
+    "dimension": "material",
+    "verdict": "not_comparable",
+    "fields": [
+     "material_system"
+    ],
+    "classes": [
+     {
+      "key": "commercial tio2",
+      "docs": [
+       "D02"
+      ],
+      "size": 1
+     },
+     {
+      "key": "graphitic carbon nitride",
+      "docs": [
+       "D03"
+      ],
+      "size": 1
+     },
+     {
+      "key": "graphitic carbon nitride composite",
+      "docs": [
+       "D01"
+      ],
+      "size": 1
+     }
+    ],
+    "docs_with_values": [
+     "D01",
+     "D02",
+     "D03"
+    ],
+    "unreported_docs": [],
+    "comparable_docs": [],
+    "reason": "每篇文档口径各异（3 种），无可比子集，禁止合并定量综合"
+   },
+   {
+    "dimension": "pollutant",
+    "verdict": "subset_only",
+    "fields": [
+     "target_pollutant"
+    ],
+    "classes": [
+     {
+      "key": "methylene blue",
+      "docs": [
+       "D01",
+       "D02"
+      ],
+      "size": 2
+     },
+     {
+      "key": "methyl orange",
+      "docs": [
+       "D03"
+      ],
+      "size": 1
+     }
+    ],
+    "docs_with_values": [
+     "D01",
+     "D02",
+     "D03"
+    ],
+    "unreported_docs": [],
+    "comparable_docs": [
+     "D01",
+     "D02"
+    ],
+    "reason": "跨文档存在 2 种口径；仅同口径子集内可比：D01/D02=methylene blue"
+   },
+   {
+    "dimension": "budget",
+    "verdict": "not_comparable",
+    "fields": [
+     "budget"
+    ],
+    "classes": [
+     {
+      "key": "12",
+      "docs": [
+       "D01"
+      ],
+      "size": 1
+     },
+     {
+      "key": "8",
+      "docs": [
+       "D03"
+      ],
+      "size": 1
+     }
+    ],
+    "docs_with_values": [
+     "D01",
+     "D03"
+    ],
+    "unreported_docs": [
+     "D02"
+    ],
+    "comparable_docs": [],
+    "reason": "每篇文档口径各异（2 种），无可比子集，禁止合并定量综合"
+   }
+  ],
+  "comparable_subset": [
+   "D01",
+   "D02"
+  ],
+  "comparable_pairs": [
+   {
+    "pair": [
+     "D01",
+     "D02"
+    ],
+    "same_dimensions": [
+     "metric",
+     "units",
+     "pollutant"
+    ],
+    "different_dimensions": [
+     "task",
+     "material"
+    ],
+    "missing_dimensions": [
+     "budget"
+    ],
+    "fully_comparable": false,
+    "can_pool": false
+   },
+   {
+    "pair": [
+     "D01",
+     "D03"
+    ],
+    "same_dimensions": [
+     "metric",
+     "units"
+    ],
+    "different_dimensions": [
+     "task",
+     "material",
+     "pollutant",
+     "budget"
+    ],
+    "missing_dimensions": [],
+    "fully_comparable": false,
+    "can_pool": false
+   },
+   {
+    "pair": [
+     "D02",
+     "D03"
+    ],
+    "same_dimensions": [
+     "metric",
+     "units"
+    ],
+    "different_dimensions": [
+     "task",
+     "material",
+     "pollutant"
+    ],
+    "missing_dimensions": [
+     "budget"
+    ],
+    "fully_comparable": false,
+    "can_pool": false
+   }
+  ],
+  "pooled": false,
+  "quantitative_pooling_allowed": false,
+  "note": "pooled 恒 false；仅当六维全部 full 时才允许定量合并（quantitative_pooling_allowed=true），否则只能在同一等价类子集内比较，不同数据集/污染物/材料/口径不合并。"
+ },
+ "conflicts": [
+  {
+   "conflict_id": "CF1",
+   "what": "结论方向不一致：D01 称 g-C3N4 复合材料优于 TiO2，D02 报告 TiO2 在 UV/pH 3 下去除率仅 64.0 % 且受 pH 限制",
+   "docs": [
+    "D01",
+    "D02"
+   ],
+   "attribution_dimension": "material",
+   "attribution": "差异主要来自材料体系与反应条件：D01 用 g-C3N4 复合材料、可见光、pH 7、10 mg/L MB；D02 用商用 TiO2、15 W UV、pH 3、20 mg/L MB。并非同一条件下的优劣结论，不能据此判定 g-C3N4 全面优于 TiO2",
+   "quotes": [
+    {
+     "source_document_id": "D01",
+     "paragraph_id": "p1-11",
+     "quote": "Graphitic carbon nitride composites outperform TiO2 for methylene blue removal under visible light."
+    },
+    {
+     "source_document_id": "D02",
+     "paragraph_id": "p1-3",
+     "quote": "The removal efficiency was 64.0 % after 60 min at pH 3."
+    }
+   ],
+   "resolution": "not_comparable_conditions: 按材料与光源分层记录，不做跨材料定量排序"
+  },
+  {
+   "conflict_id": "CF2",
+   "what": "同一指标（removal efficiency, %）数值不同：D01 92.5 % vs D03 88.0 %",
+   "docs": [
+    "D01",
+    "D03"
+   ],
+   "attribution_dimension": "pollutant",
+   "attribution": "两篇目标染料不同（methylene blue 10 mg/L vs methyl orange 15 mg/L），光照时间 60 min vs 90 min、pH 7 vs 6，且材料一为复合材料一为纯 g-C3N4；不可直接比较或平均",
+   "quotes": [
+    {
+     "source_document_id": "D01",
+     "paragraph_id": "p1-9",
+     "quote": "The composite catalyst removed 92.5 % of methylene blue within 60 min at pH 7."
+    },
+    {
+     "source_document_id": "D03",
+     "paragraph_id": "p1-9",
+     "quote": "Graphitic carbon nitride removed 88.0 % of methyl orange within 90 min at pH 6."
+    }
+   ],
+   "resolution": "removed_from_pooling: 保留原值，不合并"
+  }
+ ],
+ "verification": {
+  "verdict": "PASS",
+  "checks_executed": 13,
+  "checks_passed": 13,
+  "checks_failed": [],
+  "gates": {
+   "contract": true,
+   "matrix": true,
+   "evidence": true,
+   "pairwise": true,
+   "conflicts": true,
+   "comparability": true,
+   "synthesis": true,
+   "coverage": true,
+   "outputs": true,
+   "meta": true
+  },
+  "counts": {
+   "matrix_cells": 36,
+   "reported": 33,
+   "not_reported": 2,
+   "not_comparable": 1,
+   "docs": 3,
+   "fields": 12,
+   "pairwise_records": 18,
+   "conflicts": 2,
+   "claims": 4,
+   "checks_executed": 14,
+   "checks_passed": 14
+  },
+  "issues": [],
+  "checks": [
+   {
+    "id": "C1",
+    "name": "contract_complete",
+    "gate": "contract",
+    "ok": true,
+    "problems": []
+   },
+   {
+    "id": "C2",
+    "name": "status_enum",
+    "gate": "contract",
+    "ok": true,
+    "problems": []
+   },
+   {
+    "id": "C3",
+    "name": "matrix_coverage",
+    "gate": "matrix",
+    "ok": true,
+    "problems": []
+   },
+   {
+    "id": "C4",
+    "name": "evidence_verbatim",
+    "gate": "evidence",
+    "ok": true,
+    "problems": []
+   },
+   {
+    "id": "C5",
+    "name": "cell_semantics",
+    "gate": "matrix",
+    "ok": true,
+    "problems": []
+   },
+   {
+    "id": "C6",
+    "name": "pairwise_verified",
+    "gate": "pairwise",
+    "ok": true,
+    "problems": []
+   },
+   {
+    "id": "C7",
+    "name": "conflicts_attributed",
+    "gate": "conflicts",
+    "ok": true,
+    "problems": []
+   },
+   {
+    "id": "C8",
+    "name": "claims_verified",
+    "gate": "synthesis",
+    "ok": true,
+    "problems": []
+   },
+   {
+    "id": "C9",
+    "name": "comparability_gated",
+    "gate": "comparability",
+    "ok": true,
+    "problems": []
+   },
+   {
+    "id": "C10",
+    "name": "synthesis_multidoc",
+    "gate": "synthesis",
+    "ok": true,
+    "problems": []
+   },
+   {
+    "id": "C11",
+    "name": "unreported_retained",
+    "gate": "coverage",
+    "ok": true,
+    "problems": []
+   },
+   {
+    "id": "C12",
+    "name": "coverage_counts",
+    "gate": "coverage",
+    "ok": true,
+    "problems": []
+   },
+   {
+    "id": "C14",
+    "name": "outputs_rendered",
+    "gate": "outputs",
+    "ok": true,
+    "problems": []
+   }
+  ],
+  "disabled": [],
+  "evidence_basis": "corpus.json 逐字回证 + workorder 全格覆盖 + 六维可比性门控；ablate 关闭 C2–C14 用于增益退化对照"
+ },
+ "_example_note": "示例输出（合成三文档 D01/D02/D03，公开示例，非正式评测答案）。由本 Skill v3 全流程实跑产出：doc_index → extract_check → compare_engine → render/finalize → verify_check → gain_probe；verify PASS 14/14，污染 17/17，边界 3/3。"
+}

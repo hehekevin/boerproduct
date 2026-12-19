@@ -1,0 +1,104 @@
+{
+ "workorder_id": "syn-example-001",
+ "question": "Do g-C3N4 based photocatalysts outperform TiO2 for dye removal?",
+ "documents": [
+  {
+   "source_document_id": "D01",
+   "file": "D01_gcn_tio2.txt",
+   "title": "Graphitic carbon nitride composites for methylene blue removal"
+  },
+  {
+   "source_document_id": "D02",
+   "file": "D02_tio2_uv.txt",
+   "title": "UV-TiO2 degradation of methylene blue at low pH"
+  },
+  {
+   "source_document_id": "D03",
+   "file": "D03_gcn_mo.txt",
+   "title": "Carbon nitride for methyl orange removal"
+  }
+ ],
+ "fields": [
+  {
+   "field_id": "research_object",
+   "group": "对象",
+   "definition": "研究对象与反应体系",
+   "unit_expectation": "text"
+  },
+  {
+   "field_id": "target_pollutant",
+   "group": "对象",
+   "definition": "目标污染物",
+   "unit_expectation": "text"
+  },
+  {
+   "field_id": "material_system",
+   "group": "对象",
+   "definition": "催化材料体系",
+   "unit_expectation": "text"
+  },
+  {
+   "field_id": "sample_size",
+   "group": "数据",
+   "definition": "实验样本量/重复数",
+   "unit_expectation": "count"
+  },
+  {
+   "field_id": "method",
+   "group": "方法",
+   "definition": "实验方法/光源/催化剂投加",
+   "unit_expectation": "text"
+  },
+  {
+   "field_id": "experimental_conditions",
+   "group": "条件",
+   "definition": "实验条件（pH、温度、浓度等）",
+   "unit_expectation": "text"
+  },
+  {
+   "field_id": "budget",
+   "group": "条件",
+   "definition": "成本或能耗约束",
+   "unit_expectation": "text"
+  },
+  {
+   "field_id": "evaluation_metric",
+   "group": "指标",
+   "definition": "评价指标",
+   "unit_expectation": "text"
+  },
+  {
+   "field_id": "metric_value",
+   "group": "指标",
+   "definition": "主要定量结果（原值+单位）",
+   "unit_expectation": "number+unit"
+  },
+  {
+   "field_id": "metric_unit",
+   "group": "指标",
+   "definition": "指标单位",
+   "unit_expectation": "unit"
+  },
+  {
+   "field_id": "main_finding",
+   "group": "结论",
+   "definition": "主要结论及方向",
+   "unit_expectation": "text"
+  },
+  {
+   "field_id": "limitation",
+   "group": "局限",
+   "definition": "局限性",
+   "unit_expectation": "text"
+  }
+ ],
+ "comparison_dimensions": [
+  "task",
+  "metric",
+  "units",
+  "material",
+  "pollutant",
+  "budget"
+ ],
+ "_comment": "合成示例工单（公开示例，仅示意接口；真实论文与任务在评测时提供，不随 Skill 提交）。documents[].file 指向 /input 下语料文件；fields 为共同字段；comparison_dimensions 为可比性维度。"
+}

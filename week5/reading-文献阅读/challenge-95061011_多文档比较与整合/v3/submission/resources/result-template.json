@@ -1,0 +1,185 @@
+{
+ "_comment": "result.json 结构模板（所有键按实际填充；output_contract 的每个键都必须存在且非空）。",
+ "case_id": "<input case_id>",
+ "status": "success | partial | failed",
+ "status_reason": "<非 success 时必填：原因与可人工接管位置>",
+ "result": {
+  "field_dictionary": [
+   {
+    "field_id": "",
+    "definition": "",
+    "group": "object|data|method|condition|metric|conclusion|limitation",
+    "unit_expectation": "",
+    "aliases": []
+   }
+  ],
+  "matrix": [
+   {
+    "field_id": "",
+    "source_document_id": "D01",
+    "value": "",
+    "units": "",
+    "context": "",
+    "cell_status": "reported|not_reported|not_comparable",
+    "evidence": {
+     "source_document_id": "D01",
+     "paragraph_id": "p1-3",
+     "quote": "逐字原文"
+    },
+    "incomparable_reason": null,
+    "verification": {
+     "verified": true,
+     "quote_scope": "paragraph"
+    }
+   }
+  ],
+  "pairwise": [
+   {
+    "pair": [
+     "D01",
+     "D02"
+    ],
+    "dimension": "task|metric|units|material|pollutant|budget",
+    "verdict": "same|partial|different|not_judged",
+    "note": "",
+    "evidence": [
+     {
+      "source_document_id": "D01",
+      "paragraph_id": "",
+      "quote": ""
+     },
+     {
+      "source_document_id": "D02",
+      "paragraph_id": "",
+      "quote": ""
+     }
+    ]
+   }
+  ],
+  "comparability": {
+   "verdicts": [
+    {
+     "dimension": "task",
+     "verdict": "full|subset_only|not_comparable|N/A",
+     "fields": [],
+     "classes": [
+      {
+       "key": "",
+       "docs": [],
+       "size": 1
+      }
+     ],
+     "docs_with_values": [],
+     "unreported_docs": [],
+     "reason": ""
+    }
+   ],
+   "comparable_dimensions": [],
+   "full_dimensions": [],
+   "subset_dimensions": [],
+   "blocked_dimensions": [],
+   "comparable_subset": [],
+   "comparable_pairs": [],
+   "pooled": false,
+   "quantitative_pooling_allowed": false,
+   "note": "pooled 恒 false；六维全 full 才允许定量合并"
+  },
+  "synthesis": {
+   "consistent": [
+    {
+     "statement": "",
+     "evidence": [
+      {
+       "source_document_id": "",
+       "paragraph_id": "",
+       "quote": ""
+      }
+     ]
+    }
+   ],
+   "partial": [
+    {
+     "statement": "",
+     "evidence": []
+    }
+   ],
+   "conflicts": [
+    {
+     "conflict_id": "CF1",
+     "what": "",
+     "docs": [
+      "D01",
+      "D02"
+     ],
+     "attribution": "",
+     "attribution_dimension": "condition|material|pollutant|metric|method|sample|object|scope|budget|task|units|unattributable",
+     "quotes": [
+      {
+       "source_document_id": "D01",
+       "paragraph_id": "",
+       "quote": ""
+      },
+      {
+       "source_document_id": "D02",
+       "paragraph_id": "",
+       "quote": ""
+      }
+     ],
+     "resolution": ""
+    }
+   ]
+  },
+  "coverage": {
+   "cells": 0,
+   "reported": 0,
+   "not_reported": 0,
+   "not_comparable": 0,
+   "pairwise_records": 0,
+   "conflicts": 0,
+   "claims": 0
+  }
+ },
+ "claims": [
+  {
+   "claim_id": "C1",
+   "scope": "multi|single",
+   "statement": "",
+   "evidence": [
+    {
+     "source_document_id": "",
+     "paragraph_id": "",
+     "quote": ""
+    }
+   ]
+  }
+ ],
+ "uncertainties": {
+  "unreported": [
+   {
+    "source_document_id": "D02",
+    "field_id": "budget",
+    "detail": ""
+   }
+  ],
+  "unverifiable": [],
+  "conflicts": [
+   {
+    "source_document_id": "",
+    "field_id": "",
+    "detail": ""
+   }
+  ],
+  "human_review": [],
+  "summary": ""
+ },
+ "changelog": [
+  {
+   "step": "skeleton|extract_check|engine|render|finalize|verify_check|gain_probe",
+   "action": "",
+   "detail": ""
+  }
+ ],
+ "comparison_matrix": "<output_contract 键：由 --finalize 填充（矩阵数组）>",
+ "comparability": "<output_contract 键：由 --finalize 填充>",
+ "conflicts": "<output_contract 键：由 --finalize 填充>"
+}

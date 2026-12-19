@@ -1,0 +1,11 @@
+{
+ "case_id": "syn-cmp-001",
+ "output_contract": {
+  "comparison_matrix": null,
+  "comparability": null,
+  "conflicts": null,
+  "uncertainties": null,
+  "status": null
+ },
+ "_comment": "合成示例 case（公开示例）。实际评测由平台提供 /input/case.json 及语料。"
+}

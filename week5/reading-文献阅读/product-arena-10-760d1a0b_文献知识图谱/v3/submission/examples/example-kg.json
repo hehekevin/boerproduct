@@ -1,0 +1,380 @@
+{
+ "_note": "【示意，非正式结果】本目录为虚构教学样例（fictional catalyst QX），仅演示输入形态与调用方式；不对应任何组织方固定案例。",
+ "case_id": "mini-kg-demo-001",
+ "entities": [
+  {
+   "entity_id": "P1-E01",
+   "mention": "Catalyst QX",
+   "normalized_name": "Catalyst QX",
+   "type": "material",
+   "aliases": [],
+   "source_id": "P1",
+   "evidence": [
+    {
+     "paragraph_id": "p2",
+     "quote": "Catalyst QX achieved an ammonia yield of 12.5% at 400 °C and 10 bar"
+    }
+   ],
+   "attribution": "self_reported",
+   "note": ""
+  },
+  {
+   "entity_id": "P1-E02",
+   "mention": "ammonia synthesis",
+   "normalized_name": "ammonia synthesis",
+   "type": "task",
+   "aliases": [],
+   "source_id": "P1",
+   "evidence": [
+    {
+     "paragraph_id": "p1",
+     "quote": "evaluate a fictional catalyst named QX for ammonia synthesis at 400 °C"
+    }
+   ],
+   "attribution": "self_reported",
+   "note": ""
+  },
+  {
+   "entity_id": "P1-E03",
+   "mention": "DemoSet-1",
+   "normalized_name": "DemoSet-1",
+   "type": "dataset",
+   "aliases": [],
+   "source_id": "P1",
+   "evidence": [
+    {
+     "paragraph_id": "p4",
+     "quote": "The fictional dataset DemoSet-1 was used to benchmark ammonia synthesis"
+    }
+   ],
+   "attribution": "self_reported",
+   "note": ""
+  },
+  {
+   "entity_id": "P1-E04",
+   "mention": "ammonia yield",
+   "normalized_name": "ammonia yield",
+   "type": "metric",
+   "aliases": [],
+   "source_id": "P1",
+   "evidence": [
+    {
+     "paragraph_id": "p2",
+     "quote": "achieved an ammonia yield of 12.5% at 400 °C and 10 bar"
+    }
+   ],
+   "attribution": "self_reported",
+   "note": ""
+  },
+  {
+   "entity_id": "P1-E05",
+   "mention": "reference catalyst RX",
+   "normalized_name": "catalyst RX",
+   "type": "material",
+   "aliases": [
+    "reference catalyst RX"
+   ],
+   "source_id": "P1",
+   "evidence": [
+    {
+     "paragraph_id": "p5",
+     "quote": "did not outperform the fictional reference catalyst RX at 350 °C"
+    }
+   ],
+   "attribution": "self_reported",
+   "note": ""
+  },
+  {
+   "entity_id": "P2-E01",
+   "mention": "Catalyst QX",
+   "normalized_name": "Catalyst QX",
+   "type": "material",
+   "aliases": [],
+   "source_id": "P2",
+   "evidence": [
+    {
+     "paragraph_id": "q2",
+     "quote": "At 300 °C catalyst QX achieved an ammonia yield of 4.0%"
+    }
+   ],
+   "attribution": "self_reported",
+   "note": ""
+  },
+  {
+   "entity_id": "P2-E03",
+   "mention": "DemoSet-1",
+   "normalized_name": "DemoSet-1",
+   "type": "dataset",
+   "aliases": [],
+   "source_id": "P2",
+   "evidence": [
+    {
+     "paragraph_id": "q3",
+     "quote": "We did not test the DemoSet-1 dataset in this follow-up study."
+    }
+   ],
+   "attribution": "self_reported",
+   "note": ""
+  },
+  {
+   "entity_id": "P2-E04",
+   "mention": "ammonia yield",
+   "normalized_name": "ammonia yield",
+   "type": "metric",
+   "aliases": [],
+   "source_id": "P2",
+   "evidence": [
+    {
+     "paragraph_id": "q2",
+     "quote": "achieved an ammonia yield of 4.0% (illustrative data)"
+    }
+   ],
+   "attribution": "self_reported",
+   "note": ""
+  },
+  {
+   "entity_id": "P2-E05",
+   "mention": "fictional catalyst SX",
+   "normalized_name": "catalyst SX",
+   "type": "material",
+   "aliases": [
+    "fictional catalyst SX"
+   ],
+   "source_id": "P2",
+   "evidence": [
+    {
+     "paragraph_id": "q4",
+     "quote": "was compared with the fictional catalyst SX at 300 °C"
+    }
+   ],
+   "attribution": "self_reported",
+   "note": ""
+  }
+ ],
+ "triples": [
+  {
+   "triple_id": "P1-T001",
+   "subject": {
+    "entity_id": "P1-E01"
+   },
+   "predicate": "achieves",
+   "object": {
+    "entity_id": "P1-E04"
+   },
+   "condition": "at 400 °C and 10 bar",
+   "stance": "affirmed",
+   "confidence": "high",
+   "evidence": {
+    "source_id": "P1",
+    "paragraph_id": "p2",
+    "quote": "Catalyst QX achieved an ammonia yield of 12.5% at 400 °C and 10 bar (illustrative data)."
+   },
+   "attribution": "self_reported",
+   "note": ""
+  },
+  {
+   "triple_id": "P1-T002",
+   "subject": {
+    "entity_id": "P1-E03"
+   },
+   "predicate": "evaluates",
+   "object": {
+    "entity_id": "P1-E02"
+   },
+   "condition": "",
+   "stance": "affirmed",
+   "confidence": "high",
+   "evidence": {
+    "source_id": "P1",
+    "paragraph_id": "p4",
+    "quote": "The fictional dataset DemoSet-1 was used to benchmark ammonia synthesis in this study."
+   },
+   "attribution": "self_reported",
+   "note": ""
+  },
+  {
+   "triple_id": "P1-T003",
+   "subject": {
+    "entity_id": "P1-E01"
+   },
+   "predicate": "improves",
+   "object": {
+    "entity_id": "P1-E02"
+   },
+   "condition": "",
+   "stance": "speculative",
+   "confidence": "low",
+   "evidence": {
+    "source_id": "P1",
+    "paragraph_id": "p3",
+    "quote": "Catalyst QX may improve nitrogen activation, as suggested by the illustrative surface analysis."
+   },
+   "attribution": "self_reported",
+   "note": "原文用 may ... as suggested by，标 speculative/low，不升格为已证实"
+  },
+  {
+   "triple_id": "P1-T004",
+   "subject": {
+    "entity_id": "P1-E01"
+   },
+   "predicate": "outperforms",
+   "object": {
+    "entity_id": "P1-E05"
+   },
+   "condition": "at 350 °C",
+   "stance": "negated",
+   "confidence": "high",
+   "evidence": {
+    "source_id": "P1",
+    "paragraph_id": "p5",
+    "quote": "Catalyst QX did not outperform the fictional reference catalyst RX at 350 °C."
+   },
+   "attribution": "self_reported",
+   "note": "否定句不生成肯定边，stance=negated"
+  },
+  {
+   "triple_id": "P2-T001",
+   "subject": {
+    "entity_id": "P2-E01"
+   },
+   "predicate": "achieves",
+   "object": {
+    "entity_id": "P2-E04"
+   },
+   "condition": "at 300 °C and 5 bar",
+   "stance": "affirmed",
+   "confidence": "high",
+   "evidence": {
+    "source_id": "P2",
+    "paragraph_id": "q2",
+    "quote": "At 300 °C catalyst QX achieved an ammonia yield of 4.0% (illustrative data)."
+   },
+   "attribution": "self_reported",
+   "note": ""
+  },
+  {
+   "triple_id": "P2-T002",
+   "subject": {
+    "entity_id": "P2-E01"
+   },
+   "predicate": "compares",
+   "object": {
+    "entity_id": "P2-E05"
+   },
+   "condition": "at 300 °C",
+   "stance": "affirmed",
+   "confidence": "high",
+   "evidence": {
+    "source_id": "P2",
+    "paragraph_id": "q4",
+    "quote": "Catalyst QX was compared with the fictional catalyst SX at 300 °C."
+   },
+   "attribution": "self_reported",
+   "note": ""
+  }
+ ],
+ "merges": [
+  {
+   "canonical_id": "M01",
+   "normalized_name": "Catalyst QX",
+   "members": [
+    "P1-E01",
+    "P2-E01"
+   ],
+   "decision": "not_merged",
+   "basis": "相同材料名称，但两篇为不同论文的物理样品/实验条件（400 °C、10 bar vs 300 °C、5 bar），通用名称不代表同一物理样品，不合并"
+  },
+  {
+   "canonical_id": "M02",
+   "normalized_name": "DemoSet-1",
+   "members": [
+    "P1-E03",
+    "P2-E03"
+   ],
+   "decision": "not_merged",
+   "basis": "同名通用基准名称；第二篇明确未使用该数据集（We did not test the DemoSet-1 dataset），不代表同一数据实例"
+  },
+  {
+   "canonical_id": "M03",
+   "normalized_name": "ammonia yield",
+   "members": [
+    "P1-E04",
+    "P2-E04"
+   ],
+   "decision": "not_merged",
+   "basis": "同一指标名但属于不同论文、不同条件下的测量，不得合成一个数值结论"
+  }
+ ],
+ "conflicts": [
+  {
+   "conflict_id": "CF01",
+   "name": "Catalyst QX",
+   "type": "same_name_different_instance",
+   "sources": [
+    "P1",
+    "P2"
+   ],
+   "basis": "同名材料在不同论文中为不同物理样品/实验条件；不合并，保留两篇各自结果",
+   "evidence": {
+    "source_id": "P1",
+    "paragraph_id": "p2",
+    "quote": "Catalyst QX achieved an ammonia yield of 12.5% at 400 °C and 10 bar"
+   }
+  },
+  {
+   "conflict_id": "CF02",
+   "name": "DemoSet-1",
+   "type": "same_name_not_shared_dataset",
+   "sources": [
+    "P1",
+    "P2"
+   ],
+   "basis": "第一篇使用 DemoSet-1，第二篇明确未使用；同名不代表同一数据集实例",
+   "evidence": {
+    "source_id": "P2",
+    "paragraph_id": "q3",
+    "quote": "We did not test the DemoSet-1 dataset in this follow-up study."
+   }
+  },
+  {
+   "conflict_id": "CF03",
+   "name": "ammonia yield",
+   "type": "metric_values_not_poolable",
+   "sources": [
+    "P1",
+    "P2"
+   ],
+   "basis": "两篇条件不同（400 °C/10 bar vs 300 °C/5 bar），12.5% 与 4.0% 不可合并比较",
+   "evidence": {
+    "source_id": "P2",
+    "paragraph_id": "q2",
+    "quote": "At 300 °C catalyst QX achieved an ammonia yield of 4.0% (illustrative data)."
+   }
+  }
+ ],
+ "queries": [
+  {
+   "query_id": "Q1",
+   "type": "neighbor",
+   "target": "P1-E01",
+   "question": "与 P1 的 Catalyst QX 直接相连的关系有哪些？证据是什么？"
+  },
+  {
+   "query_id": "Q2",
+   "type": "predicate",
+   "predicate": "achieves",
+   "question": "所有 achieves 关系边及其原文证据是什么？"
+  },
+  {
+   "query_id": "Q3",
+   "type": "cross_paper",
+   "target": "Catalyst QX",
+   "question": "“Catalyst QX”在两篇论文中是否合并？依据与冲突是什么？"
+  },
+  {
+   "query_id": "Q4",
+   "type": "negation",
+   "question": "哪些边是否定/推测或低置信，需要谨慎解读？"
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "_note": "【示意，非正式结果】本目录为虚构教学样例（fictional catalyst QX），仅演示输入形态与调用方式；不对应任何组织方固定案例。",
+ "case_id": "mini-kg-demo-001",
+ "title": "Mini KG demo (fictional, illustrative only)",
+ "output_contract": {
+  "entities": "array of evidence-bound entities",
+  "triples": "array of evidence-bound triples",
+  "merges": "array of cross-paper merge decisions",
+  "conflicts": "array of unresolved conflicts",
+  "queries": "array of executed queries",
+  "status": "string: success | partial | failed"
+ },
+ "doi": "10.0000/mini.kg.p1",
+ "title_of_primary": "Fictional Study of Catalyst QX for Ammonia Synthesis (illustrative example)"
+}

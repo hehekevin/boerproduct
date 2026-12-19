@@ -1,0 +1,74 @@
+{
+  "_note": "result.json 模板（lit-kg-builder v3）。result.json 由 kg_skeleton.py 生成骨架、kg_export.py / kg_query.py 回填；本模板仅示意最终形态，不预置任何正式案例答案。",
+  "case_id": "从 case.json 读取，缺失时填 unknown 并在 limitations 说明",
+  "status": "success | partial | failed",
+  "status_reason": "skeleton created... / completed: C1-C16 mechanical audit PASS; ... / 失败原因",
+  "contract_fields": ["entities", "triples", "merges", "conflicts", "queries", "status"],
+  "entities": [],
+  "triples": [],
+  "merges": [],
+  "conflicts": [],
+  "queries": [],
+  "evidence": [
+    {"kind": "node", "id": "P1-E01", "source_id": "P1", "paragraph_id": "p2", "quote": "原文逐字短引"},
+    {"kind": "edge", "id": "P1-T001", "source_id": "P1", "paragraph_id": "p2", "quote": "原文逐字短引"}
+  ],
+  "uncertainties": [],
+  "unreported": ["材料不含 PDF 页码；正文行内公式按线性化形式保留"],
+  "limitations": [
+    "定位只使用组织方 JATS paragraph_id（或本包 seg-### 编号），不含 PDF 页码；不得把自建页面 1 称原 PDF 页。",
+    "正文行内公式/上下标按输入文本的线性化形式保留，不推断未提供的图像、补充附件或底层数据。"
+  ],
+  "result": {
+    "sources": [
+      {"source_id": "P1", "role": "primary", "title": "来自第一篇原文", "doi": "第一篇 DOI", "authors": ["..."], "year": "2026", "license": "..."}
+    ],
+    "n_paragraphs": 0,
+    "entities": [
+      {"entity_id": "P1-E01", "mention": "原文表面形式", "normalized_name": "规范化名称", "type": "method",
+       "aliases": [], "source_id": "P1",
+       "evidence": [{"paragraph_id": "p3", "quote": "原文逐字短引"}],
+       "attribution": "self_reported", "note": ""}
+    ],
+    "triples": [
+      {"triple_id": "P1-T001",
+       "subject": {"entity_id": "P1-E01", "name": "规范化名称", "type": "method"},
+       "predicate": "uses",
+       "object": {"entity_id": "P1-E02", "name": "规范化名称", "type": "dataset"},
+       "direction": "subject_to_object", "condition": "",
+       "stance": "affirmed", "confidence": "high",
+       "evidence": {"source_id": "P1", "paragraph_id": "p12", "quote": "原文逐字短引"},
+       "attribution": "self_reported", "note": ""}
+    ],
+    "merges": [
+      {"canonical_id": "M01", "normalized_name": "跨篇同名", "members": ["P1-E01", "P2-E01"],
+       "decision": "not_merged", "basis": "同名不同实例/不同条件，不合并"}
+    ],
+    "conflicts": [
+      {"conflict_id": "CF01", "name": "跨篇同名", "type": "same_name_different_instance",
+       "sources": ["P1", "P2"], "basis": "为何不合并/为何矛盾",
+       "evidence": {"source_id": "P1", "paragraph_id": "p2", "quote": "原文逐字短引"}}
+    ],
+    "queries": [
+      {"query_id": "Q1", "type": "neighbor", "question": "...", "executed": true,
+       "result": {"count": 0, "nodes": [], "edges": [], "items": []},
+       "evidence": [], "unresolved": [], "note": ""}
+    ],
+    "statistics": {"n_entities": 0, "n_triples": 0, "n_merges": 0, "n_conflicts": 0, "n_merged": 0,
+                   "n_not_merged": 0, "n_queries": 0, "n_sources": 0, "n_paragraphs": 0,
+                   "entities_by_type": {}, "triples_by_predicate": {}},
+    "outputs": {"nodes_csv": "nodes.csv", "edges_csv": "edges.csv", "kg_json": "kg.json",
+                "kg_report": "kg_report.md", "queries_json": "queries.json", "queries_md": "queries.md",
+                "n_entities": 0, "n_triples": 0, "n_queries": 0},
+    "validator": {"verdict": "PASS", "problems": [], "checks_run": ["C1", "...", "C16"], "counts": {}},
+    "gain_evidence": {"mechanism_ablation": {}, "pollution_injection": {}, "boundaries": {}, "honest_boundary": "..."}
+  },
+  "validator_verdict": "PASS | FAIL",
+  "change_record": [
+    {"step": "S0", "action": "skeleton", "detail": "sources=2 paragraphs=9"},
+    {"step": "S2", "action": "export", "detail": "entities=.. triples=.. merges=.. conflicts=.."},
+    {"step": "S3", "action": "queries", "detail": "queries=.. executed=.."},
+    {"step": "S4", "action": "audit", "detail": "verdict=PASS problems=0"},
+    {"step": "S5", "action": "gain_probe", "detail": "..."}
+  ]
+}

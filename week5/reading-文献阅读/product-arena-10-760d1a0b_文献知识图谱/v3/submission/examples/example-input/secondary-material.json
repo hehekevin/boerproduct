@@ -1,0 +1,33 @@
+{
+ "_note": "【示意，非正式结果】本目录为虚构教学样例（fictional catalyst QX），仅演示输入形态与调用方式；不对应任何组织方固定案例。",
+ "paper_id": "P2",
+ "title": "Fictional Follow-up on Catalyst QX Under Different Conditions (illustrative example)",
+ "doi": "10.0000/mini.kg.p2",
+ "authors": [
+  "Demo Author B",
+  "Demo Author C"
+ ],
+ "year": "2026",
+ "paragraphs": [
+  {
+   "paragraph_id": "q1",
+   "section": "Introduction",
+   "text": "In a separate illustrative experiment, catalyst QX was tested at 300 °C and 5 bar."
+  },
+  {
+   "paragraph_id": "q2",
+   "section": "Results",
+   "text": "At 300 °C catalyst QX achieved an ammonia yield of 4.0% (illustrative data)."
+  },
+  {
+   "paragraph_id": "q3",
+   "section": "Methods",
+   "text": "We did not test the DemoSet-1 dataset in this follow-up study."
+  },
+  {
+   "paragraph_id": "q4",
+   "section": "Results",
+   "text": "Catalyst QX was compared with the fictional catalyst SX at 300 °C."
+  }
+ ]
+}

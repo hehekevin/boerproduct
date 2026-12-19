@@ -1,0 +1,32 @@
+{
+ "_note": "【示意，非正式结果】本文件为虚构教学样例（fictional compound Z），仅演示输入形态与调用方式；不对应任何组织方固定案例。",
+ "case_id": "mini-demo-001",
+ "title": "Mini Demo: fictional study of compound Z (illustrative only)",
+ "output_contract": {
+  "assertions": "array of assertion objects with evidence and provenance fields",
+  "nanopublications": "array of exported nanopublication descriptors",
+  "evidence": "array of evidence bindings",
+  "uncertainties": "array of unresolved or unsupported items with reasons",
+  "status": "string: success | partial | failed | refused"
+ },
+ "paper": {
+  "title": "Fictional Study of Compound Z in Model Cells (illustrative example)",
+  "authors": ["Demo Author"],
+  "year": "2026",
+  "doi": "10.0000/mini.demo.001",
+  "sections": [
+   {"heading": "Results", "paragraphs": [
+    "In this illustrative study we examined the fictional compound Z in cultured model cells.",
+    "Treatment with compound Z reduced cell viability by 42% at 24 h (p = 0.01).",
+    "Compound Z may inhibit the fictive kinase K9, as suggested by the in vitro assay.",
+    "Viability loss was strongly associated with K9 expression level (r = 0.71).",
+    "In cells lacking the adaptor protein A2, compound Z showed no significant effect on viability.",
+    "Compound Z was well tolerated in all 12 model cultures."
+   ]},
+   {"heading": "Discussion", "paragraphs": [
+    "These findings suggest that K9 mediates the effect of compound Z, but the mechanism remains to be confirmed.",
+    "Long-term effects beyond 24 h were not measured in this illustrative dataset."
+   ]}
+  ]
+ }
+}

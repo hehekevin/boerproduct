@@ -1,0 +1,13 @@
+- 重读最新题面（w5redo/product-arena-09-0e8befd4/fresh2/task.md 与 challenge.json）：确认四问（拆得细/对得上/追得回/读得懂）、交付要求（SKILL.md + SUBMISSION.md 三块 + GITHUB_URL.txt + 最小调用示例须标示意）、运行契约（/input/case.json、/app/work、/app/output/result.json 含 output_contract 全字段、64 请求/900s、≤50 文本文件/2MB、正式案例不给答案）。
+- 复盘历史两版：v1（69.0，12-04，纯文档 0 脚本）靠模型语义拿分；v2（42.0，12-08，6 脚本正则打底）把语义抽取退化成正则切句/词重叠，harbor 重放时语义质量不可控、分数大幅回落。全场 top 83.0。
+- 确定 v3 路线：语义抽取完全交还模型（S1 唯一模型步骤，读 source.json 写 assertions.json），脚本只做确定性机械工作（骨架/索引、四图 TriG 导出与对照表、C1–C16 机检、增益探针），把 v1 的语义质量和 v2 的格式可靠性合体。
+- 写 np_skeleton.py：递归扫描 /input 与 work 文本材料，归一 source.json（papers[] + paragraphs[] 带稳定 pid 与 paragraph_id 序号）；按 output_contract 落骨架占位；三处修补——headings 作 section 提示下传、嵌套段落 dict 兜底、case.json 内嵌材料兜底（source_id=S1 + case.paper 元数据）。
+- 写 np_export.py：读 work/assertions.json（空则回读 result.json 内断言）导出四命名图 TriG（head/assertion/provenance/pubinfo + 来源题录辅助图 + extractionAgent 声明）与 assertion-source-table.md（主表 + 未导出附表）；回填 result.assertions/evidence/statistics/outputs/nanopublications/relation_map；修两处——build_trig 返回 nanopublication 描述符（URI/三图/主谓宾/强度/来源），不可导出断言自动登记 uncertainties（去重保留既有）。
+- 写 validate_np.py：独立 TriG 结构校验（花括号配平、四图齐全非空、head 三属性、provenance 七要素含 confidenceBasis、pubinfo 三要素、谓词非字面量），退出码恒 0。
+- 写 np_audit.py：C1–C16 机械复核（契约字段/断言非空/12 必备字段/support 与原因/逐字回证支持 [...] 省略并优先定位段落/定位可回指与 page_basis/hedging 一致/粒度/受控谓词/置信度依据/TriG 结构与 result↔TriG 一致/对照表/uncertainties 登记与 status 诚实/statistics 一致）；支持 --ablate 与 --emit-into。
+- 实测修复 TriG 图名解析：图名 `<...>` 未去尖括号导致 #assertion/#provenance/#pubinfo 全部误报缺失，validate_np 与 np_audit.trig_structure 均改为 strip("<>")；np_audit provenance 补齐 npex:confidenceBasis 与 validate 对齐。
+- 写 gain_probe.py：A 机制消融（真实 result 正常 vs --ablate all）；B 污染注入 22 类（丢 case_id/契约字段、空断言、缺主体、缺引文、假引文、缺定位、有页码无依据、hedge 降级、因果升格、复合句、失控谓词、缺置信度依据、重复 id、未知来源、TriG 缺失/损坏、缺对照表、unsupported 未登记/引文泄漏、统计不一致、过度声明）；C 边界（干净基线 PASS、两次运行一致、空输入诚实 FAIL 不崩溃）。
+- 污染自测首轮 16/22：修 C7 增补 causal_upgrade（causes 配 suggestive/correlational）；C13 增补 TriG id 集合比对与谓词比对（用 trig_assertion_preds 解析各 #assertion 图第一三元组）；修三处注入构造（hedge_drop 保留逐字 quote 只降级强度、compound 补句号构成真复合句、unknown_source 只期 C11）→ 22/22 命中，退化 0/22，边界 3/3。
+- 写 finalize.py 一键收尾（export → validate_np → audit --emit-into → gain_probe --emit-into，异常不中断、退出码恒 0），合成 mini-case 全链实测：skeleton 8 段 → finalize ok/PASS → 7 断言导出 6 条 nanopub、1 条 unsupported 登记 uncertainties → gain 22/22 污染抓到。
+- 鲁棒测试：case.json 非法时 skeleton 仍写骨架（case_id=unknown）、finalize 不崩溃且 verdict=FAIL；空断言时 audit 报 C2 并诚实 FAIL。
+- 写 SKILL.md（142 行：强制协议 6 条 + 步骤 S0–S6 + assertion schema + C1–C16 表 + 异常处置表 + 增益与诚实边界 + 资源 + 限制）、README.md、SUBMISSION.md（好任务/好作品/好效果）、resources/fields-dictionary.md、worklog、GITHUB_URL.txt 指向 boerproduct week5 阅读赛道 v3/submission。

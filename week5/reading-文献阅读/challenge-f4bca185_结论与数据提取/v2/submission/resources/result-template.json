@@ -1,0 +1,73 @@
+{
+ "_note": "result.json 字段骨架模板（占位符，示意，非正式答案）：复制后把 <...> 替换为真实内容；契约键以 case.json 的 output_contract 为准，多出的键按契约补。",
+ "case_id": "<取自 case.json>",
+ "status": "partial",
+ "result": {
+  "engine": "clean2table-r4/1.0",
+  "cleaned_table": {
+   "columns": ["row_id", "<field>"],
+   "rows": [
+    {
+     "row_id": "<row_id>",
+     "<field>": "<清洗后值或 null>",
+     "__units__": {"<field>": "<目标单位>"},
+     "__changes__": ["C0001"],
+     "__raw__": {
+      "<field>": {
+       "source_column": "<源列名>",
+       "value_raw": "<原值字符串>",
+       "unit_raw": "<原单位>",
+       "to_unit": "<目标单位>",
+       "trace": {
+        "factor_source": "si_prefix | rule | identity",
+        "src_prefix": "<前缀>",
+        "src_prefix_factor": 0.000001,
+        "dst_prefix": "<前缀>",
+        "dst_prefix_factor": 0.001,
+        "net_factor": 0.001,
+        "offset": 0,
+        "value_in": 0,
+        "value_out": 0,
+        "precision": 4,
+        "value_final": 0,
+        "recompute": "<一行复算公式串>"
+       },
+       "ledger": {"change_id": "C0001", "kind": "convert | synonym_norm | missing_mark", "original": "<原值>", "new": "<新值>", "rule_id": "<规则号>"}
+      }
+     }
+    }
+   ]
+  },
+  "changelog": [
+   {"change_id": "C0001", "row_id": "<row_id>", "field": "<field>", "original": "<原值>", "new": "<新值>",
+    "rule_id": "<规则号>", "kind": "convert", "formula": "<公式串>", "precision": 4, "trace": {}}
+  ],
+  "pending_review": [
+   {"pending_id": "P0001", "kind": "unknown_unit | value_conflict | suspected_duplicate | anomaly | synonym_conflict | field_collision | dedup_skipped | empty_input",
+    "row_id": "<row_id>", "field": "<field>", "value": "<原值>", "issue": "<问题>", "suggest": "<建议>"}
+  ],
+  "field_mapping": {"map": [{"source_column": "<列>", "target_field": "<规范字段>", "rule_id": "<FMxx>", "rationale": "<依据>"}], "unmapped_fields": [], "notes": []},
+  "rules_applied": [{"rule_id": "<规则号>", "kind": "<六类之一>", "priority": 0, "rationale": "<依据>"}],
+  "dedup_report": {"merged_groups": [{"kept_row_id": "<行>", "merged_row_ids": ["<行>"], "key": [], "rule_id": "<DDxx>"}], "suspected_pairs": []},
+  "missing_report": {"fields": {}, "cells": [{"row_id": "<行>", "field": "<字段>"}]},
+  "anomalies": [{"row_id": "<行>", "field": "<字段>", "value": "<值>", "rule_id": "<AFxx>", "issue": "<问题>"}],
+  "conflicts": [{"what": "<说明>", "where": ["<行a>", "<行b>"], "field": "<字段>", "values": ["<va>", "<vb>"], "rule_id": "<DDxx>"}],
+  "summary": {"rows_in": 0, "rows_out": 0, "changed_cells": 0, "merged_groups": 0, "missing_marked": 0,
+              "unknown_units": 0, "dirty_values": 0, "synonyms_normalized": 0, "anomalies": 0, "conflicts": 0, "pending_items": 0},
+  "artifacts": {"cleaned_csv": "/app/output/cleaned.csv", "changelog_jsonl": "/app/output/changelog.jsonl", "pending_review_json": "/app/output/pending_review.json"},
+  "check_standard": ["C1–C14 见 SKILL.md 第 3 节"]
+ },
+ "claims": [
+  {"claim_id": "CL001", "text": "<结论>", "kind": "reported | inferred", "source_id": "<row_id 或 rule_id>",
+   "location": "changelog:C0001 | rows:<row_id> | uncertainties.dirty_values[P0001] | result.summary",
+   "evidence": [{"paragraph_id": "<row_id>", "quote": "<原文/原值片段>"}]}
+ ],
+ "uncertainties": {
+  "unreported": [{"row_id": "<行>", "field": "<字段>"}],
+  "unverifiable": ["<无法核验的说明>"],
+  "conflicts": [],
+  "human_review": ["[P0001] <问题>（<row_id>）"],
+  "dirty_values": [{"row_id": "<行>", "field": "<字段>", "value": "<原值>", "reason": "<原因>", "pending_id": "P0001"}],
+  "summary": "<清洗完成：计数摘要与留痕说明>"
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "_note": "示意输入（合成数据，非正式案例）：覆盖字段映射/同义归一/单位换算(标量+区间)/重复记录合并/科学冲突/未知单位脏值/缺失记号七类情形。",
+ "case_id": "demo-001",
+ "output_contract": ["case_id", "status", "result", "claims", "uncertainties"],
+ "records": [
+  {"row_id": "r1", "source": "PaperA", "adsorbate": "Pb(II)", "field_name": "q_e", "cap_ug_g": "250 ug/g", "condition": "25C pH7"},
+  {"row_id": "r2", "source": "PaperA", "adsorbate": "lead ion", "field_name": "capacity", "cap_ug_g": "250 ug/g", "condition": "25C pH7"},
+  {"row_id": "r3", "source": "PaperB", "adsorbate": "Pb2+", "field_name": "q_e", "cap_ug_g": "12 xyz", "condition": "25C pH7"},
+  {"row_id": "r4", "source": "PaperB", "adsorbate": "Cd(II)", "field_name": "q_e", "cap_ug_g": "3.1-4.4 mg/L", "condition": "25C pH8"},
+  {"row_id": "r5", "source": "PaperA", "adsorbate": "Pb2+", "field_name": "q_e", "cap_ug_g": "0.41 mg/g", "condition": "25C pH7"},
+  {"row_id": "r6", "source": "PaperC", "adsorbate": "Cd(II)", "field_name": "q_e", "cap_ug_g": "ND", "condition": "25C pH7"}
+ ]
+}

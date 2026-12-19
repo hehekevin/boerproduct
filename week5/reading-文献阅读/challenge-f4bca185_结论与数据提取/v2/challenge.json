@@ -1,0 +1,111 @@
+{
+ "armiId": "ARMI:2611.000069v1",
+ "attempts": 490,
+ "benchmarkId": null,
+ "content": "## 本版明确任务范围\n\n本版提供实际原论文抽取记录、单位/数字区域规则和行身份。组织方加入的格式差异、重复抽取、缺值和未知单位都有明确身份；不是原作者原始实验数据。不同条件/来源上下文不可错并，字面换算不能替代科学冲突裁决。\n\n\n### 文献数据清洗与标准化：科研阅读：回答问题，也给出依据\n\n#### 1. 题目介绍\n\n你需要围绕“文献数据清洗与标准化”制作一个可被 Agent 调用的 Skill，在组织方提供的 3 个固定科研案例上完成实际任务，并交付能够被复核的结果。  \n读取固定科研材料并完成本题指定的解析、翻译、问答、提取、核验或知识结构化，关键结果回到原文证据。\n\n组织方为本题准备 3 个固定案例。每个案例包含任务说明、科研材料、必要的输入约束和评分所需的证据范围；案例会以相同内容分别交给基础 Agent 和加载参赛 Skill 的 Agent。你不需要自带正式测试案例，也不需要提交预先写好的答案。\n\n1. 先识别输入材料和问题边界。\n2. 按题目要求完成阅读或解析动作。\n3. 为关键结论保留页码、段落、字段或图表定位。\n4. 对未报告、无法判断和材料冲突明确说明。\n\n围绕一批真实文献抽取结果，开发能够保留来源、明确转换规则并输出异常与待确认项的清洗标准化工具。参赛者可以选择一个真实、高频、输入输出明确的子场景进行突破，不要求开发完整的文献数据清洗与标准化系统。  \n本课题重点关注四个问题：  \n规得齐： 同一指标能否被统一到同一字段名、同一数据类型和同一允许值集合，而不是靠人记住每篇文献的写法。换得准： 单位与格式转换是否保留原值、写出公式与精度，复合单位、数量级前缀和区间值不出错。合得对： 重复记录与同义名称的合并是否按可解释的判定键进行，不把不同实验、不同物质错并成一条。追得回： 每一个被改动的值能否沿规则编号回到输入行和原始文献，工具不敢确认的值是否被单独列出。\n\n可选择的突破方向：  \n优先考虑以下五个方向，也允许提出其他具有明确价值的文献数据清洗问题。  \n清洗规则库： 把字段规范化、单位换算、缺失与异常判定写成有编号、有优先级、可增删的规则，说明每条规则的适用条件、失效情形和冲突时的处理顺序。字段映射： 处理不同文献、不同抽取工具给出的列名差异，包括同义字段、拆分字段、字段缺省与版本变化，并给出映射依据与未映射字段清单。单位与格式标准化： 建立单位换算表，处理复合单位、数量级前缀、区间值与精度，记录原单位、目标单位与换算公式，不改动原始数值记录。重复检测与同义词归一： 识别同一物质、同一指标的不同写法与重复录入，区分“重复记录”与“重复实验”，输出合并建议与待人工确认清单。异常报告与可追溯导出： 生成缺失、越界、冲突、换算与来源覆盖报告，导出可直接统计的数据表，并附行级变更记录。  \n参赛者只需要选择一个明确问题，形成能够真实运行、独立验证、持续改进的最小成果。\n\n平台固定运行 3 个案例，比较不加载 Skill 与加载参赛 Skill 时的实际结果。双方使用相同案例输入、任务要求和可比条件；需要相对比较的评分项使用组织方预先固定的白板。白板是对照结果，不是参赛者答案。\n\n#### 2. 评分维度概要\n\n原题满分 **100 分**。GitHub 公开作品链接为额外附加分，最高加 **5 分**。综合三个固定案例的实际表现和提交材料评分，各评分项只计一次；本节只展示评分维度、分值和考察内容，不展示内部详细分档。\n\n| 评分维度 | 分值 | 评分点及分值 | 考察内容 |\n|-|-|-|-|\n| 实际效果 | 40 分 | 任务完成度 15 分；结果正确性 15 分；结果完整性 5 分；结果可核验性 5 分 | 是否把一批真实抽取数据端到端清洗成可统计的数据表，并同时交出变更记录与待确认清单，而不是只演示一段单位换算脚本。；换算、归一与去重是否准确，是否在缺失处保持空缺而不编造。；字段规范、单位转换、同义词归一、缺失与异常、重复记录、来源与变更记录六个方面以及输出格式是否都交代清楚。；任一输出值能否沿输入行、规则编号回到原始文献，而不只看到一个成品表。 |\n| 使用增益 | 25 分 | 质量增益 15 分；效率增益 5 分；增益可验证性 5 分 | 同输入、同同权限下，加载 Skill 后清洗结果的准确性与可用性是否稳定优于基础 Agent。；是否减少人工修改量、逐条核对条目与重跑配置成本。；是否用预先定义的“算对”标准和同输入两组输出证明改善。 |\n| 创新增益 | 15 分 | 新增能力 5 分；方法改进 5 分；创新证据 5 分 | 是否形成基础 Agent 或现成清洗脚本不具备、且难以临时凑出的能力，例如可维护规则库、字段映射与来源追溯。；规则优先级、冲突消解以及“规则可改”与“须人工确认”的分界是否有实质方法。；是否用真实脏数据证明相对已有清洗方案的边界与价值。 |\n| 可靠体验 | 10 分 | 调用与易用性 3 分；运行稳定性 4 分；异常处理 3 分 | Agent 能否正确触发，用户换一批表、换一套列名后能否按说明配置并跑完整个清洗流程。；同一输入重复运行所得去重与归一结果是否一致，不同规模与字段集能否稳定跑完。；对单位无法识别、同义冲突、缺失与越界、编码错乱、空表等情况的识别与处置。 |\n| 生态贡献 | 10 分 | 文档完整性 3 分；资源可复用性 4 分；分享推广价值 3 分 | SKILL.md、字段字典、规则清单、单位换算表、示例、边界与维护信息是否齐全。；规则库、字段映射、同义词表、测试数据能否被他人换成自己的数据直接使用。；是否沉淀可迁移的脏数据类型案例与清洗经验。 |\n\n质量与增益以平台固定案例、基础 Agent/Skill Agent 对照结果和可核验记录为依据；文字自述不能替代实际运行证据。\n\n**GitHub 公开作品链接（5 分）**　提交本题作品的 GitHub 公开链接。评审无需登录即可打开链接并找到本次提交的作品，得 5 分。缺交或经核实链接无效，本项得 0 分，其他评分项按原规则计分。\n\n#### 3. 交付要求\n\n**提交材料**\n\n参赛者只提交 Skill 及其必要资源；平台统一使用本题固定的 3 个案例运行 Skill。\n\n| 材料 | 必需内容 | 交付标准 |\n|-|-|-|\n| Skill 本体 | `SKILL.md`，以及实际使用的提示、规则或处理流程；写清用途、适用条件、调用方式、输入输出和异常处理。 | 平台能据此加载并执行给定案例，不能用预制答案代替实际运行。 |\n| 运行必需的脚本与资源 | 实际依赖的脚本、配置、模板、词表或其他资源；写清版本、安装方式、路径、来源和使用条件。 | 文件齐备、路径有效，不依赖作者未说明的个人文件或手工操作。 |\n| 使用与方法说明 | 完整调用步骤、输入输出解释、关键方法、适用场景、限制、失败处理和自查方法。 | 其他人或 Agent 可按说明独立使用，说明与提交版本一致。 |\n| 最小调用示例 | 至少一组输入、调用方式和示意输出；示意输出须标明为示例。 | 足以说明接口和完整使用流程，不冒充正式案例结果。 |\n\n**Skill 运行后的输出要求**\n\n每个案例返回一份结构化结果，保留输入标识、主结果、证据/来源定位、运行状态和不确定性。\n\n| 内容 | 字段与要求 |\n|-|-|\n| 阅读/解析结果 | 按题目要求的答案、结构化字段、翻译或知识结构；完成标准：覆盖任务要求且能回到材料定位 |\n| 证据与边界 | 页码、段落、图表、字段或公式位置；未报告和不确定项；完成标准：关键结论可复核，无法判断不被写成事实 |\n| 运行状态 | 成功、部分完成、无法判断或拒答及原因；完成标准：异常原因和可人工接管位置清楚 |\n\n正式测试案例、白板和测评结果由平台提供或生成，参赛者无须另交三个测试案例、白板或预先生成的正式答案。材料缺失、无法判断和运行失败要分别说明。\n\n**本题作品的 GitHub 公开链接**　请在提交材料中填写作品所在的 GitHub 仓库、目录或文件链接。如一个仓库包含多个作品，请直接链接到本题作品所在位置，或在链接旁注明目录或文件名。提交前请用未登录 GitHub 的浏览器窗口打开一次，确认能看到作品。\n\n请在提交目录根路径放置 `GITHUB_URL.txt`，第一行写 GitHub 链接。如需指定作品文件，可在第二行写本次提交目录中的相对文件路径。\n\n## 提交说明\n\n请在提交包根目录放置一个 `SUBMISSION.md`，用文本说明本次作品，至少写清三块内容：\n\n- **好任务**：这道题解决什么真实问题，为什么值得做。\n- **好作品**：方案或 Skill 怎么用，关键流程、输入输出和适用条件。\n- **好效果**：有无对比（如与基础 Agent、原始方案对照），效果如何。\n\n提交包只收文本类文件；提交 pdf、docx、pptx 等二进制文档按提交包不合法处理。`SUBMISSION.md` 及任何提交文件中不得写入账号凭证或 API Key。\n\n## Harbor技术提交约定\n\n# Runtime contract\nThis is a Skill authoring task. Create /app/submission/SKILL.md and any required text resources. Use valid name/description YAML frontmatter. Do not submit prepared answers or formal test outputs. The evaluator installs the actual Skill under /skills/weekly-skill, then runs official DeepSeek Harness on each fixed original case.\n\nAt execution time original input is /input/case.json and task.md. Material and artifacts are provided according to the topic; PDF parsing receives the actual PDF without a pre-extracted answer layer. Read actual files instead of assuming source content from labels. Work under /app/work; final actual results and editable artifacts belong under /app/output, including result.json with all original output_contract fields and case_id. Include honest status, sources, uncertainty and change records. Editable Office/slide/diagram outputs should also have real rendered PDF/PNG previews for inspection. A partial result must identify its limits. Do not fabricate missing software state or scientific data.\n\nModel, source/case versions, runtime, budgets and actual native traces are recorded by the platform; do not invent benchmark scores. Execution budget: 64 model requests, 900 seconds, 16384 tokens per response including reasoning. Save honest partial deliverables early and improve incrementally. Three cases, three repetitions per condition; actual service failures are paused separately. The platform provides/generates any required comparison; participants do not provide hidden tests or whiteboards. Skill resources: at most 50 UTF-8 text files, 500KB each and 2MB total, no symlinks. Runtime artifacts may be binary and are retained independently of final JSON validity.\n\n实际输入文件和原论文是事实依据；不依据错误的领域标签补造数据。\n\n\nProvided resources and preinstalled tools are listed in `environment/resources.yaml`.\n",
+ "contentGated": false,
+ "datasets": [],
+ "difficulty": 1,
+ "disc": null,
+ "figureData": {
+  "basePath": "figures/challenge-f4bca185",
+  "figures": []
+ },
+ "figures": [
+  0,
+  0
+ ],
+ "hackathon": null,
+ "hackathonSeasonId": null,
+ "hasContent": true,
+ "id": "challenge-f4bca185",
+ "meta": {
+  "blockers": null,
+  "conditions": null,
+  "cost": null,
+  "geometry": null,
+  "gettingStarted": null,
+  "keyResult": null,
+  "mechanism": null,
+  "physicsRequired": null,
+  "pitfalls": null,
+  "summary": "不同论文的抽取表可能把同一指标写成多种列名、单位和数字格式，也可能包含重复抽取、缺值或未知单位。这个版本给出实际原论文抽取记录、行身份和明确转换规则。参赛者制作一个清洗标准化 Skill，可做字段映射、换算、重复检查或异常报告，记录保留值、原值、规则和文献出处。单位对齐不表明两条实验条件相同，疑似冲突仍须标明。输出让使用者能复核每处改动和未确定项。"
+ },
+ "origin": "community",
+ "resources": [
+  {
+   "kind": "data",
+   "name": "interface-example"
+  },
+  {
+   "kind": "document",
+   "name": "execution-contract"
+  },
+  {
+   "kind": "tool",
+   "name": "scientific-python"
+  },
+  {
+   "kind": "document",
+   "name": "scientific-tools-provenance"
+  },
+  {
+   "kind": "tool",
+   "name": "official-deepseek-harness"
+  },
+  {
+   "kind": "tool",
+   "name": "pdf-text-tool"
+  },
+  {
+   "kind": "tool",
+   "name": "pdf-render-tool"
+  },
+  {
+   "kind": "tool",
+   "name": "ocr-tool"
+  },
+  {
+   "kind": "tool",
+   "name": "latex-compiler"
+  },
+  {
+   "kind": "tool",
+   "name": "office-renderer"
+  },
+  {
+   "kind": "tool",
+   "name": "browser-automation"
+  },
+  {
+   "kind": "tool",
+   "name": "font-discovery"
+  }
+ ],
+ "reviewStatus": "approved",
+ "roundEndAt": null,
+ "roundId": null,
+ "roundSeq": null,
+ "roundStartAt": null,
+ "scoring": {
+  "artifacts_source": null,
+  "backend": "harbor",
+  "backend_source": "worker_job",
+  "contract_status": "unknown",
+  "expected_artifacts": null,
+  "formula_summary": "Scored by the external Harbor verifier. The platform has not received this challenge's submission contract; follow the challenge statement for what to submit.",
+  "protocol_url": "/api/protocol",
+  "score_range": [
+   0,
+   100
+  ],
+  "strategy": "harbor_external_verifier"
+ },
+ "stars": 0,
+ "status": "open",
+ "submittedBy": "mingjunxu-dpa",
+ "tags": [],
+ "title": "Cleaning and Standardizing Data Extracted from Papers",
+ "title_zh": "文献数据清洗与标准化",
+ "visibility": "public"
+}

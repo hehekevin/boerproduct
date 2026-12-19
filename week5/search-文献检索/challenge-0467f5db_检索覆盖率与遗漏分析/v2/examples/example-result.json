@@ -1,0 +1,744 @@
+{
+ "_note": "合成示意输出（非正式答案）：examples/example-case.json 经 v2 脚本链实际运行得到，DOI/标题均虚构",
+ "case_id": "demo-covgap-001",
+ "status": "answered",
+ "result": {
+  "material_gaps": [],
+  "environment": {
+   "python_version": "3.13.x",
+   "packages": "stdlib-only",
+   "seed": null,
+   "hardware_note": "示意环境；正式结果以平台运行环境为准"
+  },
+  "research_question": {
+   "question": "正念冥想干预对大学生焦虑水平的短期影响",
+   "scope": "实验性研究（RCT/对照实验），大学生被试，结局含焦虑测量",
+   "time_range": "2018-2025"
+  },
+  "reference_set": {
+   "frozen": true,
+   "frozen_at": "2026-11-19",
+   "source": "示意：源自一篇 2024 年系统综述的纳入清单（虚构）",
+   "denominator_rule": "分母=参考集中 ref_status=included 的条目；unavailable/retracted 登记但不入分母",
+   "items": [
+    {
+     "ref_id": "K01",
+     "source_ref": "reference_set.items[0]",
+     "title": "Mindfulness meditation reduces anxiety in college students: a randomized controlled trial",
+     "year": 2021,
+     "identifiers": {
+      "doi": "10.1000/mind-001",
+      "pmid": "33000001"
+     },
+     "ref_status": "included",
+     "inclusion_reason": "RCT，大学生被试，STAI 焦虑结局"
+    },
+    {
+     "ref_id": "K02",
+     "source_ref": "reference_set.items[1]",
+     "title": "Brief online mindfulness intervention for test anxiety among undergraduates",
+     "year": 2020,
+     "identifiers": {
+      "doi": "10.1000/mind-002"
+     },
+     "ref_status": "included",
+     "inclusion_reason": "线上简短干预 RCT，考试焦虑"
+    },
+    {
+     "ref_id": "K03",
+     "source_ref": "reference_set.items[2]",
+     "title": "Effects of a semester-long mindfulness course on student stress and anxiety",
+     "year": 2019,
+     "identifiers": {
+      "doi": "10.1000/mind-003"
+     },
+     "ref_status": "included",
+     "inclusion_reason": "学期课程对照研究，焦虑结局"
+    },
+    {
+     "ref_id": "K04",
+     "source_ref": "reference_set.items[3]",
+     "title": "A smartphone-based mindfulness app for academic stress and anxiety in university students",
+     "year": 2023,
+     "identifiers": {
+      "doi": "10.1000/mind-004"
+     },
+     "ref_status": "included",
+     "inclusion_reason": "App 干预 RCT，焦虑结局"
+    },
+    {
+     "ref_id": "K05",
+     "source_ref": "reference_set.items[4]",
+     "title": "Mindfulness-based cognitive therapy for social anxiety in university samples",
+     "year": 2022,
+     "identifiers": {
+      "doi": "10.1000/mind-005"
+     },
+     "ref_status": "retracted",
+     "inclusion_reason": "已撤稿（不可用记录，不入覆盖率分母）"
+    },
+    {
+     "ref_id": "K06",
+     "source_ref": "reference_set.items[5]",
+     "title": "Yoga and mindfulness combination for exam anxiety in college freshmen",
+     "year": 2017,
+     "identifiers": {
+      "doi": "10.1000/mind-006"
+     },
+     "ref_status": "included",
+     "inclusion_reason": "主题相符但发表于检索窗起点之前（演示时间窗截断遗漏）"
+    }
+   ]
+  },
+  "queries": [
+   {
+    "query_id": "Q1",
+    "query_string": "mindfulness AND anxiety AND (college OR university) AND students",
+    "fields": "title/abstract",
+    "source_db": "EuropePMC",
+    "time_window": "2018-2025"
+   },
+   {
+    "query_id": "Q2",
+    "query_string": "mindful* AND intervention AND undergraduate",
+    "fields": "title",
+    "source_db": "Crossref",
+    "time_window": "2018-2025"
+   }
+  ],
+  "items": [
+   {
+    "ref_id": "K01",
+    "source_ref": "reference_set.items[0]",
+    "title": "Mindfulness meditation reduces anxiety in college students: a randomized controlled trial",
+    "ref_status": "included",
+    "hit_status": "hit",
+    "matched_by": "identifier",
+    "matched_query_id": "Q1",
+    "matched_record_ref": "retrieved_records[0]",
+    "evidence_quote": "Mindfulness meditation reduces anxiety in college students: a randomized controlled trial",
+    "evidence_location": "retrieved_records[0].title（DOI 10.1000/mind-001 精确匹配）",
+    "rationale": "DOI 与 Q1 命中记录 R01 精确一致，判定命中；命中依据可回溯到 Q1 查询式",
+    "judged": true
+   },
+   {
+    "ref_id": "K02",
+    "source_ref": "reference_set.items[1]",
+    "title": "Brief online mindfulness intervention for test anxiety among undergraduates",
+    "ref_status": "included",
+    "hit_status": "hit",
+    "matched_by": "identifier",
+    "matched_query_id": "Q2",
+    "matched_record_ref": "retrieved_records[1]",
+    "evidence_quote": "Brief online mindfulness intervention for test anxiety among undergraduates",
+    "evidence_location": "retrieved_records[1].title（DOI 10.1000/mind-002 精确匹配）",
+    "rationale": "DOI 与 Q2 命中记录 R02 精确一致，判定命中",
+    "judged": true
+   },
+   {
+    "ref_id": "K03",
+    "source_ref": "reference_set.items[2]",
+    "title": "Effects of a semester-long mindfulness course on student stress and anxiety",
+    "ref_status": "included",
+    "hit_status": "hit",
+    "matched_by": "identifier",
+    "matched_query_id": "Q1",
+    "matched_record_ref": "retrieved_records[2]",
+    "evidence_quote": "Effects of a semester-long mindfulness course on student stress and anxiety",
+    "evidence_location": "retrieved_records[2].title（DOI 10.1000/mind-003 精确匹配）",
+    "rationale": "DOI 与 Q1 命中记录 R03 精确一致，判定命中",
+    "judged": true
+   },
+   {
+    "ref_id": "K04",
+    "source_ref": "reference_set.items[3]",
+    "title": "A smartphone-based mindfulness app for academic stress and anxiety in university students",
+    "ref_status": "included",
+    "hit_status": "miss",
+    "matched_by": null,
+    "matched_query_id": null,
+    "matched_record_ref": null,
+    "evidence_quote": null,
+    "evidence_location": null,
+    "rationale": "两条查询的命中记录中均无该文献（DOI/标题均未匹配），判定漏检；漏检归因见 miss_registry",
+    "judged": true
+   },
+   {
+    "ref_id": "K05",
+    "source_ref": "reference_set.items[4]",
+    "title": "Mindfulness-based cognitive therapy for social anxiety in university samples",
+    "ref_status": "retracted",
+    "hit_status": null,
+    "matched_by": null,
+    "matched_query_id": null,
+    "matched_record_ref": null,
+    "evidence_quote": null,
+    "evidence_location": null,
+    "rationale": "参考集标注已撤稿，属不可用记录：登记但不计入覆盖率分母，不参与命中判定",
+    "judged": true
+   },
+   {
+    "ref_id": "K06",
+    "source_ref": "reference_set.items[5]",
+    "title": "Yoga and mindfulness combination for exam anxiety in college freshmen",
+    "ref_status": "included",
+    "hit_status": "miss",
+    "matched_by": null,
+    "matched_query_id": null,
+    "matched_record_ref": null,
+    "evidence_quote": null,
+    "evidence_location": null,
+    "rationale": "两条查询的命中记录中均无该文献（DOI/标题均未匹配），判定漏检；漏检归因见 miss_registry",
+    "judged": true
+   }
+  ],
+  "retrieved_summary": {
+   "records_seen": 4,
+   "source_key": "retrieved_records"
+  },
+  "coverage": {
+   "denominator_basis": "frozen_reference_set",
+   "match_rule": "分母=参考集 included 条目；命中=标识符(DOI/PMID 归一化)精确或标题归一化精确匹配；人工裁决以 matched_by=manual + 证据登记",
+   "total_reference": 6,
+   "included": 5,
+   "unavailable": 1,
+   "judged": 6,
+   "hit": 3,
+   "miss": 2,
+   "extra_records": 1,
+   "coverage_rate": 0.6,
+   "miss_rate": 0.4,
+   "retrieved_source": "work/records_snapshot.json（build_skeleton 归一化）"
+  },
+  "miss_registry": [
+   {
+    "ref_id": "K04",
+    "category": "synonym_gap",
+    "attribution": {
+     "query_id": "Q1",
+     "field": "title/abstract",
+     "source_db": "EuropePMC",
+     "reason": "查询式只含 mindfulness/anxiety/college/university/students 等词，未覆盖 app/smartphone/mHealth 等同义表达；K04 标题核心词 app 未被任何查询命中"
+    },
+    "evidence": "K04 标题为 A smartphone-based mindfulness app…，Q1/Q2 命中记录（R01-R04）标题均不含 app/smartphone",
+    "needed_action": "按 synonym_gap 设计补检查询：补入 app OR smartphone OR mHealth 词组",
+    "audit": {
+     "registered": true,
+     "category_valid": true,
+     "attribution_complete": true,
+     "query_id_exists": true
+    }
+   },
+   {
+    "ref_id": "K06",
+    "category": "time_window",
+    "attribution": {
+     "query_id": "Q1",
+     "field": "time_window",
+     "source_db": "EuropePMC/Crossref",
+     "reason": "Q1 与 Q2 时间窗均设 2018-2025，K06 发表于 2017 早于窗口起点，任何查询式都无法命中"
+    },
+    "evidence": "K06 发表年 2017，两条查询 time_window 均为 2018-2025",
+    "needed_action": "登记为时间窗截断遗漏；是否放宽窗口需与主题漂移权衡后人工决定，先登记不擅自扩窗",
+    "audit": {
+     "registered": true,
+     "category_valid": true,
+     "attribution_complete": true,
+     "query_id_exists": true
+    }
+   }
+  ],
+  "supplementary": {
+   "queries": [
+    {
+     "query_id": "Q3",
+     "based_on_category": "synonym_gap",
+     "query_string": "mindfulness AND (app OR smartphone OR mHealth) AND student",
+     "fields": "title/abstract",
+     "source_db": "Crossref",
+     "time_window": "2018-2025",
+     "new_hits": [
+      "K04"
+     ],
+     "rationale": "针对 synonym_gap 遗漏补同义词组 app/smartphone/mHealth；与原查询式实质不同，且来源库收录 App 类研究"
+    }
+   ],
+   "new_hits_total": 1,
+   "new_hits_distinct": [
+    "K04"
+   ],
+   "marginal_gain": 1,
+   "effective": true,
+   "effective_actual": true,
+   "post_coverage_rate": 0.8,
+   "post_miss_rate": 0.2,
+   "stop_rule": "连续两轮补检新增命中为 0 即停止；残余遗漏转为逐条解释登记",
+   "residual_misses": [
+    {
+     "ref_id": "K06",
+     "explanation": "时间窗截断：放宽窗口会引入与主题漂移风险更高的年份段，须人工权衡后决定，本轮不擅自扩窗"
+    }
+   ],
+   "note": "supp_check.py 校验回填",
+   "residual_audit_bad": []
+  },
+  "review": {
+   "sampled": [
+    "K01",
+    "K04"
+   ],
+   "agreement_rate": 1.0,
+   "residual_explanation": [
+    "K06 时间窗截断遗留（见 supplementary.residual_misses）"
+   ]
+  },
+  "steps": [
+   {
+    "step": "step0",
+    "action": "落骨架与分母冻结台账",
+    "command": "python3 /skills/weekly-skill/scripts/build_skeleton.py --case /input/case.json --input-root /input --out /app/output/result.json --work-dir /app/work",
+    "output_ref": "/app/output/result.json",
+    "status": "done"
+   },
+   {
+    "step": "step1",
+    "action": "冻结参考集（frozen=true, frozen_at 记录）并声明分母口径",
+    "command": "（Agent 编辑 result.reference_set）",
+    "output_ref": "result.reference_set",
+    "status": "done"
+   },
+   {
+    "step": "step2",
+    "action": "机械命中判定与覆盖率计算",
+    "command": "python3 /skills/weekly-skill/scripts/coverage_calc.py --result /app/output/result.json --case /input/case.json",
+    "output_ref": "result.coverage",
+    "status": "done"
+   },
+   {
+    "step": "step3",
+    "action": "漏检登记与归因审计",
+    "command": "python3 /skills/weekly-skill/scripts/miss_audit.py --result /app/output/result.json --case /input/case.json",
+    "output_ref": "result.miss_registry",
+    "status": "done"
+   },
+   {
+    "step": "step4",
+    "action": "补检设计与边际收益校验",
+    "command": "python3 /skills/weekly-skill/scripts/supp_check.py --result /app/output/result.json --case /input/case.json",
+    "output_ref": "result.supplementary",
+    "status": "done"
+   },
+   {
+    "step": "step5",
+    "action": "增益对照与效率计数",
+    "command": "python3 /skills/weekly-skill/scripts/gain_probe.py --result /app/output/result.json --case /input/case.json --work-dir /app/work --emit-into --inject-pollution",
+    "output_ref": "result.gain_evidence",
+    "status": "done"
+   },
+   {
+    "step": "step6",
+    "action": "自检与交付",
+    "command": "python3 /skills/weekly-skill/scripts/verify_check.py --result /app/output/result.json --case /input/case.json --emit-into",
+    "output_ref": "/app/work/verify_check.json",
+    "status": "done"
+   }
+  ],
+  "run_status": {
+   "state": "success",
+   "reason": null,
+   "manual_takeover": []
+  },
+  "verdict": "covered_audited",
+  "verdict_basis": "6 条参考条目全部判定，2 条漏检全部登记且归因可回溯，补检新增 1 条命中并记录残余遗漏解释",
+  "gain_evidence": {
+   "probe_version": "1.0",
+   "probe_tool": "scripts/gain_probe.py",
+   "case_id": "demo-covgap-001",
+   "input": {
+    "result_path": "D:\\hzm\\workbuddy\\2026-11-11-12-12-42\\w5redo\\t0467v2\\r.json",
+    "case_path": "D:\\hzm\\workbuddy\\2026-11-11-12-12-42\\w5redo\\t0467v2\\case.json",
+    "case_contract_state": "enforced",
+    "coverage_ledger_state": "enforced",
+    "same_input_for_both_runs": true,
+    "run_order": [
+     "normal",
+     "degraded"
+    ],
+    "note": "两遍均读取同一份 result.json 内容（深拷贝传入校验函数，不做原地修改）"
+   },
+   "runs": [
+    {
+     "mode": "normal",
+     "ablate": "none",
+     "verdict": "PASS",
+     "problems": 0,
+     "metrics": {
+      "denominator_violations_objective": 0,
+      "denominator_missed": 0,
+      "attribution_violations_objective": 0,
+      "attribution_missed": 0,
+      "supplement_violations_objective": 0,
+      "supplement_missed": 0,
+      "evidence_violations_objective": 0,
+      "evidence_missed": 0,
+      "manual_review_items": 0,
+      "manual_review_breakdown": {
+       "unjudged": 0,
+       "denominator_missed": 0,
+       "attribution_missed": 0,
+       "supplement_missed": 0,
+       "evidence_missed": 0
+      },
+      "steps_count": 32,
+      "steps_detail": {
+       "checks_executed": 25,
+       "checks_disabled": 0,
+       "flow_steps_total": 7,
+       "flow_steps_done": 7
+      },
+      "clarification_rounds": 0
+     },
+     "wall_clock_seconds": 0.0029
+    },
+    {
+     "mode": "degraded",
+     "ablate": "all",
+     "verdict": "PASS",
+     "problems": 0,
+     "metrics": {
+      "denominator_violations_objective": 0,
+      "denominator_missed": 0,
+      "attribution_violations_objective": 0,
+      "attribution_missed": 0,
+      "supplement_violations_objective": 0,
+      "supplement_missed": 0,
+      "evidence_violations_objective": 0,
+      "evidence_missed": 0,
+      "manual_review_items": 0,
+      "manual_review_breakdown": {
+       "unjudged": 0,
+       "denominator_missed": 0,
+       "attribution_missed": 0,
+       "supplement_missed": 0,
+       "evidence_missed": 0
+      },
+      "steps_count": 10,
+      "steps_detail": {
+       "checks_executed": 3,
+       "checks_disabled": 4,
+       "flow_steps_total": 7,
+       "flow_steps_done": 7
+      },
+      "clarification_rounds": 0
+     },
+     "wall_clock_seconds": 0.0003
+    }
+   ],
+   "delta_normal_minus_degraded": {
+    "denominator_missed": 0,
+    "attribution_missed": 0,
+    "supplement_missed": 0,
+    "evidence_missed": 0,
+    "manual_review_items": 0,
+    "steps_count": 22,
+    "clarification_rounds": 0
+   },
+   "mechanism_to_metric_map": [
+    {
+     "metric": "denominator_missed",
+     "mechanism": "分母口径校验（参考集冻结、分母=included、coverage_rate=hit/included 机械复算、rate=1.0 与 miss 矛盾检测）",
+     "formula": "客观违规数 − 被校验层捕获数（退化模式=客观违规数）",
+     "higher_is_better": false,
+     "degrade_effect": "关闭后覆盖率被篡改（如以结果定义分母得 1.0）不再可检出"
+    },
+    {
+     "metric": "attribution_missed",
+     "mechanism": "遗漏登记完备性校验（每条 miss 恰一条登记、category 枚举、attribution 四元组完整且 query_id 可回溯到查询清单）",
+     "formula": "客观违规数 − 被校验层捕获数（退化模式=客观违规数）",
+     "higher_is_better": false,
+     "degrade_effect": "关闭后遗漏可被划掉不登记、归因泛泛不落到查询式/字段/来源"
+    },
+    {
+     "metric": "supplement_missed",
+     "mechanism": "补检真实收益校验（new_hits⊆miss、查询式不与原查询重复、effective 与实际一致、post 覆盖率复算、残余遗漏有解释）",
+     "formula": "客观违规数 − 被校验层捕获数（退化模式=客观违规数）",
+     "higher_is_better": false,
+     "degrade_effect": "关闭后补检空转（换同义词重跑却报告遗漏下降）不再可检出"
+    },
+    {
+     "metric": "evidence_missed",
+     "mechanism": "claims 证据链回证（hit 条目 evidence_quote 逐字回证；coverage_rate/miss_rate/post 数字回证，显式字符类定界、DOI 内嵌数字排除）",
+     "formula": "无回证的 hit 条目数 + 未回证数字数",
+     "higher_is_better": false,
+     "degrade_effect": "关闭后证据链缺失与数字无回证不再判 FAIL"
+    },
+    {
+     "metric": "manual_review_items",
+     "mechanism": "漏检 + 未判定条目合计",
+     "formula": "unjudged + 四类漏检",
+     "higher_is_better": false,
+     "degrade_effect": "机器判定面缩小后，需人工逐条核对的条目增加"
+    },
+    {
+     "metric": "steps_count",
+     "mechanism": "七步线性流程 + 机械校验三元组自检",
+     "formula": "校验层已执行检查项数 + 流程层已完成步骤数",
+     "higher_is_better": null,
+     "degrade_effect": "关闭检查项会减少执行计数，但换来漏检——步骤少不等于质量高"
+    },
+    {
+     "metric": "clarification_rounds",
+     "mechanism": "把人工核对条目按每轮 3 条打包（公式随记录落盘）",
+     "formula": "ceil(manual_review_items / 3)",
+     "higher_is_better": false,
+     "degrade_effect": "人工条目越多，回原文/回问所需的轮次越多"
+    }
+   ],
+   "boundaries": [
+    "对照对象是本校验层自身的正常模式与退化模式，不是平台基础 Agent 与参赛 Agent 的平台白板对照；平台对照结论由平台生成，本探针不代替、不冒充。",
+    "退化模式关闭四组检查（denominator/attribution/supplement/evidence），枚举、结构守卫、coverage.judged 汇总、verdict 一致性等基础检查仍开启，因此退化侧漏检数是下界而非最坏情形。",
+    "四类违规的客观真值由探针独立复算（与 verify_check 分开实现），口径一致时漏检数才可信。",
+    "wall_clock_seconds 为本机两次 analyze 调用耗时，受机器负载影响，仅作同次对照参考。",
+    "追问轮次是按约定批量（每轮 3 条）折算的估计量，不是实测交互次数。"
+   ],
+   "failure_conditions": [
+    "result.json 不存在或不可解析 → 探针输出 FAIL 并以退出码 0 结束，不改交付物。",
+    "case.json 缺失 → case_contract 闸门记 skipped_not_provided，契约字段校验跳过。",
+    "coverage_ledger.json 缺失 → coverage_ledger 闸门记 not_found，分母口径不得宣称已核对。",
+    "把 --ablate 的退化结果当作交付自检结论即为误用。",
+    "污染反例自测只在副本上注入，原 result.json 不被修改。"
+   ],
+   "interpretation_rule": "delta>0 且指标为 lower_is_better 时表示机制带来增益（漏检减少）；delta=0 表示该指标在本输入上无区分度。",
+   "pollution_selftest": {
+    "polluted_copy": "D:\\hzm\\workbuddy\\2026-11-11-12-12-42\\w5redo\\t0467v2\\work\\gain_probe_polluted.json",
+    "injected": [
+     "coverage_rate 篡改为 1.0（模拟『以结果定义分母』）",
+     "清空 K04 的遗漏登记（遗漏未登记）",
+     "K04 命中证据与匹配方式清空（证据链断裂）",
+     "补检 new_hits 清空且 effective=true（补检空转反例）",
+     "清空 claims（证据链缺失）"
+    ],
+    "normal_mode": {
+     "verdict": "FAIL",
+     "problems": 7,
+     "denominator_missed": 1,
+     "attribution_missed": 0,
+     "supplement_missed": 1,
+     "evidence_missed": 0,
+     "problem_sample": [
+      "coverage.rate_recompute: coverage_rate/miss_rate 独立复算不符（分母须为 included）",
+      "items[3].miss_registered: K04 miss 登记数=0（须恰 1 条）",
+      "supplement.effective_consistency: effective/new_hits_total/stop_rule 与新增命中不一致",
+      "supplement.post_rate: post_coverage_rate/post_miss_rate 复算不符",
+      "items[0].evidence_backed: hit 条目缺 rationale/evidence_quote 或 claims 未回证（K01）",
+      "items[1].evidence_backed: hit 条目缺 rationale/evidence_quote 或 claims 未回证（K02）",
+      "items[2].evidence_backed: hit 条目缺 rationale/evidence_quote 或 claims 未回证（K03）"
+     ]
+    },
+    "degraded_mode": {
+     "verdict": "PASS",
+     "problems": 0,
+     "denominator_missed": 2,
+     "attribution_missed": 1,
+     "supplement_missed": 3,
+     "evidence_missed": 3,
+     "problem_sample": []
+    },
+    "missed_detection_delta": {
+     "denominator_missed": 1,
+     "attribution_missed": 1,
+     "supplement_missed": 2,
+     "evidence_missed": 3,
+     "problems": -7
+    },
+    "caught_by_normal_mode": true,
+    "note": "污染仅注入副本；正常模式须抓到污染项，退化模式漏检属预期。"
+   }
+  },
+  "efficiency": {
+   "collected_by": "scripts/gain_probe.py（自动采集）",
+   "wall_clock_seconds_total": 0.0152,
+   "result_bytes": 16078,
+   "input_files_scanned": 9,
+   "checker_runs": 2,
+   "checker_checks_executed_normal": 25,
+   "checker_checks_executed_degraded": 3,
+   "checker_checks_disabled_degraded": 4,
+   "items_total": 6,
+   "manual_review_items_normal": 0,
+   "manual_review_items_degraded": 0,
+   "clarification_rounds_normal": 0,
+   "clarification_rounds_degraded": 0,
+   "model_requests": null,
+   "model_requests_note": "模型请求数由 Agent 侧记录（不可由本脚本采集），交付前按实际请求次数回填；缺失时保持 null，不得臆造。",
+   "reproduce": "python3 /skills/weekly-skill/scripts/gain_probe.py --result /app/output/result.json --case /input/case.json --work-dir /app/work --emit-into --inject-pollution"
+  }
+ },
+ "claims": [
+  {
+   "claim_id": "c-01",
+   "text": "K01 判定命中：DOI 与 Q1 命中记录 R01 精确一致（matched_by=identifier）",
+   "kind": "reported",
+   "source_id": "K01",
+   "location": "items[0]",
+   "evidence": [
+    {
+     "paragraph_id": "retrieved_records[0].title",
+     "quote": "Mindfulness meditation reduces anxiety in college students: a randomized controlled trial"
+    }
+   ]
+  },
+  {
+   "claim_id": "c-02",
+   "text": "K02 判定命中：DOI 与 Q2 命中记录 R02 精确一致（matched_by=identifier）",
+   "kind": "reported",
+   "source_id": "K02",
+   "location": "items[1]",
+   "evidence": [
+    {
+     "paragraph_id": "retrieved_records[1].title",
+     "quote": "Brief online mindfulness intervention for test anxiety among undergraduates"
+    }
+   ]
+  },
+  {
+   "claim_id": "c-03",
+   "text": "K03 判定命中：DOI 与 Q1 命中记录 R03 精确一致（matched_by=identifier）",
+   "kind": "reported",
+   "source_id": "K03",
+   "location": "items[2]",
+   "evidence": [
+    {
+     "paragraph_id": "retrieved_records[2].title",
+     "quote": "Effects of a semester-long mindfulness course on student stress and anxiety"
+    }
+   ]
+  },
+  {
+   "claim_id": "c-04",
+   "text": "K04 漏检归因 synonym_gap：Q1 查询式未覆盖 app/smartphone 等同义表达，补检 Q3 新增命中 K04，遗漏率由 0.4 降至 0.2；K06 残余遗漏为 time_window（2017 早于窗口起点）",
+   "kind": "reported",
+   "source_id": "K04",
+   "location": "miss_registry[0]",
+   "evidence": [
+    {
+     "paragraph_id": "reference_set.items[3].title",
+     "quote": "A smartphone-based mindfulness app for academic stress and anxiety in university students"
+    }
+   ]
+  },
+  {
+   "claim_id": "c-05",
+   "text": "覆盖率汇总：初始覆盖率 coverage_rate=0.6（命中 3 条/分母 5 条），遗漏率 miss_rate=0.4（漏 2 条）；补检 Q3 后覆盖率为 0.8、遗漏率为 0.2；分母来自冻结参考集（included 5 条，另 1 条撤稿不入分母），检索记录中 1 条与参考集无关（extra_records）",
+   "kind": "reported",
+   "source_id": "demo-covgap-001",
+   "location": "result.coverage",
+   "evidence": [
+    {
+     "paragraph_id": "reference_set.frozen_at",
+     "quote": "2026-11-19"
+    }
+   ]
+  }
+ ],
+ "uncertainties": {
+  "unreported": [],
+  "unverifiable": [],
+  "conflicts": [],
+  "human_review": [
+   "K06 是否放宽时间窗须人工权衡"
+  ],
+  "summary": "示意输出；K06 扩窗决策留给人工"
+ },
+ "changelog": [
+  {
+   "step": "step0",
+   "change": "示意输出为人工整理的演示结果，非正式案例答案"
+  },
+  {
+   "at": "verify_check",
+   "change": "self_check/gates/unbacked_numbers/validator_verdict 回写（PASS）"
+  }
+ ],
+ "validator_verdict": "PASS",
+ "self_check": [
+  {
+   "item": "C1 参考集已冻结",
+   "applied": true,
+   "match": true
+  },
+  {
+   "item": "C2 items 与 reference_set 一一对应",
+   "applied": true,
+   "match": true
+  },
+  {
+   "item": "C3 覆盖计数与 items 一致",
+   "applied": true,
+   "match": true
+  },
+  {
+   "item": "C4 覆盖率/遗漏率独立复算（分母=included）",
+   "applied": true,
+   "match": true
+  },
+  {
+   "item": "C4b 与分母冻结台账一致",
+   "applied": true,
+   "match": true
+  },
+  {
+   "item": "C5 每条 miss 恰一条登记且无错登记",
+   "applied": true,
+   "match": true
+  },
+  {
+   "item": "C6 漏检类别合法（other 须写 reason）",
+   "applied": true,
+   "match": true
+  },
+  {
+   "item": "C7 漏检归因可回溯到 query/field/source + 证据",
+   "applied": true,
+   "match": true
+  },
+  {
+   "item": "C8 补检边际收益复算 / 防空转 / 残余遗漏解释",
+   "applied": true,
+   "match": true
+  },
+  {
+   "item": "C9 hit 条目有匹配方式与证据定位",
+   "applied": true,
+   "match": true
+  },
+  {
+   "item": "C10 claims 引文逐字回证 result",
+   "applied": true,
+   "match": true
+  },
+  {
+   "item": "C11 闭环复核抽检与残余遗漏解释",
+   "applied": true,
+   "match": true
+  },
+  {
+   "item": "C12 output_contract 字段齐全",
+   "applied": true,
+   "match": true
+  },
+  {
+   "item": "C13 verdict/status 与测量进度一致",
+   "applied": true,
+   "match": true
+  }
+ ],
+ "gates": {
+  "coverage": true,
+  "miss_audit": true,
+  "supplementary": true,
+  "evidence": true,
+  "contract": true
+ },
+ "unbacked_numbers": []
+}

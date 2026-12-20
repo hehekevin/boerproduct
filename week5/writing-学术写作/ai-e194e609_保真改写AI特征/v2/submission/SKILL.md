@@ -1,0 +1,121 @@
+---
+name: faithful-rewrite-ai-style
+description: Faithful rewrite of editor-flagged academic passages to remove AI-style writing without changing scientific meaning. Reads a Word manuscript with numbered, highlight-marked edit targets (E01..E08; public dev case also E09), native comments, tables and author instructions, then for each flagged passage delivers a drop-in replacement text plus a fidelity checklist. Preserves facts, numbers, units, conditions, citation anchors, evidence relations, negation scope and claim strength; only numbered passages are edited. Emits case_id, result, evidence, status, uncertainties. Use when the task asks to improve flagged AI-style passages in a manuscript without changing their scientific meaning.
+---
+
+# 保真改写 · 运行协议（faithful-rewrite）
+
+## 0. 硬约束（高于一切，冲突时以本节为准）
+1. **只改编号段**：仅改 Word 中带 `E01..` 编号（黄色高亮定位问题）的段落；未编号段落一字不改。锁定段（批注/正文要求逐字保留）必须逐字保留。
+2. **红线（触发即重大错误）**：新增或篡改数据、研究活动、对象、方法、引文；把计划/解释/构造示例写成已完成研究；改反核心比较方向；把描述性关系写成因果；移动引文归属；把有限发现扩大为普遍结论；删掉必要限定或拔高论断强度。
+3. **不补造**：不新增原文没有的数字、文献、事实、案例；删套话不得丢弃独有事实、必要限定、引文落点。
+4. **失败也交付**：脚本退出码恒 0，判据看 verdict；任何中断仍写 `/app/output/result.json`，status 如实（answered / partial / input_error）。
+5. **预算**：64 请求 / 900 秒 / 单响应 ≤16k tokens。超 44 请求或 650 秒即收尾：已改保留，未改段标 pending_review，status=partial。
+
+## 1. 输入、输出与脚本定位
+- 输入：案例 `input.json`（`case_id`、`material.path` 相对 input.json、`case_specific_instruction`）；公共要求 `common/task-instruction.txt` 与 `common/output-requirements.md`；Word 材料（正文、表格、原生批注）。
+- 输出：`/app/output/result.json`（统一外层字段 `case_id` / `result` / `evidence` / `status` / `uncertainties`，`result` 内保留逐段替换稿与保真核对表）。
+- 脚本在 Skill 目录 `scripts/`（Harbor 挂载 `/skills/weekly-skill`）。定位（校验式，找不到再退回全盘找）：
+  ```bash
+  SK="/skills/weekly-skill"; [ -f "$SK/scripts/docx_probe.py" ] || SK=$(dirname "$(dirname "$(find /skills /app -maxdepth 6 -type f -name docx_probe.py 2>/dev/null | head -1)")"); [ -d "$SK/scripts" ] || SK=/skills/weekly-skill
+  ```
+- 仅标准库、`python3`。脚本报错时按 §8 降级手读 `word/document.xml`，仍须交付。
+
+## 2. 五步流程
+
+### Step 0 — 探测 Word 并落骨架（1 条命令）
+```bash
+python3 "$SK/scripts/docx_probe.py" --auto --out-dir /app/work --emit-skeleton /app/output/result.json
+```
+产出 `/app/work/case_index.json`（targets 原句/黄色高亮 spans/批注/锁定提示、author_notes、locked_paragraphs、tables）与 `result.json` 骨架（原句已填、rewrite 待填）。打印 `sha256_match=false` 或 `notes` 非空时把缺项写进 `uncertainties`，不阻断流程。
+
+### Step 1 — 读上下文与作者要求（只读）
+- 读 `case_index.json`：每段 `id / text / yellow_spans / comments / locked_hint / keep_as_is_hint`；读 `author_notes`、`comments`、`locked_paragraphs`、`tables`。批注与作者要求优先于任何默认规则。
+- 读公共 task-instruction 与 output-requirements（存在即读）。
+- 给每个 target 定一个主要 AI 特征（§3）与 1–2 个改写动作（§4），并列出该段的保护点（数字、单位、引文、限定、状态词）。
+
+### Step 2 — 逐段改写（广度优先，每段产出 rewrite）
+- 只在目标段内部改：删套话、压缩重复、把抽象表态落到本句已有的事实上、拆句重排、去元话语；只在该段内调整衔接，不跨段搬运。
+- 原句已清楚（如 C01 E01）：`change_note` 写明“原样保留 + 理由”，或作等义且可指出的轻改；不为改而改。
+- 英文案例按英文改（保术语与引文体例）；中文案例按中文改；语言跟随原稿。
+- 每改完一段口算 §5 保真六查；拿不准就把该段保留得更接近原句并标 `pending_review`。
+
+### Step 3 — 写全 result.json（1 次写盘）
+按 §6 schema 写：`rewrites[]`、`fidelity_checklist[]`、`evidence[]`、`uncertainties{summary, pending_review[], missing[]}`；每段 `rewrite` 是可直接替换的成稿（不含 E 编号也可，推荐保留 `【E0X】` 前缀便于对齐）。
+
+### Step 4 — 机检定稿（1 条命令，必做）
+```bash
+python3 "$SK/scripts/fidelity_check.py" --result /app/output/result.json --case "$CASE_JSON" --index /app/work/case_index.json --emit-into
+```
+- `verdict=fail`：按 issues 逐条修（数字/引文/单位/否定/强度/研究状态/锁定/结构），重跑直到无 fail。
+- `verdict=review`：逐条核对；确属必要改写且保真 → 在 `uncertainties.pending_review` 写 `{id, code, why}`；否则修复。
+- 最多迭代 2 轮；仍 fail 的项如实写入 `uncertainties`，不得隐藏。
+
+### Step 5 — 交付呈现
+- 确认 `/app/output/result.json` 存在且可解析；全部编号段有替换稿与核对表；`status` 与 `uncertainties` 一致。
+- 最终回复按“逐段替换稿（可粘贴）+ 保真核对表 + 验证状态/待复核项”三块紧凑呈现；不要只给脚本结果。
+
+## 3. 诊断表：六类 AI 特征（先核对上下文，防误伤）
+| 类型 | 识别信号 | 不可误改 |
+|---|---|---|
+| 套话表态 | “具有重要意义 / 提供了新思路 / 值得注意的是 / 综上所述 / 前景广阔” | 文献原话、作者真实评价、政策表述 |
+| 同义反复 | 同一命题换词重复；“进行了…的研究工作” | 必要方法复述、统计指标复现 |
+| 机械结构 | “首先…其次…最后…”式铺陈、每段同头、无信息过渡句 | 真实步骤顺序、方案阶段 |
+| 过度对冲与拔高并存 | 先“完全/显著”后“可能/有待”；“证明了…所有…均” | 阴性结果、真实限制、设计边界 |
+| 名词化/被动堆叠 | “对…进行了…测定”“被…所…” | 方法术语（随机分组、双盲不可拆） |
+| 元话语/空衔接 | “本文旨在探讨…”“需要指出的是”“为后续研究…” | 作者明确提出的后续工作、真实研究目的 |
+
+## 4. 改写手法库（按目标选 1–2 种，目的：更清楚、更具体、更顺，而非换词）
+- **压缩**：删空泛评价与重复修饰，保留命题主干与全部限定。
+- **具体化**：把抽象表态落到本句已给的结果/对象上（只用已给信息，不添事实）；如“有效提升效率”→“对 N 台机组、M 个月监测的检出率为 X%”。
+- **拆句/重排**：长复句拆成“结论 → 依据 → 范围/条件”；主语与动作对齐。
+- **去元话语**：删“值得注意的是/我们可以说”类引导，保留信息本体。
+- **换体**：名词化改动词（保留对象与条件）、被动改主动（不丢施事）。
+- **合成示例（中）**：原“本方案在检测中具有重要意义，拟采用无人机巡检。”→ 改“本方案拟采用无人机巡检：由无人机采集叶片图像，人工只复核疑似缺陷。”（只重排/具体化，不添数字）
+- **合成示例（英）**：原“It is worth noting that the method may not generalize.”→ 改“The method may not generalize beyond the two evaluated datasets.”（去元话语，保留 may 与范围，不夸大）
+
+## 5. 保真六查（每段改后自查，脚本会重查）
+1. **数字**：阿拉伯数字、百分比、区间、±、p 值一个不少、一个不加。
+2. **单位与统计量**：单位/量纲、样本量、检验量（n, p, r, R², SD, SE, CI）原样。
+3. **引文**：作者–年、[n]、et al./等 的数量与落点不变；不新增文献、不换归属。
+4. **否定与范围**：不/未/无/仅/只/所有/not/only/all 不丢不增；否定对象不换。
+5. **强度与对冲**：原句对冲（可能/提示/may/suggest）保留同级；不得新增 证明/显著/必然/prove/significantly；不得删掉必要限定。
+6. **状态与条件**：计划/拟开展（拟/将/计划/plan/will）不得写成已完成（已/结果显示/showed）；条件、适用边界、零模型比较、例外说明原样保留。
+
+## 6. 输出 schema（统一外层字段 + 业务键）
+```json
+{
+  "case_id": "C01",
+  "status": "answered | partial | input_error",
+  "result": {
+    "rewrites": [{"id": "E01", "original": "原句", "rewrite": "可直接替换的成稿", "change_note": "改了什么、为什么保真", "features_fixed": ["套话表态"], "guard_points": ["2026", "3 个样地"], "location": "para_idx=3"}],
+    "fidelity_checklist": [{"id": "E01", "fact_preserved": true, "evidence_preserved": true, "strength_preserved": true, "pending_review": false, "note": "原句要点→改稿要点对照"}]
+  },
+  "evidence": [{"id": "E01", "location": "para_idx=3", "source": "原句摘录", "basis": "改动依据"}],
+  "uncertainties": {"summary": "", "pending_review": [], "missing": []},
+  "validator": {"verdict": "pass|review|fail"}
+}
+```
+`fidelity_checklist` 每段必须齐全（原稿要点、改稿要点、事实/证据/强度三判、待复核、备注）；`pending_review=true` 的段须在 `uncertainties.pending_review` 说明理由。
+
+## 7. 公开案例检查清单（来自题面公开信息）
+- **C01 基础（风电检测方案）**：区分概念方案、拟验证事项、待冻结验收值；E01 已清楚时可原样保留并说明理由，或作等义且有实际改善的轻改；保留待验证状态、阶段顺序、验收条件。
+- **C02 进阶（生态学论文）**：保留性状方向、种子质量例外、零模型比较、机制解释力度；压缩趋势重报与套式解释。
+- **C03 挑战（语码转换论文，英文作答）**：保留研究方案与构造示例状态、参与者自述与互动序列的区别；引文归属与外推边界不越界。
+- 公共：固定案例 E01–E08（公开开发案例另有 E09）；命中特征先核对上下文，不得删除研究状态、证据、必要分项；材料缺失或不能安全完成时写缺项与影响，不编造。
+
+## 8. 异常处置与降级
+| 场景 | 处置 |
+|---|---|
+| case/Word 找不到或无法解析 | status=input_error，uncertainties 写明缺项与影响；绝不编造正文 |
+| 脚本报错/不可用 | 手动 `unzip -p 材料.docx word/document.xml` 按 `<w:p>/<w:t>` 读段、找 `E0X` 与高亮；用 §5 人工六查；照常写 result.json |
+| docx 哈希与 input.json 不符 | 照常处理但写 uncertainties.missing（材料可能被改动） |
+| 某段不宜改/拿不准 | 原样保留 + change_note 写理由 + pending_review=true |
+| 批注/作者要求与默认规则冲突 | 以 Word 作者要求与锁定段为最高优先 |
+| 预算不足 | 已改保留，未改段标 pending_review，status=partial |
+| 校验 fail 修不动 | 如实记录 issues 到 uncertainties，status=partial，不隐瞒 |
+
+## 9. 已知限制
+- 机检只覆盖可精确定位的字面成分（数字、单位、统计量、引文、否定词表、对冲/强度词表、条件模式、计划/完成标记、长度比、锁定段），不能替代语义保真判断；同义改写与因果/外推边界须由模型按 §5 复核。
+- 锁定提示为启发式（锁定/逐字/不得修改/keep verbatim 等）；最终以 Word 批注与作者要求为准。
+- `examples/` 为合成示意（虚构），非正式答案；`selftest.py` 运行时在临时目录重建样例 .docx，包内不含二进制。

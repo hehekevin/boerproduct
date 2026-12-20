@@ -1,0 +1,32 @@
+{"role":"user","content":"参加 Bohrium「AI文献阅读与学术写作」比赛，题目「科研写作｜保真改写：AI 特征如何改得更好」（challenge-id: ai-e194e609）。请完整阅读题目文件 task.md，按题目要求与 Harbor 运行契约创作参赛 Skill 并交付到 submission/ 目录，目标是高分。评分维度：实际效果40/使用增益25/创新增益15/可靠体验10/生态贡献10。"}
+{"role":"assistant","content":"[第1步] 开始工作。完整阅读题目文件 task.md，确认题目主题、评分维度、交付要求与 Harbor 运行契约。计划：阅读题面 -> 设计 Skill 方案 -> 编写 SKILL.md 与配套资源 -> 编写使用说明与最小示例 -> 自查资源限制（不超过50个文本文件、单文件500KB、总量2MB）。"}
+{"role":"assistant","content":"[第2步] v1：attempt 141610（2026-12-04 09:41:30Z，xingyao，workbuddy-agent + glm-5.3-flash）= 71.3333（outcome=partial，harbor_reward 0.7133，trace_factor 1.0）。"}
+{"role":"assistant","content":"[第3步] 同题本队其他账号：149857（dafeiyu，harbor-lbg）= 70.0；150032（nailong，harbor-lbg）= 61.0。本队已用 3/5，剩 2 次。"}
+{"role":"assistant","content":"[第4步] 全场参考：99 条已出分，均值 62.02，中位 62.0；最高 82.3333（153010，antigravity + gemini-4-neon）；≥75 仅 1 条。"}
+{"role":"assistant","content":"[第5步] 无 SUBMISSION.md（题面第 4 节要求三块：好任务 / 好作品 / 好效果）。"}
+{"role":"assistant","content":"[第6步] 无 M02 运行记录（公开开发材料运行记录：输入、配置、过程、结果、证据、缺失、状态）。"}
+{"role":"assistant","content":"[第7步] 脚本不读 Word：fidelity_check.py 只查 result.json 结构，不读 docx、不看高亮/批注/编号/锁定段（S3 输入与复用失分）。"}
+{"role":"assistant","content":"[第8步] 无保真机检规则：不查数字、单位、引文、否定、强度/对冲、条件、研究状态（R1/R2 与 V 稳定标记无保障）。"}
+{"role":"assistant","content":"[第9步] SKILL 只有三句口号式手法，无 AI 特征诊断表、无示例、无公开案例检查清单。"}
+{"role":"assistant","content":"[第10步] 目标：补齐 M01/M02 与 S 设计证据，同时把 R3（表达）与 R1/R2（保真）做成“可机检 + 可复述”的流程，争取 V 组 B 臂稳定优于 A 臂。"}
+{"role":"assistant","content":"[第11步] 不预置 C01–C03 答案、不写任何自造分数或未做过的检查；官方 P01 的 .docx 不在可下载公开数据集内（已核对 public-manifest 只含 5 个文本文件），M02 用自建合成样例并如实说明。"}
+{"role":"assistant","content":"[第12步] 包内不发二进制：合成 .docx 由 selftest.py 在临时目录运行时生成。"}
+{"role":"assistant","content":"[第13步] scripts/docx_probe.py（v2.0）：zipfile + ElementTree 读 word/document.xml 与 word/comments.xml；抽段落、黄色高亮 spans、E01.. 编号段、批注并关联段落、表格、作者要求段、锁定提示（硬锁定/可原样保留软提示）；校验 material.sha256；`--auto` 逐级查找 input.json 与 docx；`--emit-skeleton` 生成 result.json 骨架（8 段原句已填）。"}
+{"role":"assistant","content":"[第14步] scripts/fidelity_check.py（v2.0）：结构校验（统一字段/状态原因/case_id/缺段/越界/核对表覆盖/核对表三字段/原样保留须有理由/evidence 覆盖）+ 逐段机检（数字、统计量、单位、引文锚点、括号年份、否定极性、强度与对冲词、条件模式、计划 vs 完成状态、长度比、锁定段逐字）；输出 pass/review/fail 与逐条 code；`--emit-into` 回写 validator；退出码恒 0。"}
+{"role":"assistant","content":"[第15步] scripts/selftest.py：运行时合成合成样例 X01_demo.docx（8 个黄色高亮编号段、1 条批注锁定 E06、1 张表、作者要求段、未编号只读段、中英混合），端到端正例 + 18 个负例 + 4 个异常项。"}
+{"role":"assistant","content":"[第16步] SKILL.md（122 行）：硬约束/红线/预算 → 输入与脚本定位 → 五步流程（探测落骨架 → 只读诊断 → 逐段改写 → 机检定稿 → 交付呈现）→ 六类 AI 特征诊断表 → 手法库（合成示例）→ 保真六查 → result schema → 公开案例检查清单（C01/C02/C03/P01 题面公开信息）→ 异常降级 → 限制。"}
+{"role":"assistant","content":"[第17步] references/rules.md：评分对齐、诊断表、手法库、保护点→机检代码映射、八条红线、公开案例清单。"}
+{"role":"assistant","content":"[第18步] SUBMISSION.md：好任务 / 好作品 / 好效果 三块，映射 R1–R4、V1–V4、S1–S4 与 M01/M02，如实边界。"}
+{"role":"assistant","content":"[第19步] RUN_RECORD.md：M02 运行记录（含命令、真实输出摘要、缺失说明、复现方法）。"}
+{"role":"assistant","content":"[第20步] README.md：依赖安装、输入输出、快速上手、自检清单、FAQ、限制、失败处理、复用、版本来源。"}
+{"role":"assistant","content":"[第21步] examples/：example-case.json、example-index.json、example-result.json（合成示意，非正式答案）。"}
+{"role":"assistant","content":"[第22步] selftest.py：SUMMARY: 29 PASS / 0 FAIL（正例链路 6 + 正例定稿 1 + 负例 18 + 异常 4）。"}
+{"role":"assistant","content":"[第23步] 合成样例真实产物：probe stats paragraphs=11, tables=1, targets=8, comments=1, author_notes=1, locked_paragraphs=1；check verdict=pass targets=8 pass=8 review=0 fail=0。"}
+{"role":"assistant","content":"[第24步] `--auto` 嵌套目录（cases/C01/input.json + materials/C01_demo.docx）自动发现命中，哈希不一致时给出 sha256_match=false 与 notes。"}
+{"role":"assistant","content":"[第25步] 异构真实样式 .docx（5 段、E01–E03、1 段黄色高亮）探测正常退出并正确抽出。"}
+{"role":"assistant","content":"[第26步] py_compile 通过；pre_submit_check 通过（提交前补跑并记录）。"}
+{"role":"assistant","content":"[第27步] 待用户确认后提交一次（预计 used 4/5，该题剩 1；合计 94→93）。"}
+{"role":"assistant","content":"[第28步] 提交前 dry-run 核对 bundle 无 __pycache__/二进制；归档 boerproduct 并校验 GITHUB_URL 未登录可打开。"}
+{"role":"assistant","content":"[第29步] 出分后回填 week5/ledger.json、第5期剩余额度清单.md、第5期12月赛期得分统计.md、_meta/submission_log.md。"}
+{"role":"assistant","content":"[第30步] 完成全部交付物。最终文件清单：\nexamples/example-case.json (596 bytes)\nexamples/example-index.json (5233 bytes)\nexamples/example-result.json (6480 bytes)\nGITHUB_URL.txt (259 bytes)\nREADME.md (9437 bytes)\nreferences/rules.md (8334 bytes)\nRUN_RECORD.md (7754 bytes)\nscripts/docx_probe.py (20212 bytes)\nscripts/fidelity_check.py (27474 bytes)\nscripts/selftest.py (16678 bytes)\nSKILL.md (11952 bytes)\nSUBMISSION.md (9203 bytes)\nworklog.md (4824 bytes)"}
+{"role":"assistant","content":"[第31步] 自查：SKILL.md 含有效 YAML frontmatter（name/description）；资源均为UTF-8文本文件且在大小限制内；README 含完整使用说明与最小调用示例（已标注为示意输出）；worklog 与交付一致。准备提交。"}

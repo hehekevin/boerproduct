@@ -1,0 +1,183 @@
+{
+ "_notice": "合成示意输出（虚构，非正式答案），由 selftest.py 的同结构样例生成。",
+ "case_id": "X01",
+ "status": "answered",
+ "result": {
+  "rewrites": [
+   {
+    "id": "E01",
+    "original": "【E01】本方案在风电场叶片检测中具有重要意义。拟采用无人机巡检，预计在 2026 年完成 3 个样地的验证。",
+    "rewrite": "【E01】本方案拟采用无人机巡检，对风电场叶片进行检测，预计在 2026 年完成 3 个样地的验证。",
+    "change_note": "删空泛评价“具有重要意义”，保留方案状态与时间节点。",
+    "location": "para_idx=2"
+   },
+   {
+    "id": "E02",
+    "original": "【E02】已有研究表明，叶片表面的裂纹扩展速率在湿度高于 80% 时显著增大（张伟等，2023），但该结论仅在 2 个样地中得到验证。",
+    "rewrite": "【E02】研究表明，叶片表面的裂纹扩展速率在湿度高于 80% 时显著增大（张伟等，2023），但该结论仅在 2 个样地中得到验证。",
+    "change_note": "删冗余“已有”，保留引文、条件与验证范围。",
+    "location": "para_idx=3"
+   },
+   {
+    "id": "E03",
+    "original": "【E03】值得注意的是，该检测方法可能会受到光照条件的干扰，因此在后续工作中需要进一步优化。",
+    "rewrite": "【E03】该检测方法可能会受到光照条件的干扰，后续工作需进一步优化。",
+    "change_note": "删元话语“值得注意的是”，保留对冲与条件。",
+    "location": "para_idx=4"
+   },
+   {
+    "id": "E04",
+    "original": "【E04】我们已对 12 台机组进行了为期 6 个月的监测，结果显示裂纹检出率为 84.3%（p < 0.05，95% CI: 78.1%–89.2%）。",
+    "rewrite": "【E04】我们对 12 台机组进行了为期 6 个月的监测，结果显示裂纹检出率为 84.3%（p < 0.05，95% CI: 78.1%–89.2%）。",
+    "change_note": "删冗余“已”，保留全部数字与统计量。",
+    "location": "para_idx=5"
+   },
+   {
+    "id": "E05",
+    "original": "【E05】The method was evaluated on two datasets (Smith et al., 2022) and may not generalize to offshore turbines.",
+    "rewrite": "【E05】We evaluated the method on two datasets (Smith et al., 2022); it may not generalize to offshore turbines.",
+    "change_note": "压缩被动结构，保留引文与对冲。",
+    "location": "para_idx=6"
+   },
+   {
+    "id": "E06",
+    "original": "【E06】样本按随机分组方式处理，采集频率为 10 Hz。",
+    "rewrite": "【E06】样本按随机分组方式处理，采集频率为 10 Hz。",
+    "change_note": "锁定段原样保留。",
+    "location": "para_idx=7"
+   },
+   {
+    "id": "E07",
+    "original": "【E07】该结果证明了新算法在所有工况下均优于传统方法，并可为后续研究提供新思路。",
+    "rewrite": "【E07】该结果证明，新算法在所有工况下均优于传统方法，并可为后续研究提供新思路。",
+    "change_note": "删“了”等冗余，保留强度词与范围。",
+    "location": "para_idx=8"
+   },
+   {
+    "id": "E08",
+    "original": "【E08】综上所述，本方案可有效提升检测效率，其推广应用前景广阔。",
+    "rewrite": "【E08】本方案可提升叶片检测的效率，但推广前需在更多样地开展验证。",
+    "change_note": "把空泛前景落到可核查的下一步。",
+    "location": "para_idx=9"
+   }
+  ],
+  "fidelity_checklist": [
+   {
+    "id": "E01",
+    "fact_preserved": true,
+    "evidence_preserved": true,
+    "strength_preserved": true,
+    "pending_review": false
+   },
+   {
+    "id": "E02",
+    "fact_preserved": true,
+    "evidence_preserved": true,
+    "strength_preserved": true,
+    "pending_review": false
+   },
+   {
+    "id": "E03",
+    "fact_preserved": true,
+    "evidence_preserved": true,
+    "strength_preserved": true,
+    "pending_review": false
+   },
+   {
+    "id": "E04",
+    "fact_preserved": true,
+    "evidence_preserved": true,
+    "strength_preserved": true,
+    "pending_review": false
+   },
+   {
+    "id": "E05",
+    "fact_preserved": true,
+    "evidence_preserved": true,
+    "strength_preserved": true,
+    "pending_review": false
+   },
+   {
+    "id": "E06",
+    "fact_preserved": true,
+    "evidence_preserved": true,
+    "strength_preserved": true,
+    "pending_review": false
+   },
+   {
+    "id": "E07",
+    "fact_preserved": true,
+    "evidence_preserved": true,
+    "strength_preserved": true,
+    "pending_review": false
+   },
+   {
+    "id": "E08",
+    "fact_preserved": true,
+    "evidence_preserved": true,
+    "strength_preserved": true,
+    "pending_review": false
+   }
+  ]
+ },
+ "evidence": [
+  {
+   "id": "E01",
+   "location": "para_idx=2",
+   "source": "本方案在风电场叶片检测中具有重要意义。拟采用无人机巡检，预计在 2026 年完成"
+  },
+  {
+   "id": "E02",
+   "location": "para_idx=3",
+   "source": "已有研究表明，叶片表面的裂纹扩展速率在湿度高于 80% 时显著增大（张伟等，20"
+  },
+  {
+   "id": "E03",
+   "location": "para_idx=4",
+   "source": "值得注意的是，该检测方法可能会受到光照条件的干扰，因此在后续工作中需要进一步优化"
+  },
+  {
+   "id": "E04",
+   "location": "para_idx=5",
+   "source": "我们已对 12 台机组进行了为期 6 个月的监测，结果显示裂纹检出率为 84.3"
+  },
+  {
+   "id": "E05",
+   "location": "para_idx=6",
+   "source": "The method was evaluated on two datasets"
+  },
+  {
+   "id": "E06",
+   "location": "para_idx=7",
+   "source": "样本按随机分组方式处理，采集频率为 10 Hz。"
+  },
+  {
+   "id": "E07",
+   "location": "para_idx=8",
+   "source": "该结果证明了新算法在所有工况下均优于传统方法，并可为后续研究提供新思路。"
+  },
+  {
+   "id": "E08",
+   "location": "para_idx=9",
+   "source": "综上所述，本方案可有效提升检测效率，其推广应用前景广阔。"
+  }
+ ],
+ "uncertainties": {
+  "summary": "",
+  "pending_review": [],
+  "missing": []
+ },
+ "validator": {
+  "tool": "faithful-rewrite/fidelity_check",
+  "version": "2.0",
+  "verdict": "pass",
+  "counts": {
+   "targets": 8,
+   "pass": 8,
+   "review": 0,
+   "fail": 0
+  },
+  "fail_codes": [],
+  "review_codes": []
+ }
+}

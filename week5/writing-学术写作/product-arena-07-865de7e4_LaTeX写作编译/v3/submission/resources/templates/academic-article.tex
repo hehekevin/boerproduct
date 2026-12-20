@@ -1,0 +1,109 @@
+% !TEX program = xelatex
+% academic-article.tex — 默认学术文稿骨架（中文正文：ctexart + xelatex；示意模板，非正式答案）
+% 编译命令：latexmk -xelatex main.tex   （无 latexmk：xelatex main.tex 连续两遍）
+% 若材料为全英文：把 \documentclass 改为 \documentclass[11pt,a4paper]{article}，其余不变。
+% 用途：任务未指定模板时的默认骨架；任务指定模板时以模板为准，只迁入内容不改模板本身。
+\documentclass[11pt,a4paper,UTF8]{ctexart}
+
+% 宏包按安全顺序排列：先数学，再图表，最后工具（hyperref 最后加载）
+\usepackage{amsmath,amssymb}     % 数学：\eqref、align、\text
+\usepackage{graphicx}            % 插图
+\usepackage{booktabs}            % 三线表
+\usepackage{multirow}            % 合并单元格
+\usepackage{tabularx}            % 自适应列宽，防溢出
+\usepackage{hyperref}            % 超链接（最后加载）
+
+% 定理类环境必须在导言区定义（不能写在 \begin{document} 之后）
+\newtheorem{theorem}{定理}
+\newtheorem{lemma}{引理}
+
+\title{论文标题}
+\author{作者姓名}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+摘要段落。只写材料中出现的事实，不新增材料外内容。
+\end{abstract}
+
+\section{引言}\label{sec:intro}
+正文。引用规范写法：见文献~\cite{key2024}。交叉引用规范写法：见第~\ref{sec:method}节；
+结论见第~\ref{sec:conclusion}节。
+
+\section{方法}\label{sec:method}
+\subsection{模型定义}
+\begin{equation}\label{eq:model}
+  f(x) = \sum_{i=1}^{n} w_i \, \phi(x_i)
+\end{equation}
+公式~\eqref{eq:model} 定义了模型。多行公式用 align，每行都可单独引用：
+\begin{align}
+  a &= b + c \label{eq:first}\\
+  d &= e - f \label{eq:second}
+\end{align}
+由式~\eqref{eq:first} 与式~\eqref{eq:second} 可得推导结果。
+变量用斜体（默认），单位与算子用正体：$v = 5\,\mathrm{m/s}$。
+
+\subsection{定理环境示例}
+\begin{theorem}\label{thm:main}
+定理陈述（定理环境已在导言区用 \texttt{\textbackslash newtheorem} 定义）。
+\end{theorem}
+\begin{proof}
+证明内容。定理~\ref{thm:main} 的结论在实验部分~\ref{sec:exp} 中验证。
+\end{proof}
+
+\section{实验}\label{sec:exp}
+图规范写法（必须有 caption 与 label，正文用 \ref 引用）：
+\begin{figure}[htbp]
+  \centering
+  % 占位框：真实写作时替换为 \includegraphics[width=0.8\linewidth]{fig1.png}
+  \fbox{\rule{0pt}{3cm}\rule{8cm}{0pt}}
+  \caption{图标题（当前为占位框）。}\label{fig:demo}
+\end{figure}
+图~\ref{fig:demo} 展示了整体流程。
+
+表规范写法（booktabs 三线表，禁止竖线）：
+\begin{table}[htbp]
+  \centering
+  \caption{表标题。}\label{tab:demo}
+  \begin{tabular}{lcc}
+    \toprule
+    方法 & 指标A & 指标B \\
+    \midrule
+    基线 & 0.85 & 0.72 \\
+    本文 & 0.91 & 0.79 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+表~\ref{tab:demo} 给出了对比结果。
+
+宽表用 tabularx 防溢出（同样必须有 caption 与 label）：
+\begin{table}[htbp]
+  \centering
+  \caption{宽表说明。}\label{tab:wide}
+  \begin{tabularx}{\linewidth}{lX}
+    \toprule
+    项目 & 说明（自动换行列） \\
+    \midrule
+    条目 & 较长的说明文字放在 X 列，由 tabularx 自动换行。 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+表~\ref{tab:wide} 是宽表写法示例。
+
+\section{结论}\label{sec:conclusion}
+结论段落。回扣第~\ref{sec:intro}节提出的问题。
+
+% 参考文献二选一：
+% 方式一（内嵌 bibliography，无 .bib 文件时使用）：
+\begin{thebibliography}{9}
+\bibitem{key2024} 作者. 标题. 期刊, 2024.
+\end{thebibliography}
+
+% 方式二（.bib 文件）：删除上面的 thebibliography 块，改用：
+% \bibliographystyle{plain}
+% \bibliography{refs}
+
+\end{document}

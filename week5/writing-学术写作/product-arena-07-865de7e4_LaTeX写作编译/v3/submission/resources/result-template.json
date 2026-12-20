@@ -1,0 +1,58 @@
+{
+  "_notice": "result.json 输出模板（示意，非正式结果）。下划线开头的字段仅为填写说明，正式输出时删除；output_contract 要求的字段与本模板冲突时，以 /input/case.json 的 output_contract 为准并全部包含。verification_auto 与 gain_evidence 只由脚本 --emit-into 回写，不要手写。",
+  "case_id": "FILL_FROM_CASE_JSON",
+  "status": "degraded_static_check",
+  "_status_values": "compiled=有 .log 证据且静态审计全绿；partial=通过但有已标注未决项/缺 .log 或未验证项；compile_failed=修复轮次用尽仍失败（附日志摘要与根因）；degraded_static_check=编译器不可用，仅静态审计并明确标注未经真实编译验证。status 必须与 .log 证据一致，见 C11。",
+  "task_summary": "一句话概述本案例完成的写作或修复任务",
+  "outputs": {
+    "main_tex": "/app/output/main.tex",
+    "supporting_files": ["/app/output/refs.bib"],
+    "build_artifacts": ["/app/output/main.log"],
+    "preview": "/app/output/main.pdf（无编译器时填 unknown 并在 uncertainties 说明）"
+  },
+  "build_info": {
+    "compiler": "xelatex",
+    "command": "latexmk -xelatex main.tex",
+    "latexmk_available": false,
+    "tex_distribution": "unknown（编译器不可用时如实写 unknown，不虚构版本）",
+    "passes": 0,
+    "notes": "复现所需的编译器/版本/轮次记录；无 TeX 时写 degraded_static_check 的原因"
+  },
+  "sources": [
+    {
+      "claim": "结果表指标A基线0.85、本文0.91",
+      "source": "材料第3节实验表格第2-3行",
+      "action": "原样保留"
+    }
+  ],
+  "_sources_note": "数字、术语、引用、图表与关键论断逐条映射来源位置与动作（原样保留/格式转换/改写）；不新增材料外事实；至少 1 条。",
+  "changes": [
+    {
+      "location": "正文第2段",
+      "before": "Markdown 粗体 **方法** / 正文裸写的 file_name",
+      "after": "\\textbf{方法} / file\\_name",
+      "reason": "Markdown 转 LaTeX 格式映射与特殊字符转义"
+    }
+  ],
+  "_changes_note": "修改差异逐条记录（生成型任务写格式转换与补全，修复型任务写错误→修法）；无修改时填空数组 []。",
+  "uncertainties": [
+    "材料未提供图1源文件，已用 \\fbox 占位并保留 figure 环境，需人工替换",
+    "本地无 TeX 发行版：仅完成静态审计（C1–C9），未经真实编译验证"
+  ],
+  "_uncertainties_note": "材料缺口、冲突、需人工确认项、未验证项逐条列出，不与 changes 混写；确实没有时填空数组 [] 并在 result 其它字段说明已核验范围。",
+  "diagnostics": {
+    "repair_rounds_used": 0,
+    "errors_found": [
+      {
+        "error": "! Undefined control sequence.",
+        "line": 42,
+        "category": "命令与宏包",
+        "root_cause": "\\eqref 使用了但未加载 amsmath",
+        "fix": "导言区新增 \\usepackage{amsmath}",
+        "resolved": true
+      }
+    ],
+    "remaining_warnings": ["Overfull \\hbox (12pt) 在参考文献页（非致命，已记录）"]
+  },
+  "_diagnostics_note": "仅当运行了真实编译并读到 .log 时，把 C10 解析出的 errors 逐条誊入 errors_found；静态审计（无编译）时 errors_found 保留空数组，问题记入 uncertainties，不虚构编译错误。"
+}

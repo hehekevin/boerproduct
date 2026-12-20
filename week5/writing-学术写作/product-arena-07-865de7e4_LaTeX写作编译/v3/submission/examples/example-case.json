@@ -1,0 +1,31 @@
+{
+  "_notice": "示意案例（非平台正式测试案例，非正式答案）：仅用于演示 /input/case.json 的字段结构与 output_contract；真实案例由平台提供。",
+  "case_id": "demo-latex-001",
+  "task_type": "latex_authoring",
+  "task": "把给定英文短文写成结构规范、可编译的 LaTeX 文稿并交付可编辑源码与 result.json。",
+  "material": {
+    "kind": "short_article_text",
+    "note": "示意：真实案例的材料在 /input/case.json 与题面中给出，由 Skill 运行时读取"
+  },
+  "output_contract": {
+    "required_fields": [
+      "case_id",
+      "status",
+      "task_summary",
+      "outputs",
+      "build_info",
+      "sources",
+      "changes",
+      "uncertainties",
+      "diagnostics"
+    ],
+    "outputs": ["main.tex", "main.log", "result.json"],
+    "status_values": ["compiled", "partial", "compile_failed", "degraded_static_check"],
+    "status_semantics": {
+      "compiled": "编译通过且静态审计全绿（需有 .log 证据）",
+      "partial": "编译通过或静态审计通过，但存在已标注的未决项",
+      "compile_failed": "修复轮次用尽仍失败，附日志摘要与根因",
+      "degraded_static_check": "编译器不可用，仅静态审计，明确标注未经真实编译验证"
+    }
+  }
+}

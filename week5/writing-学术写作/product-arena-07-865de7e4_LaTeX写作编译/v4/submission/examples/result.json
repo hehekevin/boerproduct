@@ -1,0 +1,339 @@
+{
+  "_notice": "示意输出（非正式案例结果）：演示 result.json 契约字段与脚本 --emit-into 回写 verification_auto 的结构；真实运行时由 Skill 按 /input/case.json 的 output_contract 填写。",
+  "case_id": "demo-latex-001",
+  "status": "partial",
+  "task_summary": "示意：把一段英文短文写成可编译的 LaTeX 文稿，完成静态审计并附示意编译日志。",
+  "outputs": {
+    "main_tex": "examples/main.tex",
+    "supporting_files": [],
+    "build_artifacts": [
+      "examples/main.log.txt"
+    ],
+    "preview": "（示意：未在包内附 PDF 二进制；真实运行时写 /app/output/main.pdf）"
+  },
+  "build_info": {
+    "compiler": "pdflatex",
+    "latexmk_available": false,
+    "tex_distribution": "示意（本包内未运行真实 TeX，仅静态审计路径）",
+    "passes": 2,
+    "notes": "示意字段：真实运行时写实际编译器版本、轮次与命令"
+  },
+  "sources": [
+    {
+      "claim": "示意：结果表 Baseline 0.85 / 0.72，Ours 0.91 / 0.79",
+      "source": "示意材料第 2 节表格",
+      "action": "原样保留"
+    }
+  ],
+  "changes": [],
+  "uncertainties": [
+    "示意：examples/main.log.txt 为演示用摘录，不是一次真实编译的完整日志"
+  ],
+  "diagnostics": {
+    "repair_rounds_used": 0,
+    "errors_found": [],
+    "remaining_warnings": []
+  },
+  "verification_auto": {
+    "validator": "latex-write-compile/audit/3.0",
+    "verdict": "pass",
+    "gates": {
+      "syntax_integrity": "enforced",
+      "reference_closure": "enforced",
+      "structure_fidelity": "enforced",
+      "toolchain_compat": "enforced",
+      "traceable_result": "enforced"
+    },
+    "counts": {
+      "checks_total": 11,
+      "checks_applied": 11,
+      "checks_failed": 0,
+      "checks_skipped": 0,
+      "checks_passed": 11
+    },
+    "stats": {
+      "environments_ok": true,
+      "dollar_tokens": 2,
+      "labels_total": 6,
+      "refs_total": 6,
+      "unused_labels": [],
+      "bib_keys_total": 1,
+      "unused_bib_keys": [],
+      "tables_checked": 1,
+      "floats_total": 1,
+      "compiler": "pdflatex",
+      "has_cjk": false,
+      "cjk_chars": 0,
+      "log_provided": true,
+      "log_errors": 0,
+      "log_warnings": 0
+    },
+    "problems": [],
+    "pending": [],
+    "checks": [
+      {
+        "id": "C1",
+        "item": "环境配对：\\begin/\\end 按环境名逐层配对",
+        "expected": "零问题",
+        "applied": true,
+        "match": true,
+        "note": "环境配对完整",
+        "issues": []
+      },
+      {
+        "id": "C2",
+        "item": "定界符配对：花括号 {}、数学 $、\\[ \\] 配对（跳过转义）",
+        "expected": "零问题",
+        "applied": true,
+        "match": true,
+        "note": "花括号与 $/2 个、\\[ \\] 配对",
+        "issues": []
+      },
+      {
+        "id": "C3",
+        "item": "交叉引用闭环：\\ref/\\eqref 引用的 \\label 均存在且标签不重复",
+        "expected": "零问题",
+        "applied": true,
+        "match": true,
+        "note": "标签 6、引用 6，全部闭环",
+        "issues": []
+      },
+      {
+        "id": "C4",
+        "item": "文献闭环：\\cite 的 key 均能在 \\bibitem 或 .bib 中找到",
+        "expected": "零问题",
+        "applied": true,
+        "match": true,
+        "note": "文献 key 1、引用 key 1，全部闭环",
+        "issues": []
+      },
+      {
+        "id": "C5",
+        "item": "表格列数：tabular/tabularx/longtable 每行 & 数（含 \\multicolumn）等于列定义",
+        "expected": "零问题",
+        "applied": true,
+        "match": true,
+        "note": "检查表格 1 个、行 3 行，列数一致",
+        "issues": []
+      },
+      {
+        "id": "C6",
+        "item": "模板必填项与结构：documentclass/title/author/begin{document}/end{document}，usepackage 与 \\newtheorem 仅在导言区",
+        "expected": "零问题",
+        "applied": true,
+        "match": true,
+        "note": "必填项齐全、导言区与正文分区正确",
+        "issues": []
+      },
+      {
+        "id": "C7",
+        "item": "CJK × 编译器匹配：含中文时须为 xelatex/lualatex + ctex/xeCJK，不得用 pdflatex+inputenc",
+        "expected": "零问题",
+        "applied": true,
+        "match": true,
+        "note": "编译器=pdflatex，CJK 字符=0，中文支持宏包=False",
+        "issues": []
+      },
+      {
+        "id": "C8",
+        "item": "正文特殊字符：_ ^ & # 已转义或处于合法环境/数学模式，% 紧贴正文已转义为 \\%",
+        "expected": "零问题",
+        "applied": true,
+        "match": true,
+        "note": "无裸露特殊字符",
+        "issues": []
+      },
+      {
+        "id": "C9",
+        "item": "浮动体必填项：figure/table 环境均含 \\caption 与 \\label",
+        "expected": "零问题",
+        "applied": true,
+        "match": true,
+        "note": "检查浮动体 1 个，caption/label 齐全",
+        "issues": []
+      },
+      {
+        "id": "C10",
+        "item": "编译日志：无 error、无未定义引用、无需重编译；每条 error 已定位行号/归类/根因/修法",
+        "expected": "零问题",
+        "applied": true,
+        "match": true,
+        "note": "日志 error 0 条、未定义引用 0 个、未定义文献 0 个",
+        "issues": []
+      },
+      {
+        "id": "C11",
+        "item": "result 契约与自述诚实性：契约字段齐全、case_id 一致、status 合法且与编译/静态证据一致、sources/changes/uncertainties 可用",
+        "expected": "零问题",
+        "applied": true,
+        "match": true,
+        "note": "result.json 契约齐全、status 与证据一致",
+        "issues": []
+      }
+    ],
+    "compile_evidence": {
+      "log_file": "main.log.txt",
+      "log_provided": true,
+      "errors_total": 0,
+      "errors": [],
+      "undefined_refs": [],
+      "undefined_cites": [],
+      "rerun_needed": false,
+      "overfull_count": 0
+    }
+  },
+  "gain_evidence": {
+    "available": true,
+    "tool": "latex-write-compile/audit/3.0",
+    "mode": "mechanism_ablation",
+    "mechanism": "引用与文献闭环强校验：\\ref/\\eqref↔\\label（含重复标签）与 \\cite↔\\bibitem/.bib key（C3/C4 → 闸门 reference_closure）",
+    "ablation_flag": "--ablate all",
+    "disabled_checks": [
+      "C3",
+      "C4"
+    ],
+    "mechanism_map": {
+      "reference_closure": {
+        "checks": [
+          "C3",
+          "C4"
+        ],
+        "ablatable": true,
+        "effect": "关闭后不再拦截悬空 \\ref、重复 \\label、缺 cite key、缺 bibitem/.bib 条目"
+      },
+      "syntax_integrity": {
+        "checks": [
+          "C1",
+          "C2"
+        ],
+        "ablatable": false,
+        "effect": "始终开启：\\begin/\\end 配对、花括号与 $ / \\[ \\] 配对"
+      },
+      "structure_fidelity": {
+        "checks": [
+          "C5",
+          "C6",
+          "C8",
+          "C9"
+        ],
+        "ablatable": false,
+        "effect": "始终开启：表格列数、模板必填项与导言区结构、正文特殊字符、浮动体 caption/label"
+      },
+      "toolchain_compat": {
+        "checks": [
+          "C7",
+          "C10"
+        ],
+        "ablatable": false,
+        "effect": "始终开启：CJK×编译器匹配、编译日志错误解析（行号/归类/根因/修法）"
+      },
+      "traceable_result": {
+        "checks": [
+          "C11"
+        ],
+        "ablatable": false,
+        "effect": "始终开启：result 契约、case_id、status 与编译/静态证据的一致性"
+      }
+    },
+    "failure_conditions": [
+      "C3/C4 只解析源码与 .bib 文本：通过 \\input/\\include、宏定义或外部工具生成的引用无法解析",
+      "C8 为行级启发式扫描：宏定义行内内容不参与检查，verbatim 环境与 \\verb 内容跳过，复杂宏展开不做语义分析",
+      "C5 只解析 tabular/tabularx/longtable/array 的显式列定义，嵌套表格或自定义环境（如 threeparttable）不检查",
+      "C7 的编译器判定顺序为 --compiler > % !TEX program 魔注释 > 默认 pdflatex；若模板用自定义构建脚本指定编译器，需显式传 --compiler",
+      "C10 仅解析传入的 .log（自动寻找同目录同名 .log）；没有真实编译就没有 C10 证据，此时 verdict 最高为 partial",
+      "机制消融只证明「关掉引用与文献闭环闸门后本审计器确实少拦一类缺陷」，不等于平台基础 Agent 白板对照"
+    ],
+    "input_digest_sha256_16": "7266d415773f5c16",
+    "full_arm": {
+      "verdict": "pass",
+      "checks_applied": 11,
+      "checks_failed": 0,
+      "gates": {
+        "syntax_integrity": "enforced",
+        "reference_closure": "enforced",
+        "structure_fidelity": "enforced",
+        "toolchain_compat": "enforced",
+        "traceable_result": "enforced"
+      }
+    },
+    "degraded_arm": {
+      "verdict": "pass",
+      "checks_applied": 9,
+      "checks_failed": 0,
+      "gates": {
+        "syntax_integrity": "enforced",
+        "reference_closure": "skipped_ablation",
+        "structure_fidelity": "enforced",
+        "toolchain_compat": "enforced",
+        "traceable_result": "enforced"
+      }
+    },
+    "delta": {
+      "checks_applied": -2,
+      "gates_skipped": [
+        "reference_closure"
+      ]
+    },
+    "pollution_selftest": {
+      "defects_total": 19,
+      "caught_by_full_arm": 19,
+      "caught_by_degraded_arm": 15,
+      "ablation_only_caught": [
+        "ref_undefined",
+        "label_duplicate",
+        "cite_missing",
+        "bibitem_missing"
+      ]
+    },
+    "boundaries_selftest": {
+      "passed": 18,
+      "total": 18
+    },
+    "honest_note": "本增益证据为同输入机制消融（同一审计器分别跑完整臂与 --ablate all 臂），不是平台白板对照；平台基础 Agent 与 Skill Agent 的对照由评测方生成。污染注入与边界自检均在本包 examples/ 的示意夹具上完成，未预置正式答案。"
+  },
+  "build_auto": {
+    "tool": "latex-write-compile/build/4.0",
+    "available": false,
+    "engine": null,
+    "engine_version": null,
+    "engines_probed": {
+      "latexmk": false,
+      "xelatex": false,
+      "lualatex": false,
+      "pdflatex": false
+    },
+    "bib_tool": null,
+    "passes": 0,
+    "status_guess": "no_tex",
+    "build_ok": false,
+    "log_present": false,
+    "log_ok": null,
+    "errors_total": 0,
+    "errors": [],
+    "undefined_refs": [],
+    "undefined_cites": [],
+    "rerun_needed": false,
+    "overfull_count": 0,
+    "commands": [],
+    "elapsed_total_s": 0.0,
+    "notes": [
+      "未找到任何 TeX 引擎（探测 latexmk/xelatex/lualatex/pdflatex）；无 TeX 时不得声称 compiled，应写 degraded_static_check 并注明未经真实编译验证"
+    ]
+  },
+  "evidence_auto": {
+    "tool": "latex-write-compile/evidence/4.0",
+    "mode": "advisory",
+    "available": true,
+    "tex": "D:\\hzm\\workbuddy\\2026-11-11-12-12-42\\week5\\build\\product-arena-07-865de7e4\\v4\\submission\\examples\\main.tex",
+    "case": "D:\\hzm\\workbuddy\\2026-11-11-12-12-42\\week5\\build\\product-arena-07-865de7e4\\v4\\submission\\examples\\example-case.json",
+    "tex_numbers": 6,
+    "unique_numbers": 6,
+    "matched_unique": 6,
+    "match_rate": 1.0,
+    "material_numbers_total": 23,
+    "material_files": 2,
+    "unmatched": [],
+    "notes": [],
+    "unmatched_total": 0
+  }
+}

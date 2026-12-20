@@ -1,0 +1,60 @@
+% !TEX program = pdflatex
+% main.tex — 静态审计器的最小洁净夹具（示意，非平台正式案例，非正式答案）
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\title{A Minimal Reproducible Fixture}
+\author{Example Author}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+This fixture exercises the static auditor on a small, internally consistent document.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+Cross references point to Section~\ref{sec:method}, Equation~\eqref{eq:model} and
+Section~\ref{sec:conclusion}. The related work is cited as~\cite{key2024}.
+
+\section{Method}\label{sec:method}
+\begin{equation}\label{eq:model}
+  f(x) = \sum_{i=1}^{n} w_i \phi(x_i)
+\end{equation}
+The rate is $v = 5\,\mathrm{m/s}$ and the ratio is reported as 12.5\% in Table~\ref{tab:demo}.
+Theorem~\ref{thm:main} states the consistency property.
+
+\begin{theorem}\label{thm:main}
+The fixture is internally consistent.
+\end{theorem}
+
+\begin{table}[htbp]
+  \centering
+  \caption{A small three-line table.}\label{tab:demo}
+  \begin{tabular}{lcc}
+    \toprule
+    Method & Metric A & Metric B \\
+    \midrule
+    Baseline & 0.85 & 0.72 \\
+    Ours & 0.91 & 0.79 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Conclusion}\label{sec:conclusion}
+All labels and citations in this fixture resolve; see Section~\ref{sec:intro}.
+
+\begin{thebibliography}{9}
+\bibitem{key2024} Example Author. A Cited Reference. Journal, 2024.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,21 @@
+# SUBMISSION — 写作13｜LaTeX 写作与编译（latex-write-compile v4.0）
+
+## 好任务
+
+科研人员把论文材料、Markdown/Word 草稿写成 LaTeX，或拿到一份编译不过的 `.tex` 要修，最常见的需求是：**编译得通**（错误定位到文件/行号/根因，不停在第一条）、**改得对**（公式符号编号、表格列数与数值、交叉引用与参考文献、模板必填项）、**交得可用**（可编辑源码而非 PDF/截图）、**复现得了**（编译器、命令、轮次、发行版可复现）。这道题考的是把这些做成可被 Agent 调用、可在无 TeX 的沙箱里也给出实质产出的 Skill：把「肉眼读 log」变成机械可复核的 C1–C11 审计与诚实的状态报告，并在有 TeX 时真正跑通「编译 → 读日志 → 只修第一条根因 → 重编译」的闭环。
+
+## 好作品
+
+- **入口**：`SKILL.md`（137 行）9 条强制协议 + 五步流程——S1 输入识别并先落 `result.json` 骨架 → S2 材料规范化与写稿（有模板/类文件时以模板为骨架；中文=xelatex+ctex，英文=article+pdflatex）→ S3 首轮静态审计并逐条修 → S4 `latex_build.py` 编译-修复循环（探测引擎、选引擎、按需 bibtex/biber、日志解析、只修第一条根因、≤3 轮；无 TeX 降级 `no_tex → degraded_static_check`）→ S5 四脚本 `--emit-into` 回写定稿。另含 §0.1 运行期脚本定位（Skill 装在 `/skills/weekly-skill`、工作目录 `/app/work`，不照抄相对路径）。
+- **审计器**：`scripts/latex_audit.py`（validator=`latex-write-compile/audit/3.0`，纯标准库）做 C1–C11：C1 环境配对 / C2 花括号与 `$`、`\[ \]` 配对 / C3 `\ref↔\label` 闭环与重复标签 / C4 `\cite↔\bibitem/.bib` 闭环 / C5 tabular 列数 vs `&`（`\multicolumn` 豁免）/ C6 模板必填项与导言区结构 / C7 CJK×编译器匹配 / C8 正文裸 `_ ^ & #` 与紧贴正文的 `%` / C9 浮动体 caption+label / C10 日志解析（每条 error 给行号、归类、根因、最小修法、是否可修）/ C11 result 契约与 status 诚实性；5 个闸门（syntax_integrity / reference_closure / structure_fidelity / toolchain_compat / traceable_result），五态输出；任何路径 `rc=0`，`--emit-into` 把 `verification_auto` 写回 result.json，不覆盖其它字段。
+- **编译闭环（v4 新增）**：`scripts/latex_build.py`（`latex-write-compile/build/4.0`）一条命令完成引擎探测（latexmk/xelatex/lualatex/pdflatex）→ 选引擎（`--compiler` > `% !TEX program` > 无注释中文→xelatex、否则 pdflatex）→ 轮次编译（首轮后按 `.bcf`/`\bibdata` 按需 bibtex/biber；latexmk 自管轮次）→ 复用审计器 `parse_log` 归因；`--engine-cmd` 可接平台包装编译工具（如资源清单里的 `latex-compiler`）；回写 `build_auto`（引擎/版本/命令/轮次/错误/`status_guess ∈ compiled|compile_failed|timeout|no_tex|tex_missing`）；异常写成 `script_error` 仍 `rc=0`。
+- **数字回证（v4 新增）**：`scripts/evidence_map.py`（`latex-write-compile/evidence/4.0`，advisory）从 `.tex` 抽事实数字（剔除排版命令参数、单位、上下标 `_{}`/`^{}`、`\newcommand` 行、超长串）↔ case.json 文本 + 同目录材料数字（排除被检 tex 自身与 `result.json`/`build_report.json`/`evidence_auto.json` 防自证），输出 `tex_numbers / unique_numbers / matched_unique / match_rate / unmatched[]`，回写独立键 `evidence_auto`；未匹配数字提示逐条核对并写进 `uncertainties`，不判语义、不进 verdict。
+- **增益自检**：`scripts/gain_probe.py` 用同一审计器对完整臂与 `--ablate all` 消融臂各跑一遍，叠加 19 类污染注入与 **18 项边界**（缺 tex / 空 tex / 坏 JSON / 未知参数 / `--strict-exit` / `--mode` 子集 / 无 log 标 pending / `--emit-into` 回写 / 假引擎桩两轮收敛 / 假引擎桩报错归因 / 数字回证匹配 / 缺 tex 降级等），`verdict=pass` 才算通过。
+- **资源**：`examples/` 4 个示意夹具 + README（均标「示意，非正式结果」，`example-case.json` 的 `material.text` 含示意数值供数字回证演示）；`resources/` 模板/写法规范/错误速查表/自查清单/result 模板；默认模板 `academic-article.tex` 为 `ctexart`+xelatex、`\newtheorem` 在导言区、全部 label 被引用、宽表补 caption/label。
+- **相对 v1 修掉的五处硬伤**：①0 脚本 → 4 个可执行脚本（静态审计 + 编译闭环 + 数字回证 + 增益自检）；②SKILL.md 断链 → 全部引用指向实有文件（137 行 ≤150）；③模板自身编译缺陷 → 已修；④依赖不存在的 `latex-compiler` 工具且降级分支无实现 → 以沙箱可跑的 python3 静态审计为主路径、`--engine-cmd` 接平台编译工具、无 TeX 如实标 `degraded_static_check`；⑤无 `examples/`、无 `SUBMISSION.md`、空目录 `templates/` → 已补齐并删除空目录。
+
+## 好效果
+
+- **平台历史（诚实对照）**：窗口内本队 `xingyao` 的 v1（attempt 141604，12-04）因判题服务故障 `JudgeUnavailable` 未计分；窗口内两次 52.0 分（149853/150054，12-07）提交的是另一个包（`latex-writing-forge`），评语 `Partial credit — push your agent for a more complete, genuinely-derived solution`。窗口外 `xingyao` v1 为 57.0（11-19，第 3 期，同为该评语）。v2 针对「文字协议没有运行证据」补上可执行审计与自测。v2 首次提交 attempt 172108（12-20）未通过平台格式预检（示例日志 `examples/main.log` 属不支持的文件类型，未进入评测、不扣次数）；v3.0（attempt 172126）只把该文件改为 `examples/main.log.txt` 并让审计器自动发现 `.log`/`.log.txt`；v4.0 在 v3 基础上补编译闭环与数字回证。
+- **本地实测（示意夹具，可复现）**：洁净夹具 `verdict=pass`、`checks 11/11`、5 闸门 `enforced`（labels 6 / refs 6 / tables 1 / floats 1 / log_errors 0）；污染注入 **19/19（完整臂）对 15/19（`--ablate all` 消融臂）**，被消融臂漏掉的 4 类恰是引用与文献闭环缺陷；边界 **18/18**，全部异常路径 `rc=0`。数字回证：`tex_numbers=6 / matched_unique=6 / match_rate=1.0 / unmatched_total=0`（针对带示意数值的 `example-case.json`）；缺 tex 时 `available=false, rc=0`。编译闭环：本机无 TeX → `available=false, status_guess=no_tex, cjk_detected=false, magic_compiler=pdflatex`；缺 tex → `tex_missing`；假引擎桩：首轮 Rerun 提示 → 第 2 轮 `compiled (passes=2)`，首轮 `! Undefined control sequence. l.12` → `compile_failed (line=12)`。
+- **诚实边界**：以上增益证据是**同输入机制消融**（同一审计器两臂对照），证明「关掉引用与文献闭环闸门后会少拦一类缺陷」，**不是**平台基础 Agent 与 Skill Agent 的白板对照（后者由评测方生成）。包内不预置正式答案；沙箱无 TeX，因此不声称 `compiled`、不伪造 log/pdf；`latex_build.py` 的真实编译路径只在装有 TeX 或提供包装编译工具的运行环境生效，作者本机只用假引擎桩验证了轮次收敛与报错归因；`evidence_map.py` 只做数字字面回证、不判语义。

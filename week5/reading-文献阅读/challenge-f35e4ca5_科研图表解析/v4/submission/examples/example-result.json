@@ -1,0 +1,140 @@
+{
+  "_notice": "示意输出（合成示例，非正式答案）：演示 result.json 的完整字段形状（photo + plot + 1 张表 + 3 条 claims），不是任何正式案例的答案。",
+  "case_id": "EXAMPLE-S01",
+  "status": "answered",
+  "result": {
+    "objects": [
+      {
+        "object_id": "S01-fig1",
+        "kind": "image",
+        "file": "artifacts/S01-fig1.png",
+        "image_class": "photo",
+        "status": "not_applicable",
+        "qualitative": "挤出式 3D 打印机工作现场照片：可见打印头、喷嘴、进丝口与打印平台；画面内无坐标轴、无数据曲线。",
+        "visible_features": ["打印头与喷嘴", "进丝口（箭头标注）", "打印平台上的成形件"],
+        "labels": ["喷嘴", "进丝口"],
+        "figure_caption": "图 1 为挤出式 3D 打印机工作时的现场照片，箭头示喷嘴与进丝口；图注还提到试样截面尺寸，但材料未给相应像素。",
+        "axes": [],
+        "elements": {},
+        "readings": [],
+        "gaps": ["图注提到的试样截面尺寸未给像素，无法读取"],
+        "source_locator": "Fig.1 / artifacts/S01-fig1.png"
+      },
+      {
+        "object_id": "S01-fig2",
+        "kind": "image",
+        "file": "artifacts/S01-fig2.png",
+        "image_class": "plot",
+        "status": "parsed",
+        "axes": [
+          {"name": "x", "scale": "linear", "start": 0, "step": 1, "end": 4, "units": "h", "unit_not_labeled": false},
+          {"name": "y", "scale": "linear", "start": 0, "step": 10, "end": 60, "units": "MPa", "unit_not_labeled": false}
+        ],
+        "elements": {
+          "series": ["对照", "填充复合"],
+          "legend": ["对照", "填充复合"],
+          "error_bars": true,
+          "significance": [],
+          "scale_bar": null,
+          "subplots": []
+        },
+        "readings": [
+          {"label": "对照@x=0", "x": 0, "y": 44.0, "units": "MPa", "approx": true, "reading_error": "±0.5格", "how": "vision 直读刻度", "source_locator": "Fig.2 px=(112,240)"},
+          {"label": "对照@x=2", "x": 2, "y": 45.5, "units": "MPa", "approx": true, "reading_error": "±0.5格", "how": "vision 直读刻度", "source_locator": "Fig.2 px=(212,236)"},
+          {"label": "对照@x=4", "x": 4, "y": 46.0, "units": "MPa", "approx": true, "reading_error": "±0.5格", "how": "vision 直读刻度", "source_locator": "Fig.2 px=(312,234)"},
+          {"label": "填充复合@x=0", "x": 0, "y": 50.0, "units": "MPa", "approx": true, "reading_error": "±0.5格", "how": "vision 直读刻度", "source_locator": "Fig.2 px=(112,210)"},
+          {"label": "填充复合@x=2", "x": 2, "y": 54.8, "units": "MPa", "approx": true, "reading_error": "±0.5格", "how": "vision 直读刻度", "source_locator": "Fig.2 px=(212,184)"},
+          {"label": "填充复合@x=4", "x": 4, "y": 55.4, "units": "MPa", "approx": true, "reading_error": "±0.5格", "how": "vision 直读刻度", "source_locator": "Fig.2 px=(312,180)"}
+        ],
+        "gaps": [],
+        "source_locator": "Fig.2 / artifacts/S01-fig2.png"
+      },
+      {
+        "object_id": "S01-P002",
+        "kind": "table",
+        "file": "material.json",
+        "image_class": null,
+        "status": "parsed",
+        "table": {
+          "table_id": "S01-P002",
+          "caption": "表 1 各处理组拉伸强度（示意数据）",
+          "columns": ["组别", "拉伸强度 (MPa)", "标准差 (MPa)"],
+          "rows": [
+            ["对照", "48.2", "2.1"],
+            ["填充复合", "55.6", "1.8"],
+            ["退火后", "missing", "missing"]
+          ],
+          "n_data_rows": 3,
+          "missing_cells": 2,
+          "source_file": "material.json",
+          "locator": "$.paragraphs[1]",
+          "structure_notes": "示意：由 prepare.py 逐字写入，未换算、未补零"
+        },
+        "gaps": ["原表「退火后」一行强度与标准差为 missing，未补零"],
+        "source_locator": "material.json $.paragraphs[1]"
+      }
+    ],
+    "object_inventory": {
+      "images": 2,
+      "tables": 1,
+      "parsed": 2,
+      "not_applicable": 1,
+      "unreadable": 0,
+      "unprocessed": 0
+    }
+  },
+  "claims": [
+    {
+      "claim_id": "C1",
+      "text": "填充复合工艺使拉伸强度由 48.2 MPa 提高到 55.6 MPa（原文直接报告）。",
+      "kind": "reported",
+      "paragraph_id": "S01-P004",
+      "source_id": "S01-P004",
+      "quote": "拉伸强度由 48.2 MPa 提高到 55.6 MPa",
+      "condition": "示意数据；对照为未处理组，数值见 Table S01-P002",
+      "location": "material.json S01-P004 / Table S01-P002",
+      "evidence": "拉伸强度由 48.2 MPa 提高到 55.6 MPa"
+    },
+    {
+      "claim_id": "C2",
+      "text": "图 2 中填充复合曲线在 2 h 后基本走平，推断强度趋于平台。",
+      "kind": "inferred",
+      "paragraph_id": "S01-P005",
+      "source_id": "S01-P005",
+      "quote": "2 h 后曲线基本走平",
+      "condition": "仅示意曲线；材料未报告重复次数与误差线数值",
+      "location": "Fig.2 / material.json S01-P005",
+      "evidence": "2 h 后曲线基本走平"
+    },
+    {
+      "claim_id": "C3",
+      "text": "图注提到的试样截面尺寸无法读取：材料未给该对象像素。",
+      "kind": "not_determinable",
+      "paragraph_id": "S01-P001",
+      "source_id": "S01-P001",
+      "quote": "",
+      "condition": "未报告条件",
+      "location": "Fig.1 图注 / material.json S01-P001"
+    }
+  ],
+  "uncertainties": {
+    "unreported": [
+      {"item": "表 1「退火后」一行的强度与标准差", "where": "Table S01-P002", "why": "原表字面即为 missing，未补零"},
+      {"item": "误差线具体数值", "where": "Fig.2", "why": "材料只给曲线，未报告误差线数值"}
+    ],
+    "unverifiable": [
+      {"item": "试样截面尺寸", "where": "Fig.1 图注", "why": "未给该对象像素，无法读数"}
+    ],
+    "conflicts": [],
+    "human_review": [
+      {"item": "图 2 的 6 个读数均为像素近似值（approx=true）", "where": "Fig.2 readings", "why": "需人工对照原图复核 ±0.5 格误差"}
+    ],
+    "summary": "示意输出：photo 记不适用并写定性描述；plot 读数带 approx 与误差；表 1 逐字保留（含 missing）；未给像素的截面尺寸列为缺口。"
+  },
+  "changelog": [
+    {"step": "prepare", "change": "骨架与表 S01-P002 逐字写入"},
+    {"step": "step1", "change": "图 1 判 photo→not_applicable；图 2 判 plot→2 系列 6 点读数"},
+    {"step": "step2", "change": "写 3 条 claims 与 uncertainties"},
+    {"step": "finalize", "change": "check.py --finalize 机检定稿"}
+  ]
+}

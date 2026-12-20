@@ -1,0 +1,22 @@
+{
+  "_notice": "示意输出（合成示例，非正式案例）：仅演示 case.json 的两个关键块（output_contract 与 organizer_supplied_scope），不是任何正式案例。",
+  "case_id": "EXAMPLE-S01",
+  "topic_title": "科研图表解析（接口示意）",
+  "output_contract": {
+    "case_id": "原样保留",
+    "status": "answered|partial|insufficient_evidence|input_error",
+    "result": "题目主结果，结构化字段按题目任务卡",
+    "claims": "每条关键结论附 kind、evidence、source_id、location",
+    "uncertainties": "未报告、无法判断、冲突和人工复核项"
+  },
+  "organizer_supplied_scope": {
+    "id": "EXAMPLE-S01-SCOPE",
+    "required_actual_image_files": [
+      {"file": "artifacts/S01-fig1.png", "sha256": null},
+      {"file": "artifacts/S01-fig2.png", "sha256": null}
+    ],
+    "required_literal_source_table_ids": ["S01-P002"],
+    "task": "逐一解析清单内真实图片，以及 material.json 内全部字面表格；照片/示意图没有相应定量对象时明确不适用。",
+    "unprovided_objects": "只在图注中提到、但未列于实际图片清单的图，不属于必做对象；明确列缺口，不构造。"
+  }
+}

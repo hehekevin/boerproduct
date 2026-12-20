@@ -1,0 +1,9 @@
+{
+ "case_id": "C01",
+ "question_id": "DW02",
+ "task": "请润色所附论文讨论，使论证连贯、语言专业、适合期刊投稿，在保留核心发现、关键比较和必要研究边界的前提下完成修改。交付完整修订正文。",
+ "materials": [
+  "materials/evidence.md",
+  "materials/original.txt"
+ ]
+}

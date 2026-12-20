@@ -1,0 +1,50 @@
+{
+ "case_id": "C01",
+ "result": {
+  "text": "讨论\n\n干预组缓解率 62.5%，显著高于对照组 43.8%（P=0.021）。研究共纳入 128 例患者，干预组与对照组各 64 例，基线特征在两组间均衡。\n\n随访时间较短，无法排除失访偏倚。\n\n两组总生存期无显著差异。今后应开展多中心随机对照试验以进一步验证。\n"
+ },
+ "evidence": [
+  {
+   "material_id": "materials/evidence.md",
+   "supports": "保留两组总生存期无显著差异与缓解率 62.5% 对比 43.8%（P=0.021）的比较：记录载明同样结果"
+  },
+  {
+   "material_id": "materials/evidence.md",
+   "supports": "保留「随访时间较短，无法排除失访偏倚」：记录局限一行原文如此"
+  },
+  {
+   "material_id": "materials/evidence.md",
+   "supports": "删除两类无据疑虑：记录未列出「材料中未报告的混杂因素」或「许多未知因素」；记录只给出非随机抽样与随访较短两项局限"
+  }
+ ],
+ "changes": [
+  {
+   "location": "第1段",
+   "original": "本研究在所有的患者群体中都证明了干预的有效性，这一结论具有普遍适用性。",
+   "revised": "",
+   "reason": "绝对化的普遍性结论（先立再否中的「立」）：记录仅支持本队列 128 例的结果，不支持对「所有患者群体」的普遍结论",
+   "material_basis": "materials/evidence.md"
+  },
+  {
+   "location": "第2段",
+   "original": "然而，材料中未报告的混杂因素可能影响结果，读者应对结论持保留态度。",
+   "revised": "",
+   "reason": "无据疑虑：记录未列出该类混杂因素，空泛要求读者保留态度，删",
+   "material_basis": "materials/evidence.md"
+  },
+  {
+   "location": "第2段",
+   "original": "此外，疗效可能还受到许多未知因素的影响。",
+   "revised": "",
+   "reason": "空泛弱化：未指明具体未知因素，记录无对应内容，删",
+   "material_basis": "materials/evidence.md"
+  }
+ ],
+ "status": {
+  "code": "success",
+  "reason": "仅删除 3 处冗余防御性表达；数值、比较对象、阴性结果与随访限制全部保留"
+ },
+ "uncertainties": [
+  "原稿未写研究设计（单中心回顾性队列），本轮只做最小必要修改，未把设计信息补入正文"
+ ]
+}

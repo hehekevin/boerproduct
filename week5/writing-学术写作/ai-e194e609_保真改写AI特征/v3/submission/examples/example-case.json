@@ -1,0 +1,17 @@
+{
+ "_notice": "合成示意案例（虚构，非正式答案）。docx 不在包内：selftest.py 会在临时目录重建同结构样例（X01：8 个黄色高亮编号段 E01–E08、1 条批注锁定 E06、1 张表；P02：5 段无锁定，用于多案例选案与 index 定位）。",
+ "case_id": "X01",
+ "material": {
+  "filename": "X01_demo.docx",
+  "path": "materials/X01_demo.docx",
+  "format": "docx"
+ },
+ "output_contract": [
+  "case_id",
+  "result",
+  "evidence",
+  "status",
+  "uncertainties"
+ ],
+ "instruction": "合成示意：读取 Word 正文、表格及原生批注；仅改编号段；逐段交付替换稿（可粘贴、无编号前缀）与保真核对表。"
+}

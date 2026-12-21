@@ -1,0 +1,41 @@
+{
+  "_notice": "默认配置（示意）：被 Word 批注/作者要求、input.json 的 case_specific_instruction、common 公共说明覆盖；language=auto 表示跟随原稿语言。",
+  "version": "3.0",
+  "skill": "faithful-rewrite-ai-style",
+  "language": "auto",
+  "genre": "research_manuscript",
+  "edit_scope": {
+    "only_numbered_targets": true,
+    "unlisted_paragraphs": "read_only_context",
+    "locked_paragraphs": "preserve_verbatim"
+  },
+  "rewrite_policy": {
+    "min_changes_per_target": 1,
+    "keep_original_only_if_clear": true,
+    "paste_ready_no_id_prefix": true,
+    "preserve": [
+      "facts", "numbers", "units", "statistics", "citations", "negation_scope",
+      "hedges", "claim_strength", "research_status", "conditions"
+    ]
+  },
+  "author_requirements": {
+    "priority": "highest",
+    "sources_in_order": [
+      "word_comments",
+      "author_notes_in_docx",
+      "case_specific_instruction",
+      "common/task-instruction.txt",
+      "common/output-requirements.md"
+    ]
+  },
+  "output": {
+    "path": "/app/output/result.json",
+    "outer_fields": ["case_id", "result", "evidence", "status", "uncertainties"]
+  },
+  "budget": {
+    "max_requests": 64,
+    "max_seconds": 900,
+    "wrap_up_requests": 44,
+    "wrap_up_seconds": 650
+  }
+}

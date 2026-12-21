@@ -1,0 +1,193 @@
+{
+ "tool": "faithful-rewrite/docx_probe",
+ "version": "3.0",
+ "case_id": "X01",
+ "case_path": "cases/X01/input.json",
+ "case_id_requested": "X01",
+ "ambiguous": false,
+ "case_candidates": [
+  {
+   "case_id": "X01",
+   "path": "cases/X01/input.json"
+  }
+ ],
+ "docx_path": "materials/X01_demo.docx",
+ "docx_sha256": "7758e705474042bbb99d2e0e139848705940872b5b6c76387351570183df1ba4",
+ "sha256_declared": "",
+ "sha256_match": null,
+ "stats": {
+  "paragraphs": 11,
+  "tables": 1,
+  "targets": 8,
+  "comments": 1,
+  "author_notes": 1,
+  "locked_paragraphs": 1
+ },
+ "target_ids": [
+  "E01",
+  "E02",
+  "E03",
+  "E04",
+  "E05",
+  "E06",
+  "E07",
+  "E08"
+ ],
+ "targets": [
+  {
+   "id": "E01",
+   "para_idx": 2,
+   "text": "【E01】本方案在风电场叶片检测中具有重要意义。拟采用无人机巡检，预计在 2026 年完成 3 个样地的验证。",
+   "chars": 55,
+   "has_yellow": true,
+   "yellow_spans": [
+    "本方案在风电场叶片检测中具有重要意义。拟采用无人机巡检，预计在 2026 年完成 3 个样地的验证。"
+   ],
+   "comment_ids": [],
+   "comments": [],
+   "locked_hint": false,
+   "keep_as_is_hint": false
+  },
+  {
+   "id": "E02",
+   "para_idx": 3,
+   "text": "【E02】已有研究表明，叶片表面的裂纹扩展速率在湿度高于 80% 时显著增大（张伟等，2023），但该结论仅在 2 个样地中得到验证。",
+   "chars": 67,
+   "has_yellow": true,
+   "yellow_spans": [
+    "已有研究表明，叶片表面的裂纹扩展速率在湿度高于 80% 时显著增大（张伟等，2023），但该结论仅在 2 个样地中得到验证。"
+   ],
+   "comment_ids": [],
+   "comments": [],
+   "locked_hint": false,
+   "keep_as_is_hint": false
+  },
+  {
+   "id": "E03",
+   "para_idx": 4,
+   "text": "【E03】值得注意的是，该检测方法可能会受到光照条件的干扰，因此在后续工作中需要进一步优化。",
+   "chars": 46,
+   "has_yellow": true,
+   "yellow_spans": [
+    "值得注意的是，该检测方法可能会受到光照条件的干扰，因此在后续工作中需要进一步优化。"
+   ],
+   "comment_ids": [],
+   "comments": [],
+   "locked_hint": false,
+   "keep_as_is_hint": false
+  },
+  {
+   "id": "E04",
+   "para_idx": 5,
+   "text": "【E04】我们已对 12 台机组进行了为期 6 个月的监测，结果显示裂纹检出率为 84.3%（p < 0.05，95% CI: 78.1%–89.2%）。",
+   "chars": 77,
+   "has_yellow": true,
+   "yellow_spans": [
+    "我们已对 12 台机组进行了为期 6 个月的监测，结果显示裂纹检出率为 84.3%（p < 0.05，95% CI: 78.1%–89.2%）。"
+   ],
+   "comment_ids": [],
+   "comments": [],
+   "locked_hint": false,
+   "keep_as_is_hint": false
+  },
+  {
+   "id": "E05",
+   "para_idx": 6,
+   "text": "【E05】The method was evaluated on two datasets (Smith et al., 2022) and may not generalize to offshore turbines.",
+   "chars": 111,
+   "has_yellow": true,
+   "yellow_spans": [
+    "The method was evaluated on two datasets (Smith et al., 2022) and may not generalize to offshore turbines."
+   ],
+   "comment_ids": [],
+   "comments": [],
+   "locked_hint": false,
+   "keep_as_is_hint": false
+  },
+  {
+   "id": "E06",
+   "para_idx": 7,
+   "text": "【E06】样本按随机分组方式处理，采集频率为 10 Hz。",
+   "chars": 29,
+   "has_yellow": true,
+   "yellow_spans": [
+    "样本按随机分组方式处理，采集频率为 10 Hz。"
+   ],
+   "comment_ids": [
+    "0"
+   ],
+   "comments": [
+    "锁定要求：本段逐字保留，不得修改。"
+   ],
+   "locked_hint": true,
+   "keep_as_is_hint": false
+  },
+  {
+   "id": "E07",
+   "para_idx": 8,
+   "text": "【E07】该结果证明了新算法在所有工况下均优于传统方法，并可为后续研究提供新思路。",
+   "chars": 41,
+   "has_yellow": true,
+   "yellow_spans": [
+    "该结果证明了新算法在所有工况下均优于传统方法，并可为后续研究提供新思路。"
+   ],
+   "comment_ids": [],
+   "comments": [],
+   "locked_hint": false,
+   "keep_as_is_hint": false
+  },
+  {
+   "id": "E08",
+   "para_idx": 9,
+   "text": "【E08】综上所述，本方案可有效提升检测效率，其推广应用前景广阔。",
+   "chars": 33,
+   "has_yellow": true,
+   "yellow_spans": [
+    "综上所述，本方案可有效提升检测效率，其推广应用前景广阔。"
+   ],
+   "comment_ids": [],
+   "comments": [],
+   "locked_hint": false,
+   "keep_as_is_hint": false
+  }
+ ],
+ "comments": [
+  {
+   "id": "0",
+   "author": "编辑",
+   "text": "锁定要求：本段逐字保留，不得修改。",
+   "para_idx": 7
+  }
+ ],
+ "author_notes": [
+  {
+   "para_idx": 1,
+   "text": "编辑要求：仅改写编号段落，其余段落不改；划线要求见批注。",
+   "comments": []
+  }
+ ],
+ "locked_paragraphs": [
+  {
+   "para_idx": 7,
+   "text": "【E06】样本按随机分组方式处理，采集频率为 10 Hz。"
+  }
+ ],
+ "tables": [
+  {
+   "table_idx": 0,
+   "rows": [
+    [
+     "指标",
+     "目标值"
+    ],
+    [
+     "检出率",
+     "84.3%"
+    ]
+   ],
+   "n_rows": 2
+  }
+ ],
+ "notes": [],
+ "_notice": "合成示意：docx_probe 在 X01_demo.docx 上的真实输出（略去 paragraphs_outline）；路径已写成案例目录内的相对形态。"
+}

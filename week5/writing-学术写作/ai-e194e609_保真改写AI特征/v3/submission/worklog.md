@@ -31,12 +31,24 @@
 6. 新增 `config.json`：默认语言/体裁/锁定范围/作者要求优先级/预算，被批注与输入文件覆盖。
 7. 文档补执行模型与随机设置记录位、运行时输入 sha256 回写说明（RUN_RECORD §1/§3.1、SKILL Step 0/3/5）。
 
+## v3 实现清单
+- scripts/docx_probe.py（v3.0）：新增 `--case-id`、`resolve_case`（候选/`ambiguous`/`notes`）、`_hint_case_id`（env → cwd → 显式路径）；`find_docx` 只接受 sha256 或同名匹配；骨架 `changelog` 写 `case_path` 与 `docx_sha256` 前 16 位。
+- scripts/fidelity_check.py（v3.0）：新增 `ID_PREFIX_RE`/`strip_id_prefix`（去 `【E0X】`/`E0X ` 前缀后再比对），带前缀记 review `id_prefix_in_rewrite`；缺省 `--case` 时以 `index.case_path` 定位案例。
+- scripts/selftest.py（v3）：运行时合成两个 .docx（X01 八段+批注锁定+表格；P02 五段无锁定，同处多案例根目录），36 项：P0–P5、N0、N01–N18、PX1–PX2、S1–S5、E1–E4。
+- SKILL.md（90 行，precheck 口径）：激励翻转为「先保锚点再动手改」、明确 `rewrite` 只写可粘贴正文、Step 0 必带 `--case-id`、新增带数字/引文/对冲的合成示范、Step 4 默认由 index 定位案例。
+- config.json：默认语言/体裁/锁定范围/作者要求优先级/预算（`language=auto`、`only_numbered_targets=true`、`locked_paragraphs=preserve_verbatim`）。
+- examples/：用 v3 脚本链重新生成 example-case/example-index/example-result（rewrite 无编号前缀、validator 3.0、check pass 8/8）。
+- SUBMISSION.md / RUN_RECORD.md / README.md / references/rules.md（§8–§10）：同步 v3 改动、执行模型与随机设置记录位、运行时输入 sha256 回写说明、版本表补 v2=69.6667 与 v3。
+
 ## v3 本地实测
 - selftest.py：SUMMARY: 36 PASS / 0 FAIL（P0–P5 6 + N0 1 + N01–N18 18 + PX1–PX2 2 + S1–S5 5 + E1–E4 4）。
 - 合成样例真实产物已重生成（无前缀）：probe stats paragraphs=11, tables=1, targets=8, comments=1, author_notes=1, locked_paragraphs=1；check verdict=pass targets=8 pass=8 review=0 fail=0；validator.version=3.0。
 - 示例校验：`--result examples/example-result.json --case examples/example-case.json --index examples/example-index.json` → pass 8/8。
-- 异构真实样式 .docx（boerai/dafeiyu/w5-toolkit/sample.docx：5 段、E01–E03、1 段黄色高亮）探测复测正常。
-- py_compile 通过；pre_submit_check 通过（提交前补跑并记录）。
+- 异构真实样式 .docx（boerai/dafeiyu/w5-toolkit/sample.docx：5 段、E01–E03、1 段黄色高亮）探测复测正常（paragraphs=5, targets=3）。
+- py_compile 通过；`trace.jsonl` 由 w5redo/gen_trace.py 生成，`trace validate` 报 `valid: true`、usable_events 全部可用。
+- pre_submit_check：ok=true、errors=[]、14 文件、3 脚本、skill_lines=90；仅归档前 GITHUB_URL 第二行提示（归档 push 后正常）。
+- 归档 boerproduct/week5/writing-学术写作/ai-e194e609_保真改写AI特征/v3/（submission 14 文件 + challenge.json + trace.jsonl），commit `e73e6cc`，push 成功，Unicode 链接未登录 curl tree=200、raw SKILL.md=200。
+- dry-run：status=dry_run，14 artifacts（outputs/…），trace_steps 与 trace.jsonl 事件数一致，zip 无 `__pycache__`/`.pyc`/二进制。
 
 ## 待办
 - 待用户确认后提交一次（预计 used 5/5，该题剩 0；合计 93→92）。这是该题最后一次机会，目标超过 v1 的 71.3333。

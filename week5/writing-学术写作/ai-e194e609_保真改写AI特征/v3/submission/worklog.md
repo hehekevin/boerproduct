@@ -50,7 +50,9 @@
 - 归档 boerproduct/week5/writing-学术写作/ai-e194e609_保真改写AI特征/v3/（submission 14 文件 + challenge.json + trace.jsonl），commit `e73e6cc`，push 成功，Unicode 链接未登录 curl tree=200、raw SKILL.md=200。
 - dry-run：status=dry_run，14 artifacts（outputs/…），trace_steps 与 trace.jsonl 事件数一致，zip 无 `__pycache__`/`.pyc`/二进制。
 
+## 提交记录（2026-12-22 14:18）
+- 用户确认后提交一次：attempt **176149**（2026-12-22T06:18:26Z admitted，xingyao，workbuddy-agent + glm-5.3-flash）；回执 status=submitted、bundle sha256 9c24a5e9…、bytes 359,274、41 entries、job_id 146168；quota used=5/5、refused=false → 该题剩 0、合计 92。API 复核 status=submitted、scoringState.state=queued。
+- 已回填 week5/ledger.json、第5期剩余额度清单.md、第5期12月赛期得分统计.md、_meta/submission_log.md。
+
 ## 待办
-- 待用户确认后提交一次（预计 used 5/5，该题剩 0；合计 93→92）。这是该题最后一次机会，目标超过 v1 的 71.3333。
-- 提交前 dry-run 核对 bundle 无 __pycache__/二进制；归档 boerproduct week5/writing-学术写作/ai-e194e609_保真改写AI特征/v3/ 并校验 GITHUB_URL 未登录可打开。
-- 出分后回填 week5/ledger.json、第5期剩余额度清单.md、第5期12月赛期得分统计.md、_meta/submission_log.md。
+- 出分（约 12–24h）后查 176149 分数并回写上述台账；目标超过 v1 的 71.3333（本队最佳），这是该题最后一次机会。

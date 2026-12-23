@@ -1,0 +1,38 @@
+{
+ "case_id": "example-01",
+ "object_to_asset": {
+  "sample_tube": "sample_tube.svg"
+ },
+ "asset_files": {
+  "sample_tube": {
+   "ref": "sample_tube.svg",
+   "stem": "sample_tube",
+   "used_in": [
+    "series_a"
+   ],
+   "available": true
+  }
+ },
+ "reuse_rule": "新增/替换图稿：对象 id/class/data-object/文本标签匹配 object_to_asset 的键，以对应素材 SVG 替代占位并按占位包围盒等比缩放，外层 id 与文字保留；样式取自 style_config。",
+ "assets_used": [
+  {
+   "object": "sample_tube",
+   "asset": "sample_tube.svg",
+   "asset_file": "sample_tube",
+   "matched": true,
+   "matched_by": "sample_tube",
+   "element_tag": "g",
+   "element_id": "node-tube",
+   "removed_ids": [],
+   "removed_elements": 1,
+   "bbox": [
+    0.0,
+    0.0,
+    40.0,
+    100.0
+   ],
+   "transform": "translate(1.200,3.000) scale(0.94000)",
+   "figure_id": "series_a"
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "case_id": "example-01",
+ "task": "合成示意案例：两张系列图统一风格 + 1 个素材替换 + 1 条术语替换",
+ "output_contract": [
+  "case_id",
+  "status",
+  "style_config",
+  "unified_figures",
+  "asset_mapping",
+  "compliance_checks",
+  "exceptions"
+ ],
+ "figures": [
+  "series/series_a.svg",
+  "series/series_b.svg"
+ ]
+}

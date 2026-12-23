@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="320" viewBox="0 0 480 320" font-family="Georgia">
+  <rect x="0" y="0" width="480" height="320" fill="#ffffff"/>
+  <text x="240" y="28" font-size="15" text-anchor="middle" fill="#000000">示意 图 B 结果</text>
+  <circle cx="140" cy="150" r="36" fill="#8b0000" stroke="#000000" stroke-width="2"/>
+  <rect x="260" y="110" width="150" height="80" fill="#e5e5e5" stroke="#1f2937" stroke-width="2"/>
+  <text x="300" y="230" font-size="12" text-anchor="middle" fill="#111111">反应时间 6 h，读数 0.85</text>
+</svg>

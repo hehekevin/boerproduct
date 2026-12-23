@@ -1,0 +1,1122 @@
+{
+ "case_id": "example-01",
+ "status": "success",
+ "result": {
+  "case_id": "example-01",
+  "status": "success",
+  "figure_count": 2,
+  "unified_figures": [
+   {
+    "figure_id": "series_a",
+    "source": "series/series_a.svg",
+    "svg": "/app/output/series_a.svg",
+    "png": "/app/output/series_a.png",
+    "width": 480,
+    "height": 320,
+    "node_count_before": 8,
+    "node_count_after": 10,
+    "conserved": true,
+    "changes": {
+     "colors_mapped": 6,
+     "fonts_changed": 1,
+     "sizes_mapped": 3,
+     "strokes_mapped": 2,
+     "css_blocks": 0,
+     "terms_replaced": 2
+    },
+    "asset_substitutions": [
+     {
+      "object": "sample_tube",
+      "asset": "sample_tube.svg",
+      "asset_file": "sample_tube",
+      "matched": true,
+      "matched_by": "sample_tube",
+      "element_tag": "g",
+      "element_id": "node-tube",
+      "removed_ids": [],
+      "removed_elements": 1,
+      "bbox": [
+       0.0,
+       0.0,
+       40.0,
+       100.0
+      ],
+      "transform": "translate(1.200,3.000) scale(0.94000)",
+      "figure_id": "series_a"
+     }
+    ],
+    "terms_by_pair": {
+     "未标注管": 1,
+     "反应时间": 1
+    },
+    "png_preview": {
+     "width": 480,
+     "height": 320,
+     "bytes": 1760,
+     "nonbg_ratio": 0.0271,
+     "nonascii_glyphs_rendered_as_blocks": 12
+    },
+    "errors": []
+   },
+   {
+    "figure_id": "series_b",
+    "source": "series/series_b.svg",
+    "svg": "/app/output/series_b.svg",
+    "png": "/app/output/series_b.png",
+    "width": 480,
+    "height": 320,
+    "node_count_before": 6,
+    "node_count_after": 6,
+    "conserved": true,
+    "changes": {
+     "colors_mapped": 5,
+     "fonts_changed": 1,
+     "sizes_mapped": 2,
+     "strokes_mapped": 2,
+     "css_blocks": 0,
+     "terms_replaced": 1
+    },
+    "asset_substitutions": [],
+    "terms_by_pair": {
+     "反应时间": 1
+    },
+    "png_preview": {
+     "width": 480,
+     "height": 320,
+     "bytes": 2692,
+     "nonbg_ratio": 0.1242,
+     "nonascii_glyphs_rendered_as_blocks": 12
+    },
+    "errors": []
+   }
+  ],
+  "style_config": {
+   "_meta": {
+    "notice": "由 style_engine build 生成：case 的 style.json/规则 + 默认配置合并；可直接复用于新增或替换图稿",
+    "version": "2.0",
+    "built_at": "2026-12-22T09:39:03Z",
+    "source_style_json": "/input/series/style.json",
+    "source_defaults": "submission/config.json",
+    "notes": []
+   },
+   "case_id": "example-01",
+   "palette": {
+    "primary": "#1f4e79",
+    "accent": "#e07b39",
+    "text": "#1f2937",
+    "background": "#ffffff",
+    "grid": "#d9dee6"
+   },
+   "palette_order": [
+    "#1f4e79",
+    "#e07b39",
+    "#1f2937",
+    "#ffffff",
+    "#d9dee6"
+   ],
+   "fonts": {
+    "family": "Arial, Helvetica, sans-serif",
+    "roles": {
+     "title": 16.0,
+     "subtitle": 13.0,
+     "label": 11.0,
+     "axis": 10.0,
+     "legend": 10.0,
+     "tick": 9.0,
+     "caption": 9.0
+    },
+    "allowed_sizes": [
+     9.0,
+     10.0,
+     11.0,
+     13.0,
+     16.0
+    ],
+    "size_map_from_originals": {
+     "12.0": 11.0,
+     "15.0": 16.0,
+     "17.0": 16.0
+    }
+   },
+   "strokes": {
+    "roles": {
+     "thin": 0.75,
+     "regular": 1.5,
+     "bold": 2.5
+    },
+    "allowed": [
+     0.75,
+     1.5,
+     2.5
+    ],
+    "width_map_from_originals": {
+     "1.2": 1.5,
+     "2.0": 1.5
+    },
+    "linecap": "round",
+    "linejoin": "round"
+   },
+   "canvas": {
+    "background": "#ffffff"
+   },
+   "icons": {},
+   "object_styles": {},
+   "rules_text": [
+    "Arial, Helvetica, sans-serif"
+   ],
+   "preview": {
+    "enabled": true,
+    "scale": 1.0,
+    "antialias": 2,
+    "max_dim": 1200,
+    "background": "#ffffff"
+   },
+   "budget": {
+    "max_requests": 44,
+    "max_seconds": 650
+   },
+   "apply_policy": {
+    "color_mapping": "nearest-in-Lab with unique-first assignment; near-white -> background",
+    "font_family": "single canonical family on root and every explicit font-family",
+    "font_size": "snap each distinct original size to nearest allowed role size (global)",
+    "stroke_width": "snap each distinct original width to nearest allowed width (global)",
+    "scientific_content": "ids, text content, element counts and layout orientation preserved; only visual attributes changed",
+    "assets": "replace matched placeholders with provided asset SVG scaled to the placeholder box; keep outer id and labels",
+    "terms": "replace terms inside text/tspan per terms.csv; numbers/units untouched"
+   }
+  },
+  "asset_mapping": {
+   "object_to_asset": {
+    "sample_tube": "sample_tube.svg"
+   },
+   "asset_files": {
+    "sample_tube": {
+     "ref": "sample_tube.svg",
+     "stem": "sample_tube",
+     "used_in": [
+      "series_a"
+     ],
+     "available": true
+    }
+   },
+   "expected_missing": [],
+   "reuse_rule": "新增/替换图稿：对象 id/class/data-object/文本标签匹配 object_to_asset 的键，以对应素材 SVG 替代占位并按占位包围盒等比缩放，外层 id 与文字保留；样式取自 style_config。"
+  },
+  "assets_used": [
+   {
+    "object": "sample_tube",
+    "asset": "sample_tube.svg",
+    "asset_file": "sample_tube",
+    "matched": true,
+    "matched_by": "sample_tube",
+    "element_tag": "g",
+    "element_id": "node-tube",
+    "removed_ids": [],
+    "removed_elements": 1,
+    "bbox": [
+     0.0,
+     0.0,
+     40.0,
+     100.0
+    ],
+    "transform": "translate(1.200,3.000) scale(0.94000)",
+    "figure_id": "series_a"
+   }
+  ],
+  "terms_applied": [
+   {
+    "old": "未标注管",
+    "new": "样品管",
+    "count": 1,
+    "figure_id": "series_a"
+   },
+   {
+    "old": "反应时间",
+    "new": "孵育时间",
+    "count": 1,
+    "figure_id": "series_a"
+   },
+   {
+    "old": "反应时间",
+    "new": "孵育时间",
+    "count": 1,
+    "figure_id": "series_b"
+   }
+  ],
+  "terms_glossary": [],
+  "compliance_checks": {
+   "verdict": "PASS",
+   "summary": {
+    "conservation_all_ok": true,
+    "palette_uniform": true,
+    "font_uniform": true,
+    "size_uniform": true,
+    "stroke_uniform": true,
+    "png_all_valid": true,
+    "distinct_colors_before": 9,
+    "distinct_colors_after": 5,
+    "distinct_fonts_after": 1,
+    "distinct_sizes_after": 2,
+    "distinct_widths_after": 1,
+    "figures_with_assets": 1,
+    "terms_replaced_total": 3
+   },
+   "cross_figure": {
+    "palette": {
+     "size": 5,
+     "values": [
+      "#1f2937",
+      "#1f4e79",
+      "#d9dee6",
+      "#e07b39",
+      "#ffffff"
+     ],
+     "leaked_union": []
+    },
+    "fonts": {
+     "canonical": "Arial, Helvetica, sans-serif",
+     "after_union": [
+      "Arial, Helvetica, sans-serif"
+     ],
+     "unified": true
+    },
+    "sizes": {
+     "allowed": [
+      9.0,
+      10.0,
+      11.0,
+      13.0,
+      16.0
+     ],
+     "after_union": [
+      11.0,
+      16.0
+     ],
+     "within_scale": true
+    },
+    "stroke_widths": {
+     "allowed": [
+      0.75,
+      1.5,
+      2.5
+     ],
+     "after_union": [
+      1.5
+     ],
+     "within_scale": true
+    },
+    "colors_before_union": [
+     "#000000",
+     "#111111",
+     "#1f2937",
+     "#222222",
+     "#333333",
+     "#8b0000",
+     "#c6dbef",
+     "#e5e5e5",
+     "#ffffff"
+    ],
+    "distinct_colors_before": 9,
+    "distinct_colors_after": 5
+   },
+   "per_figure": [
+    {
+     "figure_id": "series_a",
+     "svg": "/app/output/series_a.svg",
+     "png": {
+      "valid": true,
+      "width": 480,
+      "height": 320,
+      "bytes": 1760
+     },
+     "ok": true,
+     "issues": [],
+     "colors": {
+      "before_distinct": 6,
+      "after_distinct": 4,
+      "after_values": [
+       "#1f2937",
+       "#1f4e79",
+       "#d9dee6",
+       "#ffffff"
+      ],
+      "leaked": []
+     },
+     "fonts": {
+      "before": [
+       "Times New Roman"
+      ],
+      "after": [
+       "Arial, Helvetica, sans-serif"
+      ],
+      "leaked": []
+     },
+     "sizes": {
+      "before": [
+       12.0,
+       17.0
+      ],
+      "after": [
+       11.0,
+       16.0
+      ],
+      "leaked": []
+     },
+     "stroke_widths": {
+      "before": [
+       1.2
+      ],
+      "after": [
+       1.5
+      ],
+      "leaked": []
+     },
+     "conservation": {
+      "ids_before": 1,
+      "ids_after": 1,
+      "ids_ok": true,
+      "texts_before": 3,
+      "texts_after": 3,
+      "texts_ok": true,
+      "elements_before": 8,
+      "elements_after": 10,
+      "elements_ok": true,
+      "mode": "asset_substitution",
+      "viewbox_before": "0 0 480 320",
+      "viewbox_after": "0 0 480 320"
+     }
+    },
+    {
+     "figure_id": "series_b",
+     "svg": "/app/output/series_b.svg",
+     "png": {
+      "valid": true,
+      "width": 480,
+      "height": 320,
+      "bytes": 2692
+     },
+     "ok": true,
+     "issues": [],
+     "colors": {
+      "before_distinct": 6,
+      "after_distinct": 4,
+      "after_values": [
+       "#1f2937",
+       "#d9dee6",
+       "#e07b39",
+       "#ffffff"
+      ],
+      "leaked": []
+     },
+     "fonts": {
+      "before": [
+       "Georgia"
+      ],
+      "after": [
+       "Arial, Helvetica, sans-serif"
+      ],
+      "leaked": []
+     },
+     "sizes": {
+      "before": [
+       12.0,
+       15.0
+      ],
+      "after": [
+       11.0,
+       16.0
+      ],
+      "leaked": []
+     },
+     "stroke_widths": {
+      "before": [
+       2.0
+      ],
+      "after": [
+       1.5
+      ],
+      "leaked": []
+     },
+     "conservation": {
+      "ids_before": 0,
+      "ids_after": 0,
+      "ids_ok": true,
+      "texts_before": 2,
+      "texts_after": 2,
+      "texts_ok": true,
+      "elements_before": 6,
+      "elements_after": 6,
+      "elements_ok": true,
+      "mode": "strict",
+      "viewbox_before": "0 0 480 320",
+      "viewbox_after": "0 0 480 320"
+     }
+    }
+   ],
+   "assets": {
+    "mapped": 1,
+    "used": 1,
+    "usage": [
+     {
+      "object": "sample_tube",
+      "asset": "sample_tube.svg",
+      "asset_file": "sample_tube",
+      "matched": true,
+      "matched_by": "sample_tube",
+      "element_tag": "g",
+      "element_id": "node-tube",
+      "removed_ids": [],
+      "removed_elements": 1,
+      "bbox": [
+       0.0,
+       0.0,
+       40.0,
+       100.0
+      ],
+      "transform": "translate(1.200,3.000) scale(0.94000)",
+      "figure_id": "series_a"
+     }
+    ],
+    "expected_missing": []
+   },
+   "terms": {
+    "mode": "replace",
+    "pairs": 2,
+    "applied": [
+     {
+      "old": "未标注管",
+      "new": "样品管",
+      "count": 1,
+      "figure_id": "series_a"
+     },
+     {
+      "old": "反应时间",
+      "new": "孵育时间",
+      "count": 1,
+      "figure_id": "series_a"
+     },
+     {
+      "old": "反应时间",
+      "new": "孵育时间",
+      "count": 1,
+      "figure_id": "series_b"
+     }
+    ],
+    "replaced_total": 3,
+    "not_found_in_figures": []
+   },
+   "warnings": [],
+   "checks": [
+    "ids/text/elements conservation checked against each original SVG",
+    "after-colors subset of style_config palette (5 colors)",
+    "single font family: Arial, Helvetica, sans-serif",
+    "font sizes within scale: [9.0, 10.0, 11.0, 13.0, 16.0]",
+    "stroke widths within scale: [0.75, 1.5, 2.5]",
+    "PNG previews parsed and non-blank",
+    "assets applied: 1",
+    "terms replacements: 3"
+   ]
+  },
+  "exceptions": [],
+  "deliverables": {
+   "result": "/app/output/result.json",
+   "style_config": "/app/output/style_config.json",
+   "figures": [
+    "/app/output/series_a.svg",
+    "/app/output/series_b.svg"
+   ],
+   "previews": [
+    "/app/output/series_a.png",
+    "/app/output/series_b.png"
+   ],
+   "asset_mapping": "/app/output/asset_mapping.json",
+   "check_report": "/app/work/style_check.json"
+  },
+  "summary": {
+   "conservation_all_ok": true,
+   "palette_uniform": true,
+   "font_uniform": true,
+   "size_uniform": true,
+   "stroke_uniform": true,
+   "png_all_valid": true,
+   "distinct_colors_before": 9,
+   "distinct_colors_after": 5,
+   "distinct_fonts_after": 1,
+   "distinct_sizes_after": 2,
+   "distinct_widths_after": 1,
+   "figures_with_assets": 1,
+   "terms_replaced_total": 3
+  },
+  "run_status": {
+   "state": "success",
+   "verdict": "PASS",
+   "finished_at": "2026-12-22T09:39:04Z",
+   "engine_version": "2.0"
+  },
+  "notes": []
+ },
+ "evidence": [
+  {
+   "figure_id": "series_a",
+   "source": "series/series_a.svg",
+   "source_sha256": "40efc48dbd3ee2fbf07da832608720e24b360e1bac4141d654fb18cd77d0c4a1",
+   "svg": "/app/output/series_a.svg",
+   "svg_sha256": "ca6b9d584ed8b2518a9b108ae61786f24ef4c2fd5fe4a60aa4b706415d289ca3",
+   "png": "/app/output/series_a.png",
+   "png_sha256": "59fcd3deb20e1216d25e22394af0236b2307b163a21d7228db5dd62808fdd550",
+   "preview": {
+    "width": 480,
+    "height": 320,
+    "bytes": 1760,
+    "nonbg_ratio": 0.0271
+   },
+   "conserved": {
+    "ids": true,
+    "texts": true,
+    "elements": null,
+    "strict": false
+   },
+   "changes": {
+    "colors_mapped": 6,
+    "fonts_changed": 1,
+    "sizes_mapped": 3,
+    "strokes_mapped": 2,
+    "css_blocks": 0,
+    "terms_replaced": 2
+   }
+  },
+  {
+   "figure_id": "series_b",
+   "source": "series/series_b.svg",
+   "source_sha256": "5152d4cacb8ee22858a970c95a25f9f9ba1c63119c807d60207e6f67d8ee83a1",
+   "svg": "/app/output/series_b.svg",
+   "svg_sha256": "b98189d7a23a2a1638c24ba1020ea69cf76a73034d00e5fa3a8b56b2b3a48031",
+   "png": "/app/output/series_b.png",
+   "png_sha256": "891befef46e6220a7c41dad7bfbb61b49ae6a3f53a626826d3229fb449fc2e41",
+   "preview": {
+    "width": 480,
+    "height": 320,
+    "bytes": 2692,
+    "nonbg_ratio": 0.1242
+   },
+   "conserved": {
+    "ids": true,
+    "texts": true,
+    "elements": true,
+    "strict": true
+   },
+   "changes": {
+    "colors_mapped": 5,
+    "fonts_changed": 1,
+    "sizes_mapped": 2,
+    "strokes_mapped": 2,
+    "css_blocks": 0,
+    "terms_replaced": 1
+   }
+  }
+ ],
+ "uncertainties": [
+  {
+   "preview_renderer": "非 ASCII 字形（如中文）在 PNG 预览中以实心块示意，精确文字以可编辑 SVG 为准",
+   "nonascii_glyphs": 24
+  }
+ ],
+ "changelog": [
+  {
+   "step": "probe",
+   "note": "case_probe 2.0: input=/input figures=2 assets=1 terms=True",
+   "at": "2026-12-22T09:39:03Z"
+  },
+  {
+   "step": "build",
+   "note": "style_config: palette=5 family=Arial, Helvetica, sans-serif sizes=[9.0, 10.0, 11.0, 13.0, 16.0] widths=[0.75, 1.5, 2.5]",
+   "at": "2026-12-22T09:39:04Z"
+  },
+  {
+   "step": "apply",
+   "note": "figures=2 svg+png written to /app/output",
+   "at": "2026-12-22T09:39:03Z"
+  },
+  {
+   "step": "check",
+   "note": "verdict=PASS figures=2",
+   "at": "2026-12-22T09:39:04Z"
+  },
+  {
+   "step": "result",
+   "note": "status=success contract_fields=['case_id', 'status', 'style_config', 'unified_figures', 'asset_mapping', 'compliance_checks', 'exceptions', 'result', 'evidence', 'uncertainties']",
+   "at": "2026-12-22T09:39:04Z"
+  }
+ ],
+ "style_config": {
+  "_meta": {
+   "notice": "由 style_engine build 生成：case 的 style.json/规则 + 默认配置合并；可直接复用于新增或替换图稿",
+   "version": "2.0",
+   "built_at": "2026-12-22T09:39:03Z",
+   "source_style_json": "/input/series/style.json",
+   "source_defaults": "submission/config.json",
+   "notes": []
+  },
+  "case_id": "example-01",
+  "palette": {
+   "primary": "#1f4e79",
+   "accent": "#e07b39",
+   "text": "#1f2937",
+   "background": "#ffffff",
+   "grid": "#d9dee6"
+  },
+  "palette_order": [
+   "#1f4e79",
+   "#e07b39",
+   "#1f2937",
+   "#ffffff",
+   "#d9dee6"
+  ],
+  "fonts": {
+   "family": "Arial, Helvetica, sans-serif",
+   "roles": {
+    "title": 16.0,
+    "subtitle": 13.0,
+    "label": 11.0,
+    "axis": 10.0,
+    "legend": 10.0,
+    "tick": 9.0,
+    "caption": 9.0
+   },
+   "allowed_sizes": [
+    9.0,
+    10.0,
+    11.0,
+    13.0,
+    16.0
+   ],
+   "size_map_from_originals": {
+    "12.0": 11.0,
+    "15.0": 16.0,
+    "17.0": 16.0
+   }
+  },
+  "strokes": {
+   "roles": {
+    "thin": 0.75,
+    "regular": 1.5,
+    "bold": 2.5
+   },
+   "allowed": [
+    0.75,
+    1.5,
+    2.5
+   ],
+   "width_map_from_originals": {
+    "1.2": 1.5,
+    "2.0": 1.5
+   },
+   "linecap": "round",
+   "linejoin": "round"
+  },
+  "canvas": {
+   "background": "#ffffff"
+  },
+  "icons": {},
+  "object_styles": {},
+  "rules_text": [
+   "Arial, Helvetica, sans-serif"
+  ],
+  "preview": {
+   "enabled": true,
+   "scale": 1.0,
+   "antialias": 2,
+   "max_dim": 1200,
+   "background": "#ffffff"
+  },
+  "budget": {
+   "max_requests": 44,
+   "max_seconds": 650
+  },
+  "apply_policy": {
+   "color_mapping": "nearest-in-Lab with unique-first assignment; near-white -> background",
+   "font_family": "single canonical family on root and every explicit font-family",
+   "font_size": "snap each distinct original size to nearest allowed role size (global)",
+   "stroke_width": "snap each distinct original width to nearest allowed width (global)",
+   "scientific_content": "ids, text content, element counts and layout orientation preserved; only visual attributes changed",
+   "assets": "replace matched placeholders with provided asset SVG scaled to the placeholder box; keep outer id and labels",
+   "terms": "replace terms inside text/tspan per terms.csv; numbers/units untouched"
+  }
+ },
+ "unified_figures": [
+  {
+   "figure_id": "series_a",
+   "source": "series/series_a.svg",
+   "svg": "/app/output/series_a.svg",
+   "png": "/app/output/series_a.png",
+   "width": 480,
+   "height": 320,
+   "node_count_before": 8,
+   "node_count_after": 10,
+   "conserved": true,
+   "changes": {
+    "colors_mapped": 6,
+    "fonts_changed": 1,
+    "sizes_mapped": 3,
+    "strokes_mapped": 2,
+    "css_blocks": 0,
+    "terms_replaced": 2
+   },
+   "asset_substitutions": [
+    {
+     "object": "sample_tube",
+     "asset": "sample_tube.svg",
+     "asset_file": "sample_tube",
+     "matched": true,
+     "matched_by": "sample_tube",
+     "element_tag": "g",
+     "element_id": "node-tube",
+     "removed_ids": [],
+     "removed_elements": 1,
+     "bbox": [
+      0.0,
+      0.0,
+      40.0,
+      100.0
+     ],
+     "transform": "translate(1.200,3.000) scale(0.94000)",
+     "figure_id": "series_a"
+    }
+   ],
+   "terms_by_pair": {
+    "未标注管": 1,
+    "反应时间": 1
+   },
+   "png_preview": {
+    "width": 480,
+    "height": 320,
+    "bytes": 1760,
+    "nonbg_ratio": 0.0271,
+    "nonascii_glyphs_rendered_as_blocks": 12
+   },
+   "errors": []
+  },
+  {
+   "figure_id": "series_b",
+   "source": "series/series_b.svg",
+   "svg": "/app/output/series_b.svg",
+   "png": "/app/output/series_b.png",
+   "width": 480,
+   "height": 320,
+   "node_count_before": 6,
+   "node_count_after": 6,
+   "conserved": true,
+   "changes": {
+    "colors_mapped": 5,
+    "fonts_changed": 1,
+    "sizes_mapped": 2,
+    "strokes_mapped": 2,
+    "css_blocks": 0,
+    "terms_replaced": 1
+   },
+   "asset_substitutions": [],
+   "terms_by_pair": {
+    "反应时间": 1
+   },
+   "png_preview": {
+    "width": 480,
+    "height": 320,
+    "bytes": 2692,
+    "nonbg_ratio": 0.1242,
+    "nonascii_glyphs_rendered_as_blocks": 12
+   },
+   "errors": []
+  }
+ ],
+ "asset_mapping": {
+  "object_to_asset": {
+   "sample_tube": "sample_tube.svg"
+  },
+  "asset_files": {
+   "sample_tube": {
+    "ref": "sample_tube.svg",
+    "stem": "sample_tube",
+    "used_in": [
+     "series_a"
+    ],
+    "available": true
+   }
+  },
+  "expected_missing": [],
+  "reuse_rule": "新增/替换图稿：对象 id/class/data-object/文本标签匹配 object_to_asset 的键，以对应素材 SVG 替代占位并按占位包围盒等比缩放，外层 id 与文字保留；样式取自 style_config。"
+ },
+ "compliance_checks": {
+  "verdict": "PASS",
+  "summary": {
+   "conservation_all_ok": true,
+   "palette_uniform": true,
+   "font_uniform": true,
+   "size_uniform": true,
+   "stroke_uniform": true,
+   "png_all_valid": true,
+   "distinct_colors_before": 9,
+   "distinct_colors_after": 5,
+   "distinct_fonts_after": 1,
+   "distinct_sizes_after": 2,
+   "distinct_widths_after": 1,
+   "figures_with_assets": 1,
+   "terms_replaced_total": 3
+  },
+  "cross_figure": {
+   "palette": {
+    "size": 5,
+    "values": [
+     "#1f2937",
+     "#1f4e79",
+     "#d9dee6",
+     "#e07b39",
+     "#ffffff"
+    ],
+    "leaked_union": []
+   },
+   "fonts": {
+    "canonical": "Arial, Helvetica, sans-serif",
+    "after_union": [
+     "Arial, Helvetica, sans-serif"
+    ],
+    "unified": true
+   },
+   "sizes": {
+    "allowed": [
+     9.0,
+     10.0,
+     11.0,
+     13.0,
+     16.0
+    ],
+    "after_union": [
+     11.0,
+     16.0
+    ],
+    "within_scale": true
+   },
+   "stroke_widths": {
+    "allowed": [
+     0.75,
+     1.5,
+     2.5
+    ],
+    "after_union": [
+     1.5
+    ],
+    "within_scale": true
+   },
+   "colors_before_union": [
+    "#000000",
+    "#111111",
+    "#1f2937",
+    "#222222",
+    "#333333",
+    "#8b0000",
+    "#c6dbef",
+    "#e5e5e5",
+    "#ffffff"
+   ],
+   "distinct_colors_before": 9,
+   "distinct_colors_after": 5
+  },
+  "per_figure": [
+   {
+    "figure_id": "series_a",
+    "svg": "/app/output/series_a.svg",
+    "png": {
+     "valid": true,
+     "width": 480,
+     "height": 320,
+     "bytes": 1760
+    },
+    "ok": true,
+    "issues": [],
+    "colors": {
+     "before_distinct": 6,
+     "after_distinct": 4,
+     "after_values": [
+      "#1f2937",
+      "#1f4e79",
+      "#d9dee6",
+      "#ffffff"
+     ],
+     "leaked": []
+    },
+    "fonts": {
+     "before": [
+      "Times New Roman"
+     ],
+     "after": [
+      "Arial, Helvetica, sans-serif"
+     ],
+     "leaked": []
+    },
+    "sizes": {
+     "before": [
+      12.0,
+      17.0
+     ],
+     "after": [
+      11.0,
+      16.0
+     ],
+     "leaked": []
+    },
+    "stroke_widths": {
+     "before": [
+      1.2
+     ],
+     "after": [
+      1.5
+     ],
+     "leaked": []
+    },
+    "conservation": {
+     "ids_before": 1,
+     "ids_after": 1,
+     "ids_ok": true,
+     "texts_before": 3,
+     "texts_after": 3,
+     "texts_ok": true,
+     "elements_before": 8,
+     "elements_after": 10,
+     "elements_ok": true,
+     "mode": "asset_substitution",
+     "viewbox_before": "0 0 480 320",
+     "viewbox_after": "0 0 480 320"
+    }
+   },
+   {
+    "figure_id": "series_b",
+    "svg": "/app/output/series_b.svg",
+    "png": {
+     "valid": true,
+     "width": 480,
+     "height": 320,
+     "bytes": 2692
+    },
+    "ok": true,
+    "issues": [],
+    "colors": {
+     "before_distinct": 6,
+     "after_distinct": 4,
+     "after_values": [
+      "#1f2937",
+      "#d9dee6",
+      "#e07b39",
+      "#ffffff"
+     ],
+     "leaked": []
+    },
+    "fonts": {
+     "before": [
+      "Georgia"
+     ],
+     "after": [
+      "Arial, Helvetica, sans-serif"
+     ],
+     "leaked": []
+    },
+    "sizes": {
+     "before": [
+      12.0,
+      15.0
+     ],
+     "after": [
+      11.0,
+      16.0
+     ],
+     "leaked": []
+    },
+    "stroke_widths": {
+     "before": [
+      2.0
+     ],
+     "after": [
+      1.5
+     ],
+     "leaked": []
+    },
+    "conservation": {
+     "ids_before": 0,
+     "ids_after": 0,
+     "ids_ok": true,
+     "texts_before": 2,
+     "texts_after": 2,
+     "texts_ok": true,
+     "elements_before": 6,
+     "elements_after": 6,
+     "elements_ok": true,
+     "mode": "strict",
+     "viewbox_before": "0 0 480 320",
+     "viewbox_after": "0 0 480 320"
+    }
+   }
+  ],
+  "assets": {
+   "mapped": 1,
+   "used": 1,
+   "usage": [
+    {
+     "object": "sample_tube",
+     "asset": "sample_tube.svg",
+     "asset_file": "sample_tube",
+     "matched": true,
+     "matched_by": "sample_tube",
+     "element_tag": "g",
+     "element_id": "node-tube",
+     "removed_ids": [],
+     "removed_elements": 1,
+     "bbox": [
+      0.0,
+      0.0,
+      40.0,
+      100.0
+     ],
+     "transform": "translate(1.200,3.000) scale(0.94000)",
+     "figure_id": "series_a"
+    }
+   ],
+   "expected_missing": []
+  },
+  "terms": {
+   "mode": "replace",
+   "pairs": 2,
+   "applied": [
+    {
+     "old": "未标注管",
+     "new": "样品管",
+     "count": 1,
+     "figure_id": "series_a"
+    },
+    {
+     "old": "反应时间",
+     "new": "孵育时间",
+     "count": 1,
+     "figure_id": "series_a"
+    },
+    {
+     "old": "反应时间",
+     "new": "孵育时间",
+     "count": 1,
+     "figure_id": "series_b"
+    }
+   ],
+   "replaced_total": 3,
+   "not_found_in_figures": []
+  },
+  "warnings": [],
+  "checks": [
+   "ids/text/elements conservation checked against each original SVG",
+   "after-colors subset of style_config palette (5 colors)",
+   "single font family: Arial, Helvetica, sans-serif",
+   "font sizes within scale: [9.0, 10.0, 11.0, 13.0, 16.0]",
+   "stroke widths within scale: [0.75, 1.5, 2.5]",
+   "PNG previews parsed and non-blank",
+   "assets applied: 1",
+   "terms replacements: 3"
+  ]
+ },
+ "exceptions": []
+}

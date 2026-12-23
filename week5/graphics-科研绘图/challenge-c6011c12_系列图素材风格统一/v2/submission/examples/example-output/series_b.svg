@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="320" viewBox="0 0 480 320" font-family="Arial, Helvetica, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="0" y="0" width="480" height="320" fill="#ffffff" />
+  <text x="240" y="28" font-size="16" text-anchor="middle" fill="#1f2937">示意 图 B 结果</text>
+  <circle cx="140" cy="150" r="36" fill="#e07b39" stroke="#1f2937" stroke-width="1.5" />
+  <rect x="260" y="110" width="150" height="80" fill="#d9dee6" stroke="#1f2937" stroke-width="1.5" />
+  <text x="300" y="230" font-size="11" text-anchor="middle" fill="#1f2937">孵育时间 6 h，读数 0.85</text>
+</svg>

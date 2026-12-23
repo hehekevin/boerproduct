@@ -1,0 +1,273 @@
+{
+ "verdict": "PASS",
+ "summary": {
+  "conservation_all_ok": true,
+  "palette_uniform": true,
+  "font_uniform": true,
+  "size_uniform": true,
+  "stroke_uniform": true,
+  "png_all_valid": true,
+  "distinct_colors_before": 9,
+  "distinct_colors_after": 5,
+  "distinct_fonts_after": 1,
+  "distinct_sizes_after": 2,
+  "distinct_widths_after": 1,
+  "figures_with_assets": 1,
+  "terms_replaced_total": 3
+ },
+ "cross_figure": {
+  "palette": {
+   "size": 5,
+   "values": [
+    "#1f2937",
+    "#1f4e79",
+    "#d9dee6",
+    "#e07b39",
+    "#ffffff"
+   ],
+   "leaked_union": []
+  },
+  "fonts": {
+   "canonical": "Arial, Helvetica, sans-serif",
+   "after_union": [
+    "Arial, Helvetica, sans-serif"
+   ],
+   "unified": true
+  },
+  "sizes": {
+   "allowed": [
+    9.0,
+    10.0,
+    11.0,
+    13.0,
+    16.0
+   ],
+   "after_union": [
+    11.0,
+    16.0
+   ],
+   "within_scale": true
+  },
+  "stroke_widths": {
+   "allowed": [
+    0.75,
+    1.5,
+    2.5
+   ],
+   "after_union": [
+    1.5
+   ],
+   "within_scale": true
+  },
+  "colors_before_union": [
+   "#000000",
+   "#111111",
+   "#1f2937",
+   "#222222",
+   "#333333",
+   "#8b0000",
+   "#c6dbef",
+   "#e5e5e5",
+   "#ffffff"
+  ],
+  "distinct_colors_before": 9,
+  "distinct_colors_after": 5
+ },
+ "per_figure": [
+  {
+   "figure_id": "series_a",
+   "svg": "/app/output/series_a.svg",
+   "png": {
+    "valid": true,
+    "width": 480,
+    "height": 320,
+    "bytes": 1760
+   },
+   "ok": true,
+   "issues": [],
+   "colors": {
+    "before_distinct": 6,
+    "after_distinct": 4,
+    "after_values": [
+     "#1f2937",
+     "#1f4e79",
+     "#d9dee6",
+     "#ffffff"
+    ],
+    "leaked": []
+   },
+   "fonts": {
+    "before": [
+     "Times New Roman"
+    ],
+    "after": [
+     "Arial, Helvetica, sans-serif"
+    ],
+    "leaked": []
+   },
+   "sizes": {
+    "before": [
+     12.0,
+     17.0
+    ],
+    "after": [
+     11.0,
+     16.0
+    ],
+    "leaked": []
+   },
+   "stroke_widths": {
+    "before": [
+     1.2
+    ],
+    "after": [
+     1.5
+    ],
+    "leaked": []
+   },
+   "conservation": {
+    "ids_before": 1,
+    "ids_after": 1,
+    "ids_ok": true,
+    "texts_before": 3,
+    "texts_after": 3,
+    "texts_ok": true,
+    "elements_before": 8,
+    "elements_after": 10,
+    "elements_ok": true,
+    "mode": "asset_substitution",
+    "viewbox_before": "0 0 480 320",
+    "viewbox_after": "0 0 480 320"
+   }
+  },
+  {
+   "figure_id": "series_b",
+   "svg": "/app/output/series_b.svg",
+   "png": {
+    "valid": true,
+    "width": 480,
+    "height": 320,
+    "bytes": 2692
+   },
+   "ok": true,
+   "issues": [],
+   "colors": {
+    "before_distinct": 6,
+    "after_distinct": 4,
+    "after_values": [
+     "#1f2937",
+     "#d9dee6",
+     "#e07b39",
+     "#ffffff"
+    ],
+    "leaked": []
+   },
+   "fonts": {
+    "before": [
+     "Georgia"
+    ],
+    "after": [
+     "Arial, Helvetica, sans-serif"
+    ],
+    "leaked": []
+   },
+   "sizes": {
+    "before": [
+     12.0,
+     15.0
+    ],
+    "after": [
+     11.0,
+     16.0
+    ],
+    "leaked": []
+   },
+   "stroke_widths": {
+    "before": [
+     2.0
+    ],
+    "after": [
+     1.5
+    ],
+    "leaked": []
+   },
+   "conservation": {
+    "ids_before": 0,
+    "ids_after": 0,
+    "ids_ok": true,
+    "texts_before": 2,
+    "texts_after": 2,
+    "texts_ok": true,
+    "elements_before": 6,
+    "elements_after": 6,
+    "elements_ok": true,
+    "mode": "strict",
+    "viewbox_before": "0 0 480 320",
+    "viewbox_after": "0 0 480 320"
+   }
+  }
+ ],
+ "assets": {
+  "mapped": 1,
+  "used": 1,
+  "usage": [
+   {
+    "object": "sample_tube",
+    "asset": "sample_tube.svg",
+    "asset_file": "sample_tube",
+    "matched": true,
+    "matched_by": "sample_tube",
+    "element_tag": "g",
+    "element_id": "node-tube",
+    "removed_ids": [],
+    "removed_elements": 1,
+    "bbox": [
+     0.0,
+     0.0,
+     40.0,
+     100.0
+    ],
+    "transform": "translate(1.200,3.000) scale(0.94000)",
+    "figure_id": "series_a"
+   }
+  ],
+  "expected_missing": []
+ },
+ "terms": {
+  "mode": "replace",
+  "pairs": 2,
+  "applied": [
+   {
+    "old": "未标注管",
+    "new": "样品管",
+    "count": 1,
+    "figure_id": "series_a"
+   },
+   {
+    "old": "反应时间",
+    "new": "孵育时间",
+    "count": 1,
+    "figure_id": "series_a"
+   },
+   {
+    "old": "反应时间",
+    "new": "孵育时间",
+    "count": 1,
+    "figure_id": "series_b"
+   }
+  ],
+  "replaced_total": 3,
+  "not_found_in_figures": []
+ },
+ "warnings": [],
+ "checks": [
+  "ids/text/elements conservation checked against each original SVG",
+  "after-colors subset of style_config palette (5 colors)",
+  "single font family: Arial, Helvetica, sans-serif",
+  "font sizes within scale: [9.0, 10.0, 11.0, 13.0, 16.0]",
+  "stroke widths within scale: [0.75, 1.5, 2.5]",
+  "PNG previews parsed and non-blank",
+  "assets applied: 1",
+  "terms replacements: 3"
+ ]
+}

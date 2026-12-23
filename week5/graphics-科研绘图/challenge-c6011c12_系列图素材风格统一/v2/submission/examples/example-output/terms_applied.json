@@ -1,0 +1,34 @@
+{
+ "case_id": "example-01",
+ "terms": [
+  {
+   "old": "未标注管",
+   "new": "样品管",
+   "count": 1,
+   "figure_id": "series_a"
+  },
+  {
+   "old": "反应时间",
+   "new": "孵育时间",
+   "count": 1,
+   "figure_id": "series_a"
+  },
+  {
+   "old": "反应时间",
+   "new": "孵育时间",
+   "count": 1,
+   "figure_id": "series_b"
+  }
+ ],
+ "glossary": [],
+ "meta": {
+  "path": "/input/series/terms.csv",
+  "delimiter": ";",
+  "rows": 3,
+  "encoding_checked": true,
+  "has_header": true,
+  "n_pairs": 2,
+  "n_glossary": 0,
+  "mode": "replace"
+ }
+}

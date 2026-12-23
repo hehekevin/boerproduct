@@ -1,0 +1,25 @@
+{
+  "_notice": "series-figure-style-unify v2 默认配置（兜底）。case 的 style.json / assets_map.json / terms.csv 优先覆盖本文件；仅在 case 未给出对应规则时使用。",
+  "version": "2.0",
+  "fonts": {
+    "family": "Arial, Helvetica, sans-serif",
+    "roles": {"title": 16, "subtitle": 13, "label": 11, "axis": 10, "tick": 9, "legend": 10, "caption": 9}
+  },
+  "strokes": {
+    "roles": {"thin": 0.75, "regular": 1.5, "bold": 2.5},
+    "linecap": "round",
+    "linejoin": "round"
+  },
+  "fallback_palette": {
+    "text": "#1f2937",
+    "primary": "#1f4e79",
+    "accent": "#e07b39",
+    "muted": "#8a94a6",
+    "background": "#ffffff",
+    "grid": "#d9dee6"
+  },
+  "canvas": {"background": "#ffffff"},
+  "preview": {"enabled": true, "scale": 1.0, "antialias": 2, "max_dim": 1200, "background": "#ffffff"},
+  "output": {"dir": "/app/output", "result": "/app/output/result.json"},
+  "budget": {"max_requests": 44, "max_seconds": 650}
+}

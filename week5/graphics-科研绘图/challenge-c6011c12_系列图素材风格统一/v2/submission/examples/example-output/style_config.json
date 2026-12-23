@@ -1,0 +1,95 @@
+{
+ "_meta": {
+  "notice": "由 style_engine build 生成：case 的 style.json/规则 + 默认配置合并；可直接复用于新增或替换图稿",
+  "version": "2.0",
+  "built_at": "2026-12-22T09:39:03Z",
+  "source_style_json": "/input/series/style.json",
+  "source_defaults": "submission/config.json",
+  "notes": []
+ },
+ "case_id": "example-01",
+ "palette": {
+  "primary": "#1f4e79",
+  "accent": "#e07b39",
+  "text": "#1f2937",
+  "background": "#ffffff",
+  "grid": "#d9dee6"
+ },
+ "palette_order": [
+  "#1f4e79",
+  "#e07b39",
+  "#1f2937",
+  "#ffffff",
+  "#d9dee6"
+ ],
+ "fonts": {
+  "family": "Arial, Helvetica, sans-serif",
+  "roles": {
+   "title": 16.0,
+   "subtitle": 13.0,
+   "label": 11.0,
+   "axis": 10.0,
+   "legend": 10.0,
+   "tick": 9.0,
+   "caption": 9.0
+  },
+  "allowed_sizes": [
+   9.0,
+   10.0,
+   11.0,
+   13.0,
+   16.0
+  ],
+  "size_map_from_originals": {
+   "12.0": 11.0,
+   "15.0": 16.0,
+   "17.0": 16.0
+  }
+ },
+ "strokes": {
+  "roles": {
+   "thin": 0.75,
+   "regular": 1.5,
+   "bold": 2.5
+  },
+  "allowed": [
+   0.75,
+   1.5,
+   2.5
+  ],
+  "width_map_from_originals": {
+   "1.2": 1.5,
+   "2.0": 1.5
+  },
+  "linecap": "round",
+  "linejoin": "round"
+ },
+ "canvas": {
+  "background": "#ffffff"
+ },
+ "icons": {},
+ "object_styles": {},
+ "rules_text": [
+  "Arial, Helvetica, sans-serif"
+ ],
+ "preview": {
+  "enabled": true,
+  "scale": 1.0,
+  "antialias": 2,
+  "max_dim": 1200,
+  "background": "#ffffff"
+ },
+ "budget": {
+  "max_requests": 44,
+  "max_seconds": 650
+ },
+ "apply_policy": {
+  "color_mapping": "nearest-in-Lab with unique-first assignment; near-white -> background",
+  "font_family": "single canonical family on root and every explicit font-family",
+  "font_size": "snap each distinct original size to nearest allowed role size (global)",
+  "stroke_width": "snap each distinct original width to nearest allowed width (global)",
+  "scientific_content": "ids, text content, element counts and layout orientation preserved; only visual attributes changed",
+  "assets": "replace matched placeholders with provided asset SVG scaled to the placeholder box; keep outer id and labels",
+  "terms": "replace terms inside text/tspan per terms.csv; numbers/units untouched"
+ }
+}

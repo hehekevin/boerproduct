@@ -1,0 +1,24 @@
+{
+ "palette": {
+  "primary": "#1f4e79",
+  "accent": "#e07b39",
+  "text": "#1f2937",
+  "background": "#ffffff",
+  "grid": "#d9dee6"
+ },
+ "fonts": {
+  "family": "Arial, Helvetica, sans-serif",
+  "title": 16,
+  "label": 11,
+  "axis": 10,
+  "tick": 9
+ },
+ "strokes": {
+  "thin": 0.75,
+  "regular": 1.5,
+  "bold": 2.5
+ },
+ "rules_text": [
+  "合成示意规则：统一调色板、字体族与线宽阶梯"
+ ]
+}

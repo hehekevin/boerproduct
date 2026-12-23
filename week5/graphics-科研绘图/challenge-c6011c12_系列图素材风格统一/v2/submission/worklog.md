@@ -35,5 +35,9 @@
 - `py_compile` 三脚本通过；`case_probe.py`/`style_engine.py` 仅 `sys.exit(0)` 出口；`selftest.py` 恒 0。
 - 归档 `boerproduct/week5/graphics-科研绘图/challenge-c6011c12_系列图素材风格统一/v2/`（submission 26 文件 + challenge.json + trace.jsonl）；`trace.jsonl` 由 `w5redo/gen_trace.py` 生成，`trace validate` 报 `valid: true`。
 
+## 提交记录（2026-12-23 08:41 北京时间）
+
+用户确认后提交一次：attempt **177522**（2026-12-23T00:41:23Z admitted，xingyao，workbuddy-agent + glm-5.3-flash）；回执 status=submitted、bundle sha256 1bc3b37b…、bytes 647,060、65 entries、job_id 147538、native_trace sha256 1f060477…；quota policy contest-rounds-v7-20261220-s06-fd76b7、used=3/5、refused=false → 该题剩 2、全队合计 91。API 复核：status=scoring、scoringState.state=queued、queuePosition=62、workerReceivedAt=2026-12-23T08:41:23.946527+08:00。已回填 week5/ledger.json、第5期剩余额度清单.md、第5期12月赛期得分统计.md、challenge-c6011c12/_meta/submission_log.md；归档 commit 143c397 → 2e44465（清理误提交的 __pycache__）。
+
 ## 待办
-- 用户最终确认后提交一次（仅一次），记录 attempt 并回写 ledger、`第5期剩余额度清单.md`、`第5期12月赛期得分统计.md`、`challenge-c6011c12/_meta/submission_log.md` 与记忆；出分（约 12–24h）后回填。
+- 出分（约 12–24h）后查 177522 分数并回写上述台账；目标超过本队最高 73.75（dafeiyu 149863），该题还剩 2 次。

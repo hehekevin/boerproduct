@@ -54,5 +54,9 @@
 - 用户确认后提交一次：attempt **176149**（2026-12-22T06:18:26Z admitted，xingyao，workbuddy-agent + glm-5.3-flash）；回执 status=submitted、bundle sha256 9c24a5e9…、bytes 359,274、41 entries、job_id 146168；quota used=5/5、refused=false → 该题剩 0、合计 92。API 复核 status=submitted、scoringState.state=queued。
 - 已回填 week5/ledger.json、第5期剩余额度清单.md、第5期12月赛期得分统计.md、_meta/submission_log.md。
 
+## 出分（2026-12-23 12:32 查询）
+
+attempt **176149**：score **62.3333**，outcome=partial，execStatus=completed，scoringDetails {gradable:true, harbor_reward:0.62333333, playground_score:62.333333, trace_factor:1.0}，summary "Received and graded in full. Solid — refine for a more complete and rigorous solution."；scoringState.state=final、scoreIsFinal=true。低于 v1 的 71.3333（本队最佳，v2 173141=69.6667），倒退 9.0；窗口最佳仍 71.3333（v1 141610）；天花板 82.3333；额度已用尽 5/5，无剩余机会。已回填 week5/ledger.json、第5期剩余额度清单.md、第5期12月赛期得分统计.md、ai-e194e609/_meta/submission_log.md。
+
 ## 待办
-- 出分（约 12–24h）后查 176149 分数并回写上述台账；目标超过 v1 的 71.3333（本队最佳），这是该题最后一次机会。
+- 已出分 62.3333（低于 v1 71.3333 / v2 69.6667）；额度 5/5 用尽，该题收官（窗口最佳 71.3333 = v1 141610），无后续提交。

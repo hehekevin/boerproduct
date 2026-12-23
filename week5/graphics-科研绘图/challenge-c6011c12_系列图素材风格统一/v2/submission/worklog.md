@@ -37,7 +37,11 @@
 
 ## 提交记录（2026-12-23 08:41 北京时间）
 
-用户确认后提交一次：attempt **177522**（2026-12-23T00:41:23Z admitted，xingyao，workbuddy-agent + glm-5.3-flash）；回执 status=submitted、bundle sha256 1bc3b37b…、bytes 647,060、65 entries、job_id 147538、native_trace sha256 1f060477…；quota policy contest-rounds-v7-20261220-s06-fd76b7、used=3/5、refused=false → 该题剩 2、全队合计 91。API 复核：status=scoring、scoringState.state=queued、queuePosition=62、workerReceivedAt=2026-12-23T08:41:23.946527+08:00。已回填 week5/ledger.json、第5期剩余额度清单.md、第5期12月赛期得分统计.md、challenge-c6011c12/_meta/submission_log.md；归档 commit 143c397 → 2e44465（清理误提交的 __pycache__）。
+用户确认后提交一次：attempt **177522**（2026-12-23T00:41:23Z admitted，xingyao，workbuddy-agent + glm-5.3-flash）；回执 status=submitted、bundle sha256 1bc3b37b…、bytes 647,060、65 entries、job_id 147538、native_trace sha256 1f060477…；quota policy contest-rounds-v7-20261220-s06-fd76b7、used=3/5、refused=false → 该题剩 2、全队合计 91。API 复核：status=scoring、scoringState.state=queued、queuePosition=62、workerReceivedAt=2026-12-23T08:41:23.946527+08:00。已回填 week5/ledger.json、第5期剩余额度清单.md、第5期12月赛期得分统计.md、challenge-c6011c12/_meta/submission_log.md；归档 commit 143c397 → 2e44465。
+
+## 出分（2026-12-23 12:32 查询）
+
+attempt **177522**：score **70.5**，outcome=partial，execStatus=completed，scoringDetails {gradable:true, harbor_reward:0.705, playground_score:70.5, trace_factor:1.0}，summary "Received and graded in full. Solid — refine for a more complete and rigorous solution."；scoringState.state=final、scoreIsFinal=true。相对 v1（141515=0.0 failed）脱离 0 分且 +70.5，但低于本队最高 73.75（dafeiyu 149863）；本队最高仍 73.75，天花板 84.5；该题额度 3/5、剩 2 次。已回填 ledger、额度清单、得分统计、_meta/submission_log.md。
 
 ## 待办
-- 出分（约 12–24h）后查 177522 分数并回写上述台账；目标超过本队最高 73.75（dafeiyu 149863），该题还剩 2 次。
+- 已出分 70.5（未超过本队最高 73.75）；该题还剩 2 次，如再迭代需先有明确增益证据（对比本次 70.5 的扣分点）。

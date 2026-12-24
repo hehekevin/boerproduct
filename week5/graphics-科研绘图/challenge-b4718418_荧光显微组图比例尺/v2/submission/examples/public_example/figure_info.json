@@ -1,0 +1,48 @@
+{
+  "samples": [
+    {
+      "name": "Control",
+      "pixel_size_um": 0.108,
+      "bit_depth": 12,
+      "channels": [
+        {
+          "name": "DAPI",
+          "display_min": 43,
+          "display_max": 1861
+        },
+        {
+          "name": "Alexa Fluor 488",
+          "display_min": 42,
+          "display_max": 2192
+        },
+        {
+          "name": "Alexa Fluor 568",
+          "display_min": 31,
+          "display_max": 2923
+        }
+      ]
+    },
+    {
+      "name": "siRNA",
+      "pixel_size_um": 0.108,
+      "bit_depth": 12,
+      "channels": [
+        {
+          "name": "DAPI",
+          "display_min": 43,
+          "display_max": 1861
+        },
+        {
+          "name": "Alexa Fluor 488",
+          "display_min": 42,
+          "display_max": 2192
+        },
+        {
+          "name": "Alexa Fluor 568",
+          "display_min": 31,
+          "display_max": 2923
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+ "width_cm": 17.1,
+ "samples": [
+  {
+   "name": "Control",
+   "file": "ctrl.ome.tif"
+  },
+  {
+   "name": "siRNA",
+   "file": "sirna.tif"
+  }
+ ]
+}

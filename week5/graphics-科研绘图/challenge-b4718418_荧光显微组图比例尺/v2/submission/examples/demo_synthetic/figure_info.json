@@ -1,0 +1,38 @@
+{
+  "samples": [
+    {
+      "name": "Control",
+      "pixel_size_um": 0.16,
+      "bit_depth": 12,
+      "channels": [
+        {
+          "name": "DAPI",
+          "display_min": 13,
+          "display_max": 1847
+        },
+        {
+          "name": "GFP",
+          "display_min": 2,
+          "display_max": 639
+        }
+      ]
+    },
+    {
+      "name": "siRNA",
+      "pixel_size_um": 0.32,
+      "bit_depth": 14,
+      "channels": [
+        {
+          "name": "DAPI",
+          "display_min": 13,
+          "display_max": 1847
+        },
+        {
+          "name": "GFP",
+          "display_min": 2,
+          "display_max": 639
+        }
+      ]
+    }
+  ]
+}

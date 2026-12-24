@@ -1,0 +1,26 @@
+{
+ "SizeX": 512,
+ "SizeY": 512,
+ "PhysicalSizeX": 0.108,
+ "PhysicalSizeY": 0.108,
+ "PhysicalSizeXUnit": "µm",
+ "PhysicalSizeYUnit": "µm",
+ "SignificantBits": 12,
+ "Channels": [
+  {
+   "Name": "DAPI",
+   "ExcitationWavelength": 405,
+   "EmissionWavelength": 461
+  },
+  {
+   "Name": "Alexa Fluor 488",
+   "ExcitationWavelength": 488,
+   "EmissionWavelength": 519
+  },
+  {
+   "Name": "Alexa Fluor 568",
+   "ExcitationWavelength": 561,
+   "EmissionWavelength": 603
+  }
+ ]
+}

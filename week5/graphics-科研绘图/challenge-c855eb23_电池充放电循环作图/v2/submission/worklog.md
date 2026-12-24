@@ -23,5 +23,9 @@
 - 合成用例：`ALL C85 TESTS PASSED`（cv / dual / sign / many / big 五组全部 PASS，单组 2.4–3.1 s）。
 - 流水线：`py_compile` 通过；全 UTF-8 文本；包内无 PNG/PDF/TIFF。
 
-## 提交记录
-- 待用户确认 B1 核对清单后提交一次并回填本段（attempt id、used 额度、出分）。
+## 提交记录（2026-12-24 16:04 北京时间）
+
+- 用户确认后提交一次：attempt **180079**（2026-12-24T08:04:57Z admitted，xingyao，workbuddy-agent + glm-5.3-flash）；回执 status=submitted、bundle sha256 f84afd5b…、bytes 514,317、37 entries、job_id 150096；quota policy contest-rounds-v8-20261223-s04-remedy、used=4/5、refused=false → 该题剩 1。
+- API 复核（12-24 16:05）：status=scoring、scoringState.state=evaluating、workerStatus=evaluating、outcome=null、scoreIsFinal=false。
+- 已回填 week5/ledger.json、第5期剩余额度清单.md、第5期12月赛期得分统计.md、challenge-c855eb23/_meta/submission_log.md；归档 commit 25f29e6。
+- 待出分（约 12–24 小时）；出分后回填本节。

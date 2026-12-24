@@ -25,5 +25,9 @@
 - 合成演示：figure.svg 235.28×158.32 pt（8.3 cm），319,674 B；figure_info.json：0.16/0.32 µm、12/14 bit、DAPI 13–1847、GFP 2–639。
 - `py_compile` 通过；包内全 UTF-8 文本（TIFF 为二进制未入包）。
 
-## 提交记录
-- 待用户确认 B1 核对清单后提交一次并回填本段（attempt id、used 额度、出分）。
+## 提交记录（2026-12-24 16:04 北京时间）
+
+- 用户确认后提交一次：attempt **180078**（2026-12-24T08:04:50Z admitted，xingyao，workbuddy-agent + glm-5.3-flash）；回执 status=submitted、bundle sha256 3a472ac7…、bytes 785,867、39 entries、job_id 150095；quota policy contest-rounds-v8-20261223-s04-remedy、used=3/5、refused=false → 该题剩 2。
+- API 复核（12-24 16:05）：status=scoring、scoringState.state=evaluating、workerStatus=evaluating、outcome=null、scoreIsFinal=false。
+- 已回填 week5/ledger.json、第5期剩余额度清单.md、第5期12月赛期得分统计.md、challenge-b4718418/_meta/submission_log.md；归档 commit 25f29e6。
+- 待出分（约 12–24 小时）；出分后回填本节。

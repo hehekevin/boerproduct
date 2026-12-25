@@ -1,0 +1,3210 @@
+{
+ "case_id": "demo-stat-001",
+ "status": "complete",
+ "result": {
+  "inputs": {
+   "case_json_readable": true,
+   "n_files": 3,
+   "n_tables": 1,
+   "tables": [
+    {
+     "table_id": "t01",
+     "source": "bp_study.csv",
+     "sheet": null,
+     "n_rows": 61,
+     "n_cols": 6,
+     "columns": [
+      "patient_id",
+      "group",
+      "age",
+      "sbp_before (mmHg)",
+      "sbp_after (mmHg)",
+      "cholesterol (mmol/L)"
+     ],
+     "encoding": "utf-8",
+     "delimiter": ",",
+     "parse_warnings": [
+      "delimiter_consistency=1.00,modal_cols=6,sample_rows=40",
+      "crlf_to_lf"
+     ]
+    }
+   ],
+   "files": [
+    {
+     "path": "bp_study.csv",
+     "sha256": "b15f8c03411d90637e26d1b6e35b8fbecdad0b22836f0c58043dad23e6bc0ce7",
+     "size": 2195,
+     "role": "table",
+     "readable": true,
+     "note": "",
+     "encoding": "utf-8",
+     "faults": [
+      "crlf_to_lf"
+     ]
+    },
+    {
+     "path": "case.json",
+     "sha256": "01a835c40d8d04a2ded5618df2b92377bf7bf6642fa2c20f6bbe25e2d22e5c97",
+     "size": 1465,
+     "role": "text",
+     "readable": true,
+     "note": "",
+     "encoding": "utf-8",
+     "faults": [
+      "crlf_to_lf"
+     ]
+    },
+    {
+     "path": "task.md",
+     "sha256": "1199641940ee6a5c43aaa1e7af3a767f29788a576511f4debc2b94ca6767f343",
+     "size": 104,
+     "role": "text",
+     "readable": true,
+     "note": "",
+     "encoding": "utf-8",
+     "faults": [
+      "crlf_to_lf"
+     ]
+    }
+   ],
+   "parse_notes": []
+  },
+  "qc": {
+   "generated_at": "2026-12-25T13:50:43",
+   "missing_policy": "不填补、不删行；缺失按列计数并保留为空；成对/成组分析仅剔除该分析所需字段的缺失并记录 n",
+   "outlier_policy": "仅打标（IQR 1.5/3.0 围栏 + 修正 z 分数 MAD>3.5）；主分析保留全部有效值，敏感性见 analyses.sensitivity",
+   "duplicate_policy": "精确重复行保留并打标；主分析用全部行，同时在敏感性分析给出'去重后'重算结果",
+   "tables": [
+    {
+     "table_id": "t01",
+     "source": {
+      "path": "bp_study.csv",
+      "sha256": "b15f8c03411d90637e26d1b6e35b8fbecdad0b22836f0c58043dad23e6bc0ce7",
+      "sheet": null,
+      "encoding": "utf-8",
+      "delimiter": ",",
+      "sqlite_table": null,
+      "sqlite_type": null
+     },
+     "n_rows": 61,
+     "n_cols": 6,
+     "types": {
+      "patient_id": "text",
+      "group": "categorical",
+      "age": "numeric",
+      "sbp_before (mmHg)": "numeric",
+      "sbp_after (mmHg)": "numeric",
+      "cholesterol (mmol/L)": "numeric"
+     },
+     "units": {
+      "sbp_before (mmHg)": "mmHg",
+      "sbp_after (mmHg)": "mmHg",
+      "cholesterol (mmol/L)": "mmol/L"
+     },
+     "missing": {
+      "per_column": {
+       "cholesterol (mmol/L)": {
+        "count": 3,
+        "rate": 0.0491803,
+        "sample_rows": [
+         3,
+         7,
+         11
+        ]
+       },
+       "sbp_before (mmHg)": {
+        "count": 1,
+        "rate": 0.0163934,
+        "sample_rows": [
+         15
+        ]
+       },
+       "sbp_after (mmHg)": {
+        "count": 1,
+        "rate": 0.0163934,
+        "sample_rows": [
+         19
+        ]
+       }
+      },
+      "rows_with_any_missing": 5,
+      "rows_with_any_missing_sample": [
+       3,
+       7,
+       11,
+       15,
+       19
+      ],
+      "complete_rows": 56,
+      "total_cells": 366,
+      "missing_cells": 5,
+      "missing_tokens_mapped": {
+       "sbp_before (mmHg)": 1,
+       "cholesterol (mmol/L)": 2
+      }
+     },
+     "duplicates": {
+      "exact_duplicate_rows": 1,
+      "exact_duplicates_sample": [
+       {
+        "row": 60,
+        "duplicate_of": 0
+       }
+      ],
+      "key_columns": [],
+      "key_duplicate_rows": 0,
+      "key_duplicates_sample": []
+     },
+     "outliers": {
+      "age": {
+       "iqr_1.5_count": 0,
+       "iqr_3.0_count": 0,
+       "iqr_rows": [],
+       "extreme_rows": [],
+       "iqr_fences": {
+        "q1": 44.0,
+        "q3": 58.0,
+        "iqr": 14.0,
+        "lower_fence_1.5": 23.0,
+        "upper_fence_1.5": 79.0,
+        "lower_fence_3.0": 2.0,
+        "upper_fence_3.0": 100.0
+       },
+       "mad_count": 0,
+       "mad_rows": [],
+       "mad_stats": {
+        "median": 51.0,
+        "mad": 7.0,
+        "threshold": 3.5
+       },
+       "combined_rows": [],
+       "combined_rows_all": []
+      },
+      "sbp_before (mmHg)": {
+       "iqr_1.5_count": 1,
+       "iqr_3.0_count": 0,
+       "iqr_rows": [
+        18
+       ],
+       "extreme_rows": [],
+       "iqr_fences": {
+        "q1": 146.8,
+        "q3": 159.2,
+        "iqr": 12.4,
+        "lower_fence_1.5": 128.2,
+        "upper_fence_1.5": 177.8,
+        "lower_fence_3.0": 109.6,
+        "upper_fence_3.0": 196.4
+       },
+       "mad_count": 1,
+       "mad_rows": [
+        18
+       ],
+       "mad_stats": {
+        "median": 154.45,
+        "mad": 5.8,
+        "threshold": 3.5
+       },
+       "combined_rows": [
+        18
+       ],
+       "combined_rows_all": [
+        18
+       ]
+      },
+      "sbp_after (mmHg)": {
+       "iqr_1.5_count": 1,
+       "iqr_3.0_count": 1,
+       "iqr_rows": [
+        22
+       ],
+       "extreme_rows": [
+        22
+       ],
+       "iqr_fences": {
+        "q1": 141.5,
+        "q3": 163.825,
+        "iqr": 22.325,
+        "lower_fence_1.5": 108.012,
+        "upper_fence_1.5": 197.313,
+        "lower_fence_3.0": 74.525,
+        "upper_fence_3.0": 230.8
+       },
+       "mad_count": 1,
+       "mad_rows": [
+        22
+       ],
+       "mad_stats": {
+        "median": 155.1,
+        "mad": 11.75,
+        "threshold": 3.5
+       },
+       "combined_rows": [
+        22
+       ],
+       "combined_rows_all": [
+        22
+       ]
+      },
+      "cholesterol (mmol/L)": {
+       "iqr_1.5_count": 2,
+       "iqr_3.0_count": 0,
+       "iqr_rows": [
+        35,
+        42
+       ],
+       "extreme_rows": [],
+       "iqr_fences": {
+        "q1": 4.8125,
+        "q3": 5.55,
+        "iqr": 0.7375,
+        "lower_fence_1.5": 3.70625,
+        "upper_fence_1.5": 6.65625,
+        "lower_fence_3.0": 2.6,
+        "upper_fence_3.0": 7.7625
+       },
+       "mad_count": 0,
+       "mad_rows": [],
+       "mad_stats": {
+        "median": 5.1,
+        "mad": 0.4,
+        "threshold": 3.5
+       },
+       "combined_rows": [
+        35,
+        42
+       ],
+       "combined_rows_all": [
+        35,
+        42
+       ]
+      }
+     },
+     "db_fields": {
+      "declared_types": null,
+      "issues": [],
+      "note": "SQLite 采用动态类型（类型亲和性）；声明类型仅作提示，以内容推断为准"
+     },
+     "cleaned_file": "/app/output\\cleaned_t01.csv",
+     "normalized_cells": 0,
+     "column_profiles": {
+      "patient_id": {
+       "name": "patient_id",
+       "base_name": "patient_id",
+       "kind": "text",
+       "unit": null,
+       "unit_source": null,
+       "description": null,
+       "n_non_missing": 61,
+       "n_missing": 0,
+       "missing_rate": 0.0,
+       "n_unique": 60,
+       "unique_sample": [
+        "P001",
+        "P002",
+        "P003",
+        "P004",
+        "P005",
+        "P006",
+        "P007",
+        "P008"
+       ],
+       "numeric_parse_rate": 0.0,
+       "data_dictionary_declared_kind": null
+      },
+      "group": {
+       "name": "group",
+       "base_name": "group",
+       "kind": "categorical",
+       "unit": null,
+       "unit_source": null,
+       "description": null,
+       "n_non_missing": 61,
+       "n_missing": 0,
+       "missing_rate": 0.0,
+       "n_unique": 2,
+       "unique_sample": [
+        "control",
+        "treatment"
+       ],
+       "numeric_parse_rate": 0.0,
+       "data_dictionary_declared_kind": null
+      },
+      "age": {
+       "name": "age",
+       "base_name": "age",
+       "kind": "numeric",
+       "unit": null,
+       "unit_source": null,
+       "description": null,
+       "n_non_missing": 61,
+       "n_missing": 0,
+       "missing_rate": 0.0,
+       "n_unique": 31,
+       "unique_sample": null,
+       "numeric_parse_rate": 1.0,
+       "data_dictionary_declared_kind": null,
+       "min": 34.0,
+       "max": 73.0,
+       "is_integer_valued": true
+      },
+      "sbp_before (mmHg)": {
+       "name": "sbp_before (mmHg)",
+       "base_name": "sbp_before",
+       "kind": "numeric",
+       "unit": "mmHg",
+       "unit_source": "header",
+       "description": null,
+       "n_non_missing": 60,
+       "n_missing": 1,
+       "missing_rate": 0.0163934,
+       "n_unique": 54,
+       "unique_sample": null,
+       "numeric_parse_rate": 1.0,
+       "data_dictionary_declared_kind": null,
+       "min": 119.8,
+       "max": 169.3,
+       "is_integer_valued": false
+      },
+      "sbp_after (mmHg)": {
+       "name": "sbp_after (mmHg)",
+       "base_name": "sbp_after",
+       "kind": "numeric",
+       "unit": "mmHg",
+       "unit_source": "header",
+       "description": null,
+       "n_non_missing": 60,
+       "n_missing": 1,
+       "missing_rate": 0.0163934,
+       "n_unique": 58,
+       "unique_sample": null,
+       "numeric_parse_rate": 1.0,
+       "data_dictionary_declared_kind": null,
+       "min": 116.0,
+       "max": 245.5,
+       "is_integer_valued": false
+      },
+      "cholesterol (mmol/L)": {
+       "name": "cholesterol (mmol/L)",
+       "base_name": "cholesterol",
+       "kind": "numeric",
+       "unit": "mmol/L",
+       "unit_source": "data_dictionary",
+       "description": "total cholesterol",
+       "n_non_missing": 58,
+       "n_missing": 3,
+       "missing_rate": 0.0491803,
+       "n_unique": 52,
+       "unique_sample": null,
+       "numeric_parse_rate": 1.0,
+       "data_dictionary_declared_kind": null,
+       "min": 3.59,
+       "max": 6.23,
+       "is_integer_valued": false
+      }
+     }
+    }
+   ]
+  },
+  "cleaning_rules": [
+   {
+    "rule_id": "C02",
+    "stage": "qc",
+    "action": "unify_minus_sign",
+    "detail": "Unicode 负号（−/–/—/－）统一为 ASCII '-'",
+    "rows_or_cells_affected": 4,
+    "scope": "t01:columns_checked",
+    "destructive": false
+   },
+   {
+    "rule_id": "C03",
+    "stage": "qc",
+    "action": "missing_token_to_empty",
+    "detail": "缺失标记（NA/N/A/null/./- 等）→ 空，纳入缺失计数；不填补",
+    "rows_or_cells_affected": 3,
+    "scope": "t01",
+    "destructive": false
+   },
+   {
+    "rule_id": "C04",
+    "stage": "qc",
+    "action": "flag_exact_duplicates",
+    "detail": "完全重复行：保留全部行，_exact_dup=1 并记 duplicate_of；分析按'未去重'与'去重'双口径",
+    "rows_or_cells_affected": 1,
+    "scope": "t01",
+    "destructive": false
+   },
+   {
+    "rule_id": "C05",
+    "stage": "qc",
+    "action": "flag_outliers_iqr_mad",
+    "detail": "异常值仅打标（IQR 1.5 倍围栏 ∪ 修正 z>3.5），不删除不缩尾",
+    "rows_or_cells_affected": 4,
+    "scope": "t01",
+    "destructive": false
+   },
+   {
+    "rule_id": "C06",
+    "stage": "qc",
+    "action": "no_imputation_no_row_drop",
+    "detail": "缺失 5 个单元格保持不变（空），不填补、不整行删除",
+    "rows_or_cells_affected": 5,
+    "scope": "t01",
+    "destructive": false
+   }
+  ],
+  "cleaned_files": [
+   "/app/output\\cleaned_t01.csv"
+  ],
+  "descriptives": {
+   "alpha": 0.05,
+   "tables": [
+    {
+     "table_id": "t01",
+     "source": {
+      "path": "bp_study.csv",
+      "sheet": null,
+      "sqlite_table": null
+     },
+     "n_rows": 61,
+     "columns": {
+      "patient_id": {
+       "n": 61,
+       "n_unique": 60,
+       "counts": {
+        "P001": 2,
+        "P002": 1,
+        "P003": 1,
+        "P004": 1,
+        "P005": 1,
+        "P006": 1,
+        "P007": 1,
+        "P008": 1,
+        "P009": 1,
+        "P010": 1,
+        "P011": 1,
+        "P012": 1,
+        "P013": 1,
+        "P014": 1,
+        "P015": 1
+       }
+      },
+      "group": {
+       "n": 61,
+       "n_unique": 2,
+       "counts": {
+        "control": 31,
+        "treatment": 30
+       }
+      },
+      "age": {
+       "n": 61,
+       "mean": 50.8689,
+       "sd": 8.94516,
+       "variance": 80.0158,
+       "se": 1.14531,
+       "median": 51.0,
+       "min": 34.0,
+       "max": 73.0,
+       "q1": 44.0,
+       "q3": 58.0,
+       "iqr": 14.0,
+       "skewness": -0.0486705,
+       "kurtosis_excess": -0.66268,
+       "ci_mean": {
+        "level": 0.95,
+        "method": "t_interval",
+        "low": 48.5779,
+        "high": 53.1598,
+        "df": 60,
+        "t_crit": 2.0003
+       },
+       "alpha": 0.05
+      },
+      "sbp_before (mmHg)": {
+       "n": 60,
+       "mean": 152.34,
+       "sd": 10.6619,
+       "variance": 113.676,
+       "se": 1.37644,
+       "median": 154.45,
+       "min": 119.8,
+       "max": 169.3,
+       "q1": 146.8,
+       "q3": 159.2,
+       "iqr": 12.4,
+       "skewness": -0.819509,
+       "kurtosis_excess": 0.504573,
+       "ci_mean": {
+        "level": 0.95,
+        "method": "t_interval",
+        "low": 149.586,
+        "high": 155.094,
+        "df": 59,
+        "t_crit": 2.001
+       },
+       "alpha": 0.05
+      },
+      "sbp_after (mmHg)": {
+       "n": 60,
+       "mean": 153.825,
+       "sd": 20.7443,
+       "variance": 430.328,
+       "se": 2.67808,
+       "median": 155.1,
+       "min": 116.0,
+       "max": 245.5,
+       "q1": 141.5,
+       "q3": 163.825,
+       "iqr": 22.325,
+       "skewness": 1.13099,
+       "kurtosis_excess": 4.69016,
+       "ci_mean": {
+        "level": 0.95,
+        "method": "t_interval",
+        "low": 148.466,
+        "high": 159.184,
+        "df": 59,
+        "t_crit": 2.001
+       },
+       "alpha": 0.05
+      },
+      "cholesterol (mmol/L)": {
+       "n": 58,
+       "mean": 5.10897,
+       "sd": 0.60425,
+       "variance": 0.365118,
+       "se": 0.0793419,
+       "median": 5.1,
+       "min": 3.59,
+       "max": 6.23,
+       "q1": 4.8125,
+       "q3": 5.55,
+       "iqr": 0.7375,
+       "skewness": -0.300131,
+       "kurtosis_excess": -0.2,
+       "ci_mean": {
+        "level": 0.95,
+        "method": "t_interval",
+        "low": 4.95009,
+        "high": 5.26784,
+        "df": 57,
+        "t_crit": 2.00247
+       },
+       "alpha": 0.05
+      }
+     }
+    }
+   ]
+  },
+  "analyses": [
+   {
+    "id": "A01",
+    "type": "group_comparison",
+    "question": "干预后收缩压两组是否有差异",
+    "plan_origin": "explicit",
+    "plan_reason": null,
+    "alpha": 0.05,
+    "table_id": "t01",
+    "status": "complete",
+    "variables": {
+     "group": "group",
+     "value": "sbp_after (mmHg)",
+     "group_type": "categorical",
+     "value_unit": "mmHg"
+    },
+    "data_scope": {
+     "table_id": "t01",
+     "n_total_rows": 61,
+     "n_used": 60,
+     "n_groups": 2,
+     "groups_used": [
+      "control",
+      "treatment"
+     ],
+     "groups_dropped_n_lt_2": [],
+     "missing_excluded": {
+      "group_empty": 0,
+      "value_missing": 1
+     },
+     "note": "仅剔除本分析两列中任一缺失的行；其余列缺失不影响"
+    },
+    "descriptives": {
+     "groups": [
+      {
+       "group": "control",
+       "n": 31,
+       "mean": 165.535,
+       "sd": 19.3328,
+       "median": 163.7,
+       "q1": 158.25,
+       "q3": 173.25,
+       "iqr": 15.0,
+       "min": 130.3,
+       "max": 245.5,
+       "ci_mean": {
+        "level": 0.95,
+        "method": "t_interval",
+        "low": 158.444,
+        "high": 172.627,
+        "df": 30,
+        "t_crit": 2.04227
+       },
+       "skewness": 1.97683
+      },
+      {
+       "group": "treatment",
+       "n": 29,
+       "mean": 141.307,
+       "sd": 13.8629,
+       "median": 142.1,
+       "q1": 130.7,
+       "q3": 152.0,
+       "iqr": 21.3,
+       "min": 116.0,
+       "max": 167.0,
+       "ci_mean": {
+        "level": 0.95,
+        "method": "t_interval",
+        "low": 136.034,
+        "high": 146.58,
+        "df": 28,
+        "t_crit": 2.04841
+       },
+       "skewness": -0.212828
+      }
+     ]
+    },
+    "assumptions": {
+     "normality": {
+      "per_group": [
+       {
+        "group": "control",
+        "n": 31,
+        "method": "dagostino_pearson",
+        "statistic": 31.535,
+        "p": 1.41992e-07,
+        "normal_at_alpha": false,
+        "ok": true,
+        "reason": null,
+        "secondary": {
+         "method": "jarque_bera",
+         "statistic": 101.878,
+         "p": 0.0,
+         "normal_at_alpha": false
+        }
+       },
+       {
+        "group": "treatment",
+        "n": 29,
+        "method": "dagostino_pearson",
+        "statistic": 1.82144,
+        "p": 0.402234,
+        "normal_at_alpha": true,
+        "ok": true,
+        "reason": null,
+        "secondary": {
+         "method": "jarque_bera",
+         "statistic": 1.20639,
+         "p": 0.54706,
+         "normal_at_alpha": true
+        }
+       }
+      ],
+      "all_assessable": true,
+      "all_normal": false,
+      "alpha": 0.05,
+      "decision": "存在组拒绝正态（p<alpha）",
+      "method_preference": "scipy Shapiro-Wilk（若已安装）否则 D'Agostino-Pearson K²（n≥8）；Jarque-Bera 作参考"
+     },
+     "variance": {
+      "levene_brown_forsythe": {
+       "ok": true,
+       "method": "levene_median(brown_forsythe)",
+       "statistic": 0.00153864,
+       "df1": 1,
+       "df2": 58,
+       "p": 0.968845,
+       "equal_variance_at_alpha": true
+      },
+      "levene_mean": {
+       "ok": true,
+       "method": "levene_mean",
+       "statistic": 0.0128489,
+       "df1": 1,
+       "df2": 58,
+       "p": 0.910142,
+       "equal_variance_at_alpha": true
+      },
+      "bartlett": {
+       "ok": true,
+       "method": "bartlett",
+       "statistic": 3.07039,
+       "df": 1,
+       "p": 0.0797303,
+       "equal_variance_at_alpha": true
+      },
+      "equal_variance": true,
+      "alpha": 0.05,
+      "note": "以 Brown-Forsythe（中位数中心）Levene 为主判据，对非正态更稳健；Bartlett 对非正态敏感，仅参考"
+     }
+    },
+    "method_selection": {
+     "chosen": "mann_whitney_u",
+     "reasons": [
+      "k=2；存在组拒绝正态（p<alpha）；方差齐性=是"
+     ],
+     "alternatives_rejected": [
+      {
+       "method": "t_test",
+       "why": "正态性被拒绝（p<0.05）"
+      }
+     ],
+     "rule_table": "正态+方差齐→参数(Student t/ANOVA)；正态+方差不齐→Welch；非正态或无法判定→秩检验(MWU/KW)"
+    },
+    "test": {
+     "ok": true,
+     "method": "mann_whitney_u",
+     "n_a": 31,
+     "n_b": 29,
+     "statistic": 801.5,
+     "statistic_name": "U_a",
+     "u_a": 801.5,
+     "u_b": 97.5,
+     "sum_ranks_a": 1297.5,
+     "sum_ranks_b": 532.5,
+     "z": 5.19976,
+     "p": 1.99547e-07,
+     "p_method": "normal_approx_with_continuity_and_tie_correction",
+     "ties_count": 2,
+     "alpha": 0.05,
+     "significant_at_alpha": true,
+     "rank_biserial": 0.783092,
+     "direction": "positive_means_a_larger"
+    },
+    "effect_size": {
+     "primary": {
+      "name": "rank_biserial",
+      "value": 0.783092,
+      "direction": "positive_means_control_larger",
+      "interpretation_scale": "|r|≥0.3 小, ≥0.5 中, ≥0.7 大（Cohen 1988 对 r 的惯例）"
+     },
+     "secondary": {
+      "name": "cliffs_delta",
+      "value": 0.783092,
+      "bootstrap_ci": {
+       "level": 0.95,
+       "low": 0.608343,
+       "high": 0.922136,
+       "B": 600,
+       "seed": 20261225,
+       "method": "stratified_percentile_bootstrap",
+       "valid_resamples": 600
+      },
+      "bootstrap_note": "百分位 bootstrap（确定性种子 20261225），B=600，仅作稳健性参考"
+     },
+     "median_diff_control_minus_treatment": 21.6
+    },
+    "posthoc": null,
+    "ci_significance_consistency": null,
+    "sensitivity": {
+     "deduplicated_rows": {
+      "ok": true,
+      "method": "mann_whitney_u",
+      "statistic": 773.5,
+      "p": 2.97826e-07,
+      "significant": true,
+      "n_removed": 1,
+      "same_conclusion": true
+     },
+     "outliers_excluded": {
+      "ok": true,
+      "method": "mann_whitney_u",
+      "statistic": 772.5,
+      "p": 3.22619e-07,
+      "significant": true,
+      "n_removed": 1,
+      "same_conclusion": true
+     }
+    },
+    "interpretation": {
+     "text": "问题：干预后收缩压两组是否有差异。 分组描述（sbp_after (mmHg)（单位：mmHg））：control 组 n=31，均值 165.5，SD 19.33，中位数 163.7；treatment 组 n=29，均值 141.3，SD 13.86，中位数 142.1。 假设检查：正态性 [control: dagostino_pearson=31.54, p < 0.001（精确值 1.42e-07）；treatment: dagostino_pearson=1.821, p = 0.4022]（判定：存在组拒绝正态（p<alpha））；方差齐性（Brown-Forsythe Levene）F=0.001539, p = 0.9688 → 方差齐。 方法选择：Mann-Whitney U 检验（Wilcoxon 秩和）。理由：k=2；存在组拒绝正态（p<alpha）；方差齐性=是。 Mann-Whitney U 检验 结果：U = 801.5（U_control = 801.5，U_treatment = 97.5），z = 5.2，p < 0.001（精确值 2.00e-07）（p 口径：normal_approx_with_continuity_and_tie_correction）；中位数差（control − treatment）= 21.6（单位：mmHg）。 效应量：rank-biserial r = 0.7831（|r|≥0.3 小, ≥0.5 中, ≥0.7 大（Cohen 1988 对 r 的惯例）；bootstrap 95% CI [0.6083, 0.9221]），Cliff's δ = 0.7831，bootstrap 95% CI [0.6083, 0.9221]。 结论（α=0.05）：在该显著性水平下，不同 group 组的 sbp_after (mmHg) 差异有统计学意义。 敏感性分析：剔除精确重复行后重算（n 减少 1 行）statistic=773.5，p < 0.001（精确值 2.98e-07） → 结论与主分析一致。 敏感性分析：剔除异常值后重算（n 减少 1 行）statistic=772.5，p < 0.001（精确值 3.23e-07） → 结论与主分析一致。",
+     "headline": "结论（α=0.05）：在该显著性水平下，不同 group 组的 sbp_after (mmHg) 差异有统计学意义。",
+     "caveats": [
+      "统计显著不等于实际重要：需结合效应量 0.7831 与专业意义判断。",
+      "置信区间是均值差/参数的区间估计，不是个体观测值的取值范围（个体范围约 ±1.96·SD）。",
+      "观察性数据只能说明关联，不能表述为因果（除非设计为随机对照试验）。",
+      "样本量较小时检验效能低，非显著结果不能解读为'没有差异'。"
+     ],
+     "ok": true
+    }
+   },
+   {
+    "id": "A02",
+    "type": "paired_comparison",
+    "question": "干预前后收缩压是否变化（配对）",
+    "plan_origin": "explicit",
+    "plan_reason": null,
+    "alpha": 0.05,
+    "table_id": "t01",
+    "status": "complete",
+    "variables": {
+     "pair": [
+      "sbp_before (mmHg)",
+      "sbp_after (mmHg)"
+     ],
+     "direction": "a_minus_b",
+     "units": [
+      "mmHg",
+      "mmHg"
+     ]
+    },
+    "data_scope": {
+     "table_id": "t01",
+     "n_total_rows": 61,
+     "n_pairs_used": 59,
+     "missing_excluded": {
+      "a_missing": 1,
+      "b_missing": 1,
+      "either_missing": 2
+     }
+    },
+    "descriptives": {
+     "a": {
+      "n": 59,
+      "mean": 152.181,
+      "sd": 10.6817,
+      "variance": 114.099,
+      "se": 1.39064,
+      "median": 154.3,
+      "min": 119.8,
+      "max": 169.3,
+      "q1": 146.8,
+      "q3": 158.45,
+      "iqr": 11.65,
+      "skewness": -0.795876,
+      "kurtosis_excess": 0.480206,
+      "ci_mean": {
+       "level": 0.95,
+       "method": "t_interval",
+       "low": 149.398,
+       "high": 154.965,
+       "df": 58,
+       "t_crit": 2.00172
+      },
+      "alpha": 0.05
+     },
+     "b": {
+      "n": 59,
+      "mean": 154.254,
+      "sd": 20.6519,
+      "variance": 426.502,
+      "se": 2.68865,
+      "median": 155.2,
+      "min": 116.0,
+      "max": 245.5,
+      "q1": 141.95,
+      "q3": 163.85,
+      "iqr": 21.9,
+      "skewness": 1.13535,
+      "kurtosis_excess": 4.82852,
+      "ci_mean": {
+       "level": 0.95,
+       "method": "t_interval",
+       "low": 148.872,
+       "high": 159.636,
+       "df": 58,
+       "t_crit": 2.00172
+      },
+      "alpha": 0.05
+     },
+     "diff": {
+      "n": 59,
+      "mean": -2.07288,
+      "sd": 17.4009,
+      "variance": 302.793,
+      "se": 2.26541,
+      "median": -3.1,
+      "min": -89.1,
+      "max": 30.0,
+      "q1": -10.9,
+      "q3": 9.5,
+      "iqr": 20.4,
+      "skewness": -1.86172,
+      "kurtosis_excess": 8.83513,
+      "ci_mean": {
+       "level": 0.95,
+       "method": "t_interval",
+       "low": -6.60759,
+       "high": 2.46183,
+       "df": 58,
+       "t_crit": 2.00172
+      },
+      "alpha": 0.05
+     }
+    },
+    "assumptions": {
+     "normality_of_differences": {
+      "ok": true,
+      "method": "dagostino_pearson",
+      "statistic": 43.4283,
+      "p": 3.71251e-10,
+      "n": 59,
+      "alpha": 0.05,
+      "normal_at_alpha": false,
+      "secondary": {
+       "method": "jarque_bera",
+       "statistic": 225.979,
+       "p": 0.0,
+       "normal_at_alpha": false
+      },
+      "reason": null,
+      "df": 2
+     }
+    },
+    "method_selection": {
+     "chosen": "wilcoxon_signed_rank",
+     "alternatives_rejected": [
+      {
+       "method": "paired_t",
+       "why": "差值正态性被拒绝或无法检验"
+      }
+     ],
+     "reasons": [
+      "配对结构：同一行两列相减；差值正态性判定 → wilcoxon_signed_rank"
+     ]
+    },
+    "test": {
+     "ok": true,
+     "method": "wilcoxon_signed_rank",
+     "n_nonzero": 59,
+     "n_zero_dropped": 0,
+     "w_plus": 768.5,
+     "w_minus": 1001.5,
+     "statistic": 768.5,
+     "z": -0.875575,
+     "p": 0.381261,
+     "p_method": "normal_approx_with_continuity_and_tie_correction",
+     "alpha": 0.05,
+     "significant_at_alpha": false,
+     "median_diff": -3.1
+    },
+    "effect_size": {
+     "primary": {
+      "name": "wilcoxon_rank_biserial_r",
+      "value": -0.131638,
+      "note": "r = (2W+ − n(n+1)/2) / (n(n+1)/2)，正值为 a 较大"
+     },
+     "secondary": {
+      "name": "median_diff",
+      "value": -3.1
+     }
+    },
+    "ci_mean_diff": {
+     "level": 0.95,
+     "low": -6.60759,
+     "high": 2.46183,
+     "method": "t_interval_on_paired_diff"
+    },
+    "bootstrap_ci_mean_diff": {
+     "level": 0.95,
+     "low": -7.12936,
+     "high": 1.66492,
+     "B": 600,
+     "seed": 20261225,
+     "method": "percentile_bootstrap",
+     "valid_resamples": 600
+    },
+    "bootstrap_note": "百分位 bootstrap（确定性种子 20261225），B=600，仅作稳健性参考",
+    "sensitivity": {
+     "deduplicated_rows": {
+      "ok": true,
+      "method": "wilcoxon_signed_rank",
+      "n_nonzero": 58,
+      "n_zero_dropped": 0,
+      "w_plus": 750.5,
+      "w_minus": 960.5,
+      "statistic": 750.5,
+      "z": -0.809081,
+      "p": 0.418468,
+      "p_method": "normal_approx_with_continuity_and_tie_correction",
+      "alpha": 0.05,
+      "significant_at_alpha": false,
+      "median_diff": -2.5,
+      "same_conclusion": true
+     }
+    },
+    "interpretation": {
+     "text": "问题：干预前后收缩压是否变化（配对）。 配对样本 n=59（剔除任一缺失 2 行）；差值（sbp_before (mmHg) − sbp_after (mmHg)）均值 -2.073，SD 17.4，中位数 -3.1。假设检查：差值正态性 dagostino_pearson=43.43，p < 0.001（精确值 3.71e-10）。 方法选择：Wilcoxon 符号秩检验（配对结构：同一行两列相减；差值正态性判定 → wilcoxon_signed_rank）。 结果：W = 768.5（W+ = 768.5，W− = 1002），p = 0.3813（p 口径：normal_approx_with_continuity_and_tie_correction）；差值中位数 -3.1；符号秩效应量 r = -0.1316。 附：均值差的 t 区间 95% CI [-6.608, 2.462]（bootstrap 95% CI [-7.129, 1.665]），即使主检验为非参数也给出位置差区间便于解释。 结论（α=0.05）：配对差值无统计学意义，不能断言前后无变化。",
+     "headline": "结论（α=0.05）：配对差值无统计学意义，不能断言前后无变化。",
+     "caveats": [
+      "配对检验要求同一对象的两次测量一一对应；若配对关系错位，结果无效（已按行对齐）。",
+      "统计显著不等于实际重要，请结合 d_z 与最小临床/实际意义差判断。",
+      "差值分布若严重偏态，Wilcoxon 检验更合适（已按正态性自动选择）。"
+     ],
+     "ok": true
+    }
+   },
+   {
+    "id": "A03",
+    "type": "correlation",
+    "question": "年龄与基线收缩压的相关性",
+    "plan_origin": "explicit",
+    "plan_reason": null,
+    "alpha": 0.05,
+    "table_id": "t01",
+    "status": "complete",
+    "variables": {
+     "x": "age",
+     "y": "sbp_before (mmHg)",
+     "units": [
+      null,
+      "mmHg"
+     ]
+    },
+    "data_scope": {
+     "table_id": "t01",
+     "n_total_rows": 61,
+     "n_used": 60,
+     "missing_excluded": 1
+    },
+    "descriptives": {
+     "x": {
+      "n": 60,
+      "mean": 50.7667,
+      "sd": 8.98467,
+      "variance": 80.7243,
+      "se": 1.15992,
+      "median": 51.0,
+      "min": 34.0,
+      "max": 73.0,
+      "q1": 44.0,
+      "q3": 58.25,
+      "iqr": 14.25,
+      "skewness": -0.019874,
+      "kurtosis_excess": -0.669392,
+      "ci_mean": {
+       "level": 0.95,
+       "method": "t_interval",
+       "low": 48.4457,
+       "high": 53.0877,
+       "df": 59,
+       "t_crit": 2.001
+      },
+      "alpha": 0.05
+     },
+     "y": {
+      "n": 60,
+      "mean": 152.34,
+      "sd": 10.6619,
+      "variance": 113.676,
+      "se": 1.37644,
+      "median": 154.45,
+      "min": 119.8,
+      "max": 169.3,
+      "q1": 146.8,
+      "q3": 159.2,
+      "iqr": 12.4,
+      "skewness": -0.819509,
+      "kurtosis_excess": 0.504573,
+      "ci_mean": {
+       "level": 0.95,
+       "method": "t_interval",
+       "low": 149.586,
+       "high": 155.094,
+       "df": 59,
+       "t_crit": 2.001
+      },
+      "alpha": 0.05
+     }
+    },
+    "assumptions": {
+     "normality": {
+      "x": {
+       "ok": true,
+       "method": "dagostino_pearson",
+       "statistic": 1.50859,
+       "p": 0.470342,
+       "n": 60,
+       "alpha": 0.05,
+       "normal_at_alpha": true,
+       "secondary": {
+        "method": "jarque_bera",
+        "statistic": 1.12416,
+        "p": 0.570021,
+        "normal_at_alpha": true
+       },
+       "reason": null,
+       "df": 2
+      },
+      "y": {
+       "ok": true,
+       "method": "dagostino_pearson",
+       "statistic": 8.00608,
+       "p": 0.0182601,
+       "n": 60,
+       "alpha": 0.05,
+       "normal_at_alpha": false,
+       "secondary": {
+        "method": "jarque_bera",
+        "statistic": 7.35243,
+        "p": 0.0253186,
+        "normal_at_alpha": false
+       },
+       "reason": null,
+       "df": 2
+      },
+      "both_normal": false
+     }
+    },
+    "method_selection": {
+     "chosen": "spearman",
+     "reasons": [
+      "至少一变量正态性被拒绝或无法检验 → Spearman 秩相关"
+     ],
+     "alternatives_rejected": [
+      {
+       "method": "pearson",
+       "why": "正态性假设不满足"
+      }
+     ]
+    },
+    "test": {
+     "ok": true,
+     "method": "spearman",
+     "n": 60,
+     "statistic": -0.148061,
+     "r": -0.148061,
+     "r_squared": 0.021922,
+     "p": 0.258905,
+     "alpha": 0.05,
+     "significant_at_alpha": false,
+     "ci": {
+      "low": -0.38742,
+      "high": 0.11
+     },
+     "ci_method": "fisher_z",
+     "df": 58,
+     "rho": -0.148061,
+     "note": "p/CI 由秩的 Pearson 近似（t 分布 df=n-2；CI 为 Fisher z）"
+    },
+    "secondary_test": {
+     "ok": true,
+     "method": "pearson",
+     "n": 60,
+     "statistic": -0.0652958,
+     "r": -0.0652958,
+     "r_squared": 0.00426355,
+     "p": 0.620128,
+     "alpha": 0.05,
+     "significant_at_alpha": false,
+     "ci": {
+      "low": -0.314014,
+      "high": 0.191809
+     },
+     "ci_method": "fisher_z",
+     "df": 58
+    },
+    "effect_size": {
+     "primary": {
+      "name": "rho_squared",
+      "value": 0.021922,
+      "note": "解释方差比例；r=-0.1481"
+     },
+     "raw_coefficient": -0.148061,
+     "ci": {
+      "low": -0.38742,
+      "high": 0.11
+     },
+     "ci_method": "fisher_z"
+    },
+    "bootstrap_ci": null,
+    "bootstrap_note": null,
+    "sensitivity": {
+     "deduplicated_rows": {
+      "ok": true,
+      "method": "spearman",
+      "n": 59,
+      "statistic": -0.147498,
+      "r": -0.147498,
+      "r_squared": 0.0217557,
+      "p": 0.264926,
+      "alpha": 0.05,
+      "significant_at_alpha": false,
+      "ci": {
+       "low": -0.388891,
+       "high": 0.112847
+      },
+      "ci_method": "fisher_z",
+      "df": 57,
+      "rho": -0.147498,
+      "note": "p/CI 由秩的 Pearson 近似（t 分布 df=n-2；CI 为 Fisher z）",
+      "same_conclusion": true
+     }
+    },
+    "plot_data": {
+     "x": [
+      49.0,
+      43.0,
+      61.0,
+      37.0,
+      36.0,
+      54.0,
+      54.0,
+      57.0,
+      48.0,
+      47.0,
+      44.0,
+      52.0,
+      51.0,
+      38.0,
+      64.0,
+      43.0,
+      38.0,
+      34.0,
+      41.0,
+      54.0,
+      56.0,
+      60.0,
+      59.0,
+      40.0,
+      54.0,
+      46.0,
+      44.0,
+      39.0,
+      64.0,
+      44.0,
+      55.0,
+      50.0,
+      58.0,
+      48.0,
+      48.0,
+      41.0,
+      48.0,
+      73.0,
+      49.0,
+      61.0,
+      59.0,
+      48.0,
+      61.0,
+      53.0,
+      59.0,
+      61.0,
+      60.0,
+      53.0,
+      57.0,
+      63.0,
+      52.0,
+      43.0,
+      34.0,
+      55.0,
+      62.0,
+      45.0,
+      64.0,
+      35.0,
+      51.0,
+      49.0
+     ],
+     "y": [
+      156.1,
+      147.4,
+      153.0,
+      160.3,
+      129.1,
+      149.4,
+      154.7,
+      164.4,
+      148.7,
+      138.5,
+      152.9,
+      165.7,
+      140.2,
+      159.9,
+      154.3,
+      143.6,
+      152.9,
+      119.8,
+      161.7,
+      155.2,
+      156.6,
+      156.4,
+      128.3,
+      169.3,
+      157.8,
+      145.0,
+      161.4,
+      148.4,
+      137.7,
+      157.6,
+      151.7,
+      153.3,
+      156.8,
+      145.5,
+      154.6,
+      152.9,
+      157.9,
+      154.3,
+      149.2,
+      136.0,
+      167.9,
+      157.5,
+      132.6,
+      164.3,
+      151.7,
+      146.5,
+      146.8,
+      157.7,
+      138.4,
+      159.0,
+      136.3,
+      168.7,
+      166.9,
+      154.9,
+      167.8,
+      162.2,
+      146.8,
+      159.8,
+      160.0,
+      156.1
+     ],
+     "n": 60
+    },
+    "interpretation": {
+     "text": "问题：年龄与基线收缩压的相关性。 有效样本 n=60（成对完整；剔除缺失 1 行）。假设检查：age 正态性 p = 0.4703，sbp_before (mmHg) 正态性 p = 0.0183。 方法选择：Spearman 秩相关（至少一变量正态性被拒绝或无法检验 → Spearman 秩相关）。 结果：Spearman ρ r = -0.1481，95% CI [-0.3874, 0.11]，p = 0.2589；r² = 0.02192（解释 2.192% 的方差）。 稳健性参考：Pearson r = -0.0653，p = 0.6201。 结论（α=0.05）：未发现 age 与 sbp_before (mmHg) 有统计学显著相关（区间 95% CI [-0.3874, 0.11]），不能断定无关联。",
+     "headline": "结论（α=0.05）：未发现 age 与 sbp_before (mmHg) 有统计学显著相关（区间 95% CI [-0.3874, 0.11]），不能断定无关联。",
+     "caveats": [
+      "相关 ≠ 因果：横断面数据无法确定方向性，也不能排除混杂。",
+      "Pearson r 只度量线性关联；非线性关系请结合散点图（figures）与 Spearman ρ 判断。",
+      "CI 为 Fisher z 区间；n 较小时区间很宽。"
+     ],
+     "ok": true
+    }
+   },
+   {
+    "id": "A04",
+    "type": "regression",
+    "question": "基线收缩压与分组对干预后收缩压的OLS回归",
+    "plan_origin": "explicit",
+    "plan_reason": null,
+    "alpha": 0.05,
+    "table_id": "t01",
+    "status": "complete",
+    "variables": {
+     "target": "sbp_after (mmHg)",
+     "predictors": [
+      "sbp_before (mmHg)",
+      "group"
+     ],
+     "units": {
+      "sbp_after (mmHg)": "mmHg",
+      "sbp_before (mmHg)": "mmHg",
+      "group": null
+     }
+    },
+    "data_scope": {
+     "table_id": "t01",
+     "n_total_rows": 61,
+     "n_used": 59,
+     "missing_excluded": 2,
+     "listwise_deletion": true,
+     "note": "OLS 采用成对完整行（listwise）；剔除数已记录"
+    },
+    "assumptions": {
+     "residual_normality": {
+      "ok": true,
+      "method": "dagostino_pearson",
+      "statistic": 80.076,
+      "p": 0.0,
+      "n": 59,
+      "alpha": 0.05,
+      "normal_at_alpha": false,
+      "secondary": {
+       "method": "jarque_bera",
+       "statistic": 1202.68,
+       "p": 0.0,
+       "normal_at_alpha": false
+      },
+      "reason": null,
+      "df": 2
+     },
+     "linearity_note": "线性设定由模型形式给定；残差-拟合图见 figures，若呈弯曲应改用非线性/加交互项",
+     "homoscedasticity_note": "未做正式检验；可用残差随拟合值扩散目视判断（见 figures/residual_plot.svg）"
+    },
+    "method_selection": {
+     "chosen": "ols",
+     "reasons": [
+      "连续型因变量 + 线性设定（OLS）"
+     ]
+    },
+    "test": {
+     "ok": true,
+     "method": "ols",
+     "n": 59,
+     "k_predictors": 2,
+     "df_residual": 56,
+     "coefficients": [
+      {
+       "term": "intercept",
+       "estimate": 4.54135,
+       "se": 23.8101,
+       "t": 0.190732,
+       "p": 0.849425,
+       "ci_low": -43.156,
+       "ci_high": 52.2387,
+       "significant_at_alpha": false
+      },
+      {
+       "term": "sbp_before (mmHg)",
+       "estimate": 1.05895,
+       "se": 0.155894,
+       "t": 6.79274,
+       "p": 7.61046e-09,
+       "ci_low": 0.746654,
+       "ci_high": 1.37124,
+       "significant_at_alpha": true
+      },
+      {
+       "term": "group=treatment",
+       "estimate": -24.1039,
+       "se": 3.30637,
+       "t": -7.29014,
+       "p": 1.14717e-09,
+       "ci_low": -30.7273,
+       "ci_high": -17.4804,
+       "significant_at_alpha": true
+      }
+     ],
+     "r_squared": 0.63599,
+     "adj_r_squared": 0.62299,
+     "f_statistic": 48.921,
+     "f_df1": 2,
+     "f_df2": 56,
+     "f_p": 5.14247e-13,
+     "residual_sd": 12.6805,
+     "ss_residual": 9004.56,
+     "ss_total": 24737.1,
+     "aic": 302.649,
+     "alpha": 0.05,
+     "alpha_note": "estimate/CI/t/p 以 alpha 为置信口径",
+     "residual_normality": {
+      "ok": true,
+      "method": "dagostino_pearson",
+      "statistic": 80.076,
+      "p": 0.0,
+      "n": 59,
+      "alpha": 0.05,
+      "normal_at_alpha": false,
+      "secondary": {
+       "method": "jarque_bera",
+       "statistic": 1202.68,
+       "p": 0.0,
+       "normal_at_alpha": false
+      },
+      "reason": null,
+      "df": 2
+     },
+     "target": "sbp_after (mmHg)",
+     "predictors": [
+      "sbp_before (mmHg)",
+      "group"
+     ],
+     "design_terms": [
+      "sbp_before (mmHg)",
+      "group=treatment"
+     ]
+    },
+    "effect_size": {
+     "primary": {
+      "name": "r_squared",
+      "value": 0.63599,
+      "note": "adj R²=0.62299；解释方差比例"
+     },
+     "secondary": {
+      "name": "adj_r_squared",
+      "value": 0.62299
+     }
+    },
+    "sensitivity": null,
+    "plot_data": {
+     "y": [
+      162.6,
+      144.2,
+      163.8,
+      152.8,
+      130.8,
+      142.1,
+      158.1,
+      149.0,
+      161.1,
+      123.9,
+      163.9,
+      140.6,
+      151.7,
+      153.6,
+      163.2,
+      160.6,
+      152.0,
+      130.3,
+      174.4,
+      134.6,
+      245.5,
+      116.0,
+      181.2,
+      147.6,
+      160.3,
+      160.6,
+      155.3,
+      135.5,
+      173.5,
+      141.8,
+      165.3,
+      159.9,
+      153.4,
+      156.5,
+      163.7,
+      148.8,
+      158.4,
+      119.2,
+      143.5,
+      145.0,
+      173.1,
+      126.4,
+      171.3,
+      140.1,
+      173.7,
+      136.7,
+      155.0,
+      120.3,
+      177.3,
+      130.7,
+      183.6,
+      155.2,
+      173.4,
+      167.0,
+      171.0,
+      119.8,
+      170.0,
+      149.5,
+      162.6
+     ],
+     "yhat": [
+      169.84300791193098,
+      136.52627889716896,
+      166.5602715095791,
+      150.186698119859,
+      141.25143279467278,
+      138.6441733502992,
+      168.3604817947398,
+      154.52838174877598,
+      162.00679843534908,
+      127.10164858073941,
+      166.4543767869226,
+      155.9050131433106,
+      153.0057470095456,
+      149.76311922923296,
+      167.93690290411377,
+      156.606167579867,
+      142.35048864327712,
+      131.4032235876172,
+      168.88995540802236,
+      146.26859338156805,
+      170.1606920799005,
+      116.30038686977522,
+      183.82111130259057,
+      147.5393300534462,
+      158.08869369705818,
+      151.3515400690806,
+      161.68911426737958,
+      126.25449079948729,
+      171.43142875177864,
+      141.07975197139896,
+      166.87795567754867,
+      146.48038282688108,
+      158.61816731034074,
+      144.1506989284378,
+      166.4543767869226,
+      147.6452247761027,
+      167.93690290411377,
+      138.43238390498615,
+      148.5581686579721,
+      158.2346970417539,
+      171.32553402912214,
+      120.8538599440052,
+      178.52637516976498,
+      141.07975197139896,
+      159.67711453690583,
+      135.8909105612299,
+      171.53732347443517,
+      126.9957538580829,
+      172.91395486896982,
+      124.77196468229616,
+      183.18574296665145,
+      157.17574981518877,
+      168.57227124005286,
+      158.1288023190974,
+      176.3025859939782,
+      135.8909105612299,
+      173.76111265022192,
+      149.86901395188946,
+      169.84300791193098
+     ]
+    },
+    "interpretation": {
+     "text": "问题：基线收缩压与分组对干预后收缩压的OLS回归。 OLS 回归：n=59（成对完整；剔除缺失 2 行），因变量 sbp_after (mmHg)，预测变量 sbp_before (mmHg)、group。 模型：R² = 0.636，调整 R² = 0.623，F(2, 56) = 48.92，p < 0.001（精确值 5.14e-13）；残差 SD = 12.68。 系数（以自变量每变化 1 个单位为尺度）：intercept：β = 4.541（95% CI [-43.16, 52.24]，p = 0.8494）；sbp_before (mmHg)：β = 1.059（95% CI [0.7467, 1.371]，p < 0.001（精确值 7.61e-09）），显著；group=treatment：β = -24.1（95% CI [-30.73, -17.48]，p < 0.001（精确值 1.15e-09）），显著。 残差正态性：dagostino_pearson=80.08，p < 0.001（精确值 0.00e+00）（拒绝正态 → 系数 p/CI 只能作近似，可考虑稳健标准误或变量变换；见限制说明）。 结论（α=0.05）：模型整体有统计学意义（F = 48.92，p < 0.001（精确值 5.14e-13）），sbp_after (mmHg) 的线性解释比例为 63.6%。",
+     "headline": "结论（α=0.05）：模型整体有统计学意义（F = 48.92，p < 0.001（精确值 5.14e-13）），sbp_after (mmHg) 的线性解释比例为 63.6%。",
+     "caveats": [
+      "线性设定是给定的：若关系呈曲线，R² 与系数会误导（看残差图）。",
+      "未正式检验同方差性：若残差随拟合值扩散，p 值与 CI 不可靠。",
+      "观察性数据中回归系数是条件平均关联，不是因果效应；预测变量间相关（共线性）会使系数不稳定。",
+      "R² 低不代表无关系，高点亦不代表因果。"
+     ],
+     "ok": true
+    }
+   }
+  ],
+  "analysis_plan": {
+   "alpha": 0.05,
+   "intents": {
+    "paired": 5,
+    "correlation": 4,
+    "regression": 5,
+    "chisq": 0,
+    "group": 7,
+    "descriptive": 1
+   },
+   "mentioned_columns": [
+    "group",
+    "age",
+    "sbp_before (mmHg)",
+    "sbp_after (mmHg)",
+    "cholesterol (mmol/L)"
+   ],
+   "explicit_requests": 4,
+   "notes": [
+    "显式请求 4 条（来自 case.json 请求字段）"
+   ],
+   "items": [
+    {
+     "type": "group_comparison",
+     "origin": "explicit",
+     "question": "干预后收缩压两组是否有差异",
+     "alpha": null,
+     "group": "group",
+     "value": "sbp_after (mmHg)",
+     "id": "A01",
+     "table_id": "t01"
+    },
+    {
+     "type": "paired_comparison",
+     "origin": "explicit",
+     "question": "干预前后收缩压是否变化（配对）",
+     "alpha": null,
+     "pair": [
+      "sbp_before (mmHg)",
+      "sbp_after (mmHg)"
+     ],
+     "id": "A02",
+     "table_id": "t01"
+    },
+    {
+     "type": "correlation",
+     "origin": "explicit",
+     "question": "年龄与基线收缩压的相关性",
+     "alpha": null,
+     "vars": [
+      "age",
+      "sbp_before (mmHg)"
+     ],
+     "predictors": [
+      "age",
+      "sbp_before (mmHg)"
+     ],
+     "id": "A03",
+     "table_id": "t01"
+    },
+    {
+     "type": "regression",
+     "origin": "explicit",
+     "question": "基线收缩压与分组对干预后收缩压的OLS回归",
+     "alpha": null,
+     "target": "sbp_after (mmHg)",
+     "predictors": [
+      "sbp_before (mmHg)",
+      "group"
+     ],
+     "id": "A04",
+     "table_id": "t01"
+    }
+   ]
+  },
+  "multiple_comparisons": {
+   "alpha": 0.05,
+   "primary_family": {
+    "method": "holm",
+    "family_size": 3,
+    "items": [
+     {
+      "id": "A01",
+      "question": "干预后收缩压两组是否有差异",
+      "p": 1.99547e-07,
+      "p_holm": 5.98641e-07,
+      "significant_raw": true,
+      "significant_holm": true
+     },
+     {
+      "id": "A02",
+      "question": "干预前后收缩压是否变化（配对）",
+      "p": 0.381261,
+      "p_holm": 0.51781,
+      "significant_raw": false,
+      "significant_holm": false
+     },
+     {
+      "id": "A03",
+      "question": "年龄与基线收缩压的相关性",
+      "p": 0.258905,
+      "p_holm": 0.51781,
+      "significant_raw": false,
+      "significant_holm": false
+     }
+    ],
+    "note": "主检验族按 Holm-Bonferroni 校正；主检验 p 仍按原假设逐条报告，校正后结论以 significant_holm 为准"
+   },
+   "posthoc": []
+  },
+  "crosscheck": {
+   "available": false,
+   "items": [],
+   "note": "当前运行环境未安装 scipy；全部统计量由内置 statlib.py（纯标准库）计算，已通过分位数/分布表与穷举对拍"
+  },
+  "figures": [
+   {
+    "analysis_id": "A01",
+    "rel_path": "figures/A01_sbp_after (mmHg)_by_group.svg",
+    "format": "svg",
+    "chart": "dot+mean_ci",
+    "encoding": "x=分组/变量，y=观测值/频数/残差；见标题与坐标轴标注",
+    "title": "干预后收缩压两组是否有差异"
+   },
+   {
+    "analysis_id": "A02",
+    "rel_path": "figures/A02_paired_slope.svg",
+    "format": "svg",
+    "chart": "paired_slope+mean_ci",
+    "encoding": "x=分组/变量，y=观测值/频数/残差；见标题与坐标轴标注",
+    "title": "干预前后收缩压是否变化（配对）"
+   },
+   {
+    "analysis_id": "A03",
+    "rel_path": "figures/A03_scatter_sbp_before (mmHg)_vs_age.svg",
+    "format": "svg",
+    "chart": "scatter+ols_line",
+    "encoding": "x=分组/变量，y=观测值/频数/残差；见标题与坐标轴标注",
+    "title": "年龄与基线收缩压的相关性"
+   },
+   {
+    "analysis_id": "A04",
+    "rel_path": "figures/A04_residual_vs_fitted.svg",
+    "format": "svg",
+    "chart": "residual_vs_fitted",
+    "encoding": "x=分组/变量，y=观测值/频数/残差；见标题与坐标轴标注",
+    "title": "基线收缩压与分组对干预后收缩压的OLS回归"
+   }
+  ],
+  "chart_choices": [
+   {
+    "analysis_id": "A01",
+    "chosen": "dot+mean_ci",
+    "why": "组间比较：点图显示全部分布，横线与误差线显示均值及 95% CI，避免只画柱状图掩盖分布",
+    "path": "/app/output\\figures\\A01_sbp_after (mmHg)_by_group.svg",
+    "not_chosen": [
+     "只画柱状图（掩盖分布与样本量）",
+     "饼图（连续变量不适用）"
+    ]
+   },
+   {
+    "analysis_id": "A02",
+    "chosen": "paired_slope+mean_ci",
+    "why": "配对设计：同一行两点的连线呈���个体变化方向，加粗点为均值与 95% CI",
+    "path": "/app/output\\figures\\A02_paired_slope.svg",
+    "not_chosen": [
+     "两独立柱（忽视配对结构）"
+    ]
+   },
+   {
+    "analysis_id": "A03",
+    "chosen": "scatter+ols_line",
+    "why": "两连续变量：散点图 + OLS 参考线，可同时看线性趋势、非线性与离群点",
+    "path": "/app/output\\figures\\A03_scatter_sbp_before (mmHg)_vs_age.svg",
+    "not_chosen": [
+     "折线连接散点（x 非有序时间变量时错误暗示趋势）"
+    ]
+   },
+   {
+    "analysis_id": "A04",
+    "chosen": "residual_vs_fitted",
+    "why": "回归诊断：残差-拟合图用于检查线性/同方差；点在 0 线两侧随机分布才支持线性设定",
+    "path": "/app/output\\figures\\A04_residual_vs_fitted.svg",
+    "not_chosen": [
+     "只给 R² 不给残差图（无法发现非线性/异方差）"
+    ]
+   }
+  ],
+  "interpretation": {
+   "alpha": 0.05,
+   "summary": "数据：1 张表，共 61 行；缺失单元格 5 个（不填补、不删行），精确重复行 1，异常值打标 4 个（不删除）。 共计划并执行 4 条统计检验（完成 4，未完成 0），α=0.05。 方法：A01（Mann-Whitney U 检验）；A02（Wilcoxon 符号秩检验）；A03（Spearman 秩相关）；A04（普通最小二乘回归）。 达到统计学显著的有：A01：干预后收缩压两组是否有差异（p < 0.001）。 未达显著的有：A02、A03。 所有结论均附效应量与置信区间；统计显著不等于实际意义，观察性数据不作因果推断。",
+   "headlines": [
+    "A01：结论（α=0.05）：在该显著性水平下，不同 group 组的 sbp_after (mmHg) 差异有统计学意义。",
+    "A02：结论（α=0.05）：配对差值无统计学意义，不能断言前后无变化。",
+    "A03：结论（α=0.05）：未发现 age 与 sbp_before (mmHg) 有统计学显著相关（区间 95% CI [-0.3874, 0.11]），不能断定无关联。",
+    "A04：结论（α=0.05）：模型整体有统计学意义（F = 48.92，p < 0.001（精确值 5.14e-13）），sbp_after (mmHg) 的线性解释比例为 63.6%。"
+   ],
+   "by_analysis": [
+    {
+     "analysis_id": "A01",
+     "type": "group_comparison",
+     "ok": true,
+     "headline": "结论（α=0.05）：在该显著性水平下，不同 group 组的 sbp_after (mmHg) 差异有统计学意义。",
+     "text": "问题：干预后收缩压两组是否有差异。 分组描述（sbp_after (mmHg)（单位：mmHg））：control 组 n=31，均值 165.5，SD 19.33，中位数 163.7；treatment 组 n=29，均值 141.3，SD 13.86，中位数 142.1。 假设检查：正态性 [control: dagostino_pearson=31.54, p < 0.001（精确值 1.42e-07）；treatment: dagostino_pearson=1.821, p = 0.4022]（判定：存在组拒绝正态（p<alpha））；方差齐性（Brown-Forsythe Levene）F=0.001539, p = 0.9688 → 方差齐。 方法选择：Mann-Whitney U 检验（Wilcoxon 秩和）。理由：k=2；存在组拒绝正态（p<alpha）；方差齐性=是。 Mann-Whitney U 检验 结果：U = 801.5（U_control = 801.5，U_treatment = 97.5），z = 5.2，p < 0.001（精确值 2.00e-07）（p 口径：normal_approx_with_continuity_and_tie_correction）；中位数差（control − treatment）= 21.6（单位：mmHg）。 效应量：rank-biserial r = 0.7831（|r|≥0.3 小, ≥0.5 中, ≥0.7 大（Cohen 1988 对 r 的惯例）；bootstrap 95% CI [0.6083, 0.9221]），Cliff's δ = 0.7831，bootstrap 95% CI [0.6083, 0.9221]。 结论（α=0.05）：在该显著性水平下，不同 group 组的 sbp_after (mmHg) 差异有统计学意义。 敏感性分析：剔除精确重复行后重算（n 减少 1 行）statistic=773.5，p < 0.001（精确值 2.98e-07） → 结论与主分析一致。 敏感性分析：剔除异常值后重算（n 减少 1 行）statistic=772.5，p < 0.001（精确值 3.23e-07） → 结论与主分析一致。",
+     "caveats": [
+      "统计显著不等于实际重要：需结合效应量 0.7831 与专业意义判断。",
+      "置信区间是均值差/参数的区间估计，不是个体观测值的取值范围（个体范围约 ±1.96·SD）。",
+      "观察性数据只能说明关联，不能表述为因果（除非设计为随机对照试验）。",
+      "样本量较小时检验效能低，非显著结果不能解读为'没有差异'。"
+     ]
+    },
+    {
+     "analysis_id": "A02",
+     "type": "paired_comparison",
+     "ok": true,
+     "headline": "结论（α=0.05）：配对差值无统计学意义，不能断言前后无变化。",
+     "text": "问题：干预前后收缩压是否变化（配对）。 配对样本 n=59（剔除任一缺失 2 行）；差值（sbp_before (mmHg) − sbp_after (mmHg)）均值 -2.073，SD 17.4，中位数 -3.1。假设检查：差值正态性 dagostino_pearson=43.43，p < 0.001（精确值 3.71e-10）。 方法选择：Wilcoxon 符号秩检验（配对结构：同一行两列相减；差值正态性判定 → wilcoxon_signed_rank）。 结果：W = 768.5（W+ = 768.5，W− = 1002），p = 0.3813（p 口径：normal_approx_with_continuity_and_tie_correction）；差值中位数 -3.1；符号秩效应量 r = -0.1316。 附：均值差的 t 区间 95% CI [-6.608, 2.462]（bootstrap 95% CI [-7.129, 1.665]），即使主检验为非参数也给出位置差区间便于解释。 结论（α=0.05）：配对差值无统计学意义，不能断言前后无变化。",
+     "caveats": [
+      "配对检验要求同一对象的两次测量一一对应；若配对关系错位，结果无效（已按行对齐）。",
+      "统计显著不等于实际重要，请结合 d_z 与最小临床/实际意义差判断。",
+      "差值分布若严重偏态，Wilcoxon 检验更合适（已按正态性自动选择）。"
+     ]
+    },
+    {
+     "analysis_id": "A03",
+     "type": "correlation",
+     "ok": true,
+     "headline": "结论（α=0.05）：未发现 age 与 sbp_before (mmHg) 有统计学显著相关（区间 95% CI [-0.3874, 0.11]），不能断定无关联。",
+     "text": "问题：年龄与基线收缩压的相关性。 有效样本 n=60（成对完整；剔除缺失 1 行）。假设检查：age 正态性 p = 0.4703，sbp_before (mmHg) 正态性 p = 0.0183。 方法选择：Spearman 秩相关（至少一变量正态性被拒绝或无法检验 → Spearman 秩相关）。 结果：Spearman ρ r = -0.1481，95% CI [-0.3874, 0.11]，p = 0.2589；r² = 0.02192（解释 2.192% 的方差）。 稳健性参考：Pearson r = -0.0653，p = 0.6201。 结论（α=0.05）：未发现 age 与 sbp_before (mmHg) 有统计学显著相关（区间 95% CI [-0.3874, 0.11]），不能断定无关联。",
+     "caveats": [
+      "相关 ≠ 因果：横断面数据无法确定方向性，也不能排除混杂。",
+      "Pearson r 只度量线性关联；非线性关系请结合散点图（figures）与 Spearman ρ 判断。",
+      "CI 为 Fisher z 区间；n 较小时区间很宽。"
+     ]
+    },
+    {
+     "analysis_id": "A04",
+     "type": "regression",
+     "ok": true,
+     "headline": "结论（α=0.05）：模型整体有统计学意义（F = 48.92，p < 0.001（精确值 5.14e-13）），sbp_after (mmHg) 的线性解释比例为 63.6%。",
+     "text": "问题：基线收缩压与分组对干预后收缩压的OLS回归。 OLS 回归：n=59（成对完整；剔除缺失 2 行），因变量 sbp_after (mmHg)，预测变量 sbp_before (mmHg)、group。 模型：R² = 0.636，调整 R² = 0.623，F(2, 56) = 48.92，p < 0.001（精确值 5.14e-13）；残差 SD = 12.68。 系数（以自变量每变化 1 个单位为尺度）：intercept：β = 4.541（95% CI [-43.16, 52.24]，p = 0.8494）；sbp_before (mmHg)：β = 1.059（95% CI [0.7467, 1.371]，p < 0.001（精确值 7.61e-09）），显著；group=treatment：β = -24.1（95% CI [-30.73, -17.48]，p < 0.001（精确值 1.15e-09）），显著。 残差正态性：dagostino_pearson=80.08，p < 0.001（精确值 0.00e+00）（拒绝正态 → 系数 p/CI 只能作近似，可考虑稳健标准误或变量变换；见限制说明）。 结论（α=0.05）：模型整体有统计学意义（F = 48.92，p < 0.001（精确值 5.14e-13）），sbp_after (mmHg) 的线性解释比例为 63.6%。",
+     "caveats": [
+      "线性设定是给定的：若关系呈曲线，R² 与系数会误导（看残差图）。",
+      "未正式检验同方差性：若残差随拟合值扩散，p 值与 CI 不可靠。",
+      "观察性数据中回归系数是条件平均关联，不是因果效应；预测变量间相关（共线性）会使系数不稳定。",
+      "R² 低不代表无关系，高点亦不代表因果。"
+     ]
+    }
+   ],
+   "limitations": [
+    "统计显著不等于实际重要：需结合效应量 0.7831 与专业意义判断。",
+    "置信区间是均值差/参数的区间估计，不是个体观测值的取值范围（个体范围约 ±1.96·SD）。",
+    "观察性数据只能说明关联，不能表述为因果（除非设计为随机对照试验）。",
+    "样本量较小时检验效能低，非显著结果不能解读为'没有差异'。",
+    "配对检验要求同一对象的两次测量一一对应；若配对关系错位，结果无效（已按行对齐）。",
+    "统计显著不等于实际重要，请结合 d_z 与最小临床/实际意义差判断。",
+    "差值分布若严重偏态，Wilcoxon 检验更合适（已按正态性自动选择）。",
+    "相关 ≠ 因果：横断面数据无法确定方向性，也不能排除混杂。",
+    "Pearson r 只度量线性关联；非线性关系请结合散点图（figures）与 Spearman ρ 判断。",
+    "CI 为 Fisher z 区间；n 较小时区间很宽。",
+    "线性设定是给定的：若关系呈曲线，R² 与系数会误导（看残差图）。",
+    "未正式检验同方差性：若残差随拟合值扩散，p 值与 CI 不可靠。",
+    "观察性数据中回归系数是条件平均关联，不是因果效应；预测变量间相关（共线性）会使系数不稳定。",
+    "R² 低不代表无关系，高点亦不代表因果。",
+    "数据存在精确重复行：主分析保留全部行，已用去重敏感性分析交叉核对；若重复源于录入错误，应以去重结果为口径并说明。",
+    "存在缺失值：未填补；各分析按所需字段成对/成组剔除并记录剔除数；若缺失非完全随机（MNAR），估计可能有偏。",
+    "回归为 OLS 线性设定：未做正式同方差检验与共线性诊断（VIF），残差图见 figures；样本内拟合不代表外推预测力。",
+    "多重比较：主检验族已做 Holm 校正（significant_holm）；校正后不显著而原始显著的条目应视为探索性发现。",
+    "本报告未做功效分析（power）与样本量估算；未涉及实验设计/论文写作（超出本题范围）。"
+   ],
+   "boundaries": [
+    "适用：结构化表格数据（CSV/TSV/XLSX/SQLite/JSON 内联表）的描述统计、两组/多组比较、配对比较、相关、简单/多元线性回归、列联表关联。",
+    "不适用：生存分析/删失数据、混合效应/重复测量方差分析、时间序列、因果推断（倾向评分/工具变量）、复杂抽样加权。",
+    "前提：行=观测单位且独立（配对设计除外）；数值列的缺失已按约定标记；分组变量水平在数据中可直接识别。"
+   ],
+   "next_steps": [
+    "如缺失比例高（>10%），建议补充缺失机制分析或敏感性分析（如多重插补——本包默认不做）。",
+    "如专业上存在重要混杂变量，建议在回归中加入协变量或做分层分析（确认变量后可重跑）。"
+   ]
+  },
+  "code": {
+   "scripts": [
+    "analyze.py",
+    "common.py",
+    "intake.py",
+    "qc.py",
+    "report.py",
+    "statlib.py",
+    "verify.py"
+   ],
+   "entrypoint": "SKILL.md 中 Step0–Step4 的 python3 命令",
+   "stdlib_only": true,
+   "python": "3.13.14"
+  },
+  "environment": {
+   "python": "3.13.14",
+   "platform": "win32",
+   "scipy_available": false,
+   "seed": 20261225,
+   "alpha": 0.05
+  },
+  "report": "# 统计分析与结果解读报告（demo-stat-001）\n\n> 生成时间：2026-12-25T13:50:44；显著性水平 α = 0.05；所有数字由本包脚本实时计算，未预置答案。\n\n## 0. 摘要\n\n数据：1 张表，共 61 行；缺失单元格 5 个（不填补、不删行），精确重复行 1，异常值打标 4 个（不删除）。 共计划并执行 4 条统计检验（完成 4，未完成 0），α=0.05。 方法：A01（Mann-Whitney U 检验）；A02（Wilcoxon 符号秩检验）；A03（Spearman 秩相关）；A04（普通最小二乘回归）。 达到统计学显著的有：A01：干预后收缩压两组是否有差异（p < 0.001）。 未达显著的有：A02、A03。 所有结论均附效应量与置信区间；统计显著不等于实际意义，观察性数据不作因果推断。\n\n## 1. 数据与质量检查（QC）\n\n### 表 t01（bp_study.csv）\n\n- 规模：61 行 × 6 列；类型：patient_id=text，group=categorical，age=numeric，sbp_before (mmHg)=numeric，sbp_after (mmHg)=numeric，cholesterol (mmol/L)=numeric\n- 单位（来自表头/数据字典）：sbp_before (mmHg)=mmHg，sbp_after (mmHg)=mmHg，cholesterol (mmol/L)=mmol/L\n- 缺失：共 5 个单元格（完整行 56 / 61）；逐列：cholesterol (mmol/L)=3(4.9%)，sbp_before (mmHg)=1(1.6%)，sbp_after (mmHg)=1(1.6%)\n- 重复：完全重复行 1；键（无）重复 0\n- 异常值打标（不删除）：age：IQR 1.5倍=0，极端3.0倍=0，修正z>3.5=0，sbp_before (mmHg)：IQR 1.5倍=1，极端3.0倍=0，修正z>3.5=1，sbp_after (mmHg)：IQR 1.5倍=1，极端3.0倍=1，修正z>3.5=1，cholesterol (mmol/L)：IQR 1.5倍=2，极端3.0倍=0，修正z>3.5=0\n\n清洗规则（无损、可追溯；不做填补/删行/缩尾）：\n\n- [C02] unify_minus_sign —— Unicode 负号（−/–/—/－）统一为 ASCII '-'（影响 4，范围 t01:columns_checked）\n- [C03] missing_token_to_empty —— 缺失标记（NA/N/A/null/./- 等）→ 空，纳入缺失计数；不填补（影响 3，范围 t01）\n- [C04] flag_exact_duplicates —— 完全重复行：保留全部行，_exact_dup=1 并记 duplicate_of；分析按'未去重'与'去重'双口径（影响 1，范围 t01）\n- [C05] flag_outliers_iqr_mad —— 异常值仅打标（IQR 1.5 倍围栏 ∪ 修正 z>3.5），不删除不缩尾（影响 4，范围 t01）\n- [C06] no_imputation_no_row_drop —— 缺失 5 个单元格保持不变（空），不填补、不整行删除（影响 5，范围 t01）\n\n## 2. 方法：假设检查与检验选择\n\n| 分析 | 问题 | 检验方法 | 选择理由 | 统计量 | p | 显著(α) |\n|---|---|---|---|---|---|---|\n| A01 | 干预后收缩压两组是否有差异 | Mann-Whitney U 检验（Wilcoxon 秩和） | k=2；存在组拒绝正态（p<alpha）；方差齐性=是 | 801.5 | 1.995e-07 | True |\n| A02 | 干预前后收缩压是否变化（配对） | Wilcoxon 符号秩检验 | 配对结构：同一行两列相减；差值正态性判定 → wilcoxon_signed_rank | 768.5 | 0.3813 | False |\n| A03 | 年龄与基线收缩压的相关性 | Spearman 秩相关 | 至少一变量正态性被拒绝或无法检验 → Spearman 秩相关 | -0.1481 | 0.2589 | False |\n| A04 | 基线收缩压与分组对干预后收缩压的OLS回归 | 普通最小二乘回归（OLS） | 连续型因变量 + 线性设定（OLS） | NA | NA | None |\n\n## 3. 逐条结果与解读\n\n### A01 干预后收缩压两组是否有差异\n\n- 类型：group_comparison；状态：complete；数据范围：{\"table_id\": \"t01\", \"n_total_rows\": 61, \"n_used\": 60, \"n_groups\": 2, \"groups_used\": [\"control\", \"treatment\"], \"groups_dropped_n_lt_2\": [], \"missing_excluded\": {\"group_empty\": 0, \"value_missing\": 1}, \"note\": \"仅剔除本分析两列中任一缺失的行；其余列缺失不影响\"}\n- 解读：问题：干预后收缩压两组是否有差异。 分组描述（sbp_after (mmHg)（单位：mmHg））：control 组 n=31，均值 165.5，SD 19.33，中位数 163.7；treatment 组 n=29，均值 141.3，SD 13.86，中位数 142.1。 假设检查：正态性 [control: dagostino_pearson=31.54, p < 0.001（精确值 1.42e-07）；treatment: dagostino_pearson=1.821, p = 0.4022]（判定：存在组拒绝正态（p<alpha））；方差齐性（Brown-Forsythe Levene）F=0.001539, p = 0.9688 → 方差齐。 方法选择：Mann-Whitney U 检验（Wilcoxon 秩和）。理由：k=2；存在组拒绝正态（p<alpha）；方差齐性=是。 Mann-Whitney U 检验 结果：U = 801.5（U_control = 801.5，U_treatment = 97.5），z = 5.2，p < 0.001（精确值 2.00e-07）（p 口径：normal_approx_with_continuity_and_tie_correction）；中位数差（control − treatment）= 21.6（单位：mmHg）。 效应量：rank-biserial r = 0.7831（|r|≥0.3 小, ≥0.5 中, ≥0.7 大（Cohen 1988 对 r 的惯例）；bootstrap 95% CI [0.6083, 0.9221]），Cliff's δ = 0.7831，bootstrap 95% CI [0.6083, 0.9221]。 结论（α=0.05）：在该显著性水平下，不同 group 组的 sbp_after (mmHg) 差异有统计学意义。 敏感性分析：剔除精确重复行后重算（n 减少 1 行）statistic=773.5，p < 0.001（精确值 2.98e-07） → 结论与主分析一致。 敏感性分析：剔除异常值后重算（n 减少 1 行）statistic=772.5，p < 0.001（精确值 3.23e-07） → 结论与主分析一致。\n- 注意：统计显著不等于实际重要：需结合效应量 0.7831 与专业意义判断。\n- 注意：置信区间是均值差/参数的区间估计，不是个体观测值的取值范围（个体范围约 ±1.96·SD）。\n- 注意：观察性数据只能说明关联，不能表述为因果（除非设计为随机对照试验）。\n- 注意：样本量较小时检验效能低，非显著结果不能解读为'没有差异'。\n- 敏感性：{\"deduplicated_rows\": {\"ok\": true, \"method\": \"mann_whitney_u\", \"statistic\": 773.5, \"p\": 2.97826e-07, \"significant\": true, \"n_removed\": 1, \"same_conclusion\": true}, \"outliers_excluded\": {\"ok\": true, \"method\": \"mann_whitney_u\", \"statistic\": 772.5, \"p\": 3.22619e-07, \"significant\": true, \"n_removed\": 1, \"same_conclusion\": true}}\n\n### A02 干预前后收缩压是否变化（配对）\n\n- 类型：paired_comparison；状态：complete；数据范围：{\"table_id\": \"t01\", \"n_total_rows\": 61, \"n_pairs_used\": 59, \"missing_excluded\": {\"a_missing\": 1, \"b_missing\": 1, \"either_missing\": 2}}\n- 解读：问题：干预前后收缩压是否变化（配对）。 配对样本 n=59（剔除任一缺失 2 行）；差值（sbp_before (mmHg) − sbp_after (mmHg)）均值 -2.073，SD 17.4，中位数 -3.1。假设检查：差值正态性 dagostino_pearson=43.43，p < 0.001（精确值 3.71e-10）。 方法选择：Wilcoxon 符号秩检验（配对结构：同一行两列相减；差值正态性判定 → wilcoxon_signed_rank）。 结果：W = 768.5（W+ = 768.5，W− = 1002），p = 0.3813（p 口径：normal_approx_with_continuity_and_tie_correction）；差值中位数 -3.1；符号秩效应量 r = -0.1316。 附：均值差的 t 区间 95% CI [-6.608, 2.462]（bootstrap 95% CI [-7.129, 1.665]），即使主检验为非参数也给出位置差区间便于解释。 结论（α=0.05）：配对差值无统计学意义，不能断言前后无变化。\n- 注意：配对检验要求同一对象的两次测量一一对应；若配对关系错位，结果无效（已按行对齐）。\n- 注意：统计显著不等于实际重要，请结合 d_z 与最小临床/实际意义差判断。\n- 注意：差值分布若严重偏态，Wilcoxon 检验更合适（已按正态性自动选择）。\n- 敏感性：{\"deduplicated_rows\": {\"ok\": true, \"method\": \"wilcoxon_signed_rank\", \"n_nonzero\": 58, \"n_zero_dropped\": 0, \"w_plus\": 750.5, \"w_minus\": 960.5, \"statistic\": 750.5, \"z\": -0.809081, \"p\": 0.418468, \"p_method\": \"normal_approx_with_continuity_and_tie_correction\", \"alpha\": 0.05, \"significant_at_alpha\": false, \"median_diff\": -2.5, \"same_conclusion\": true}}\n\n### A03 年龄与基线收缩压的相关性\n\n- 类型：correlation；状态：complete；数据范围：{\"table_id\": \"t01\", \"n_total_rows\": 61, \"n_used\": 60, \"missing_excluded\": 1}\n- 解读：问题：年龄与基线收缩压的相关性。 有效样本 n=60（成对完整；剔除缺失 1 行）。假设检查：age 正态性 p = 0.4703，sbp_before (mmHg) 正态性 p = 0.0183。 方法选择：Spearman 秩相关（至少一变量正态性被拒绝或无法检验 → Spearman 秩相关）。 结果：Spearman ρ r = -0.1481，95% CI [-0.3874, 0.11]，p = 0.2589；r² = 0.02192（解释 2.192% 的方差）。 稳健性参考：Pearson r = -0.0653，p = 0.6201。 结论（α=0.05）：未发现 age 与 sbp_before (mmHg) 有统计学显著相关（区间 95% CI [-0.3874, 0.11]），不能断定无关联。\n- 注意：相关 ≠ 因果：横断面数据无法确定方向性，也不能排除混杂。\n- 注意：Pearson r 只度量线性关联；非线性关系请结合散点图（figures）与 Spearman ρ 判断。\n- 注意：CI 为 Fisher z 区间；n 较小时区间很宽。\n- 敏感性：{\"deduplicated_rows\": {\"ok\": true, \"method\": \"spearman\", \"n\": 59, \"statistic\": -0.147498, \"r\": -0.147498, \"r_squared\": 0.0217557, \"p\": 0.264926, \"alpha\": 0.05, \"significant_at_alpha\": false, \"ci\": {\"low\": -0.388891, \"high\": 0.112847}, \"ci_method\": \"fisher_z\", \"df\": 57, \"rho\": -0.147498, \"note\": \"p/CI 由秩的 Pearson 近似（t 分布 df=n-2；CI 为 Fisher z）\", \"same_conclusion\": true}}\n\n### A04 基线收缩压与分组对干预后收缩压的OLS回归\n\n- 类型：regression；状态：complete；数据范围：{\"table_id\": \"t01\", \"n_total_rows\": 61, \"n_used\": 59, \"missing_excluded\": 2, \"listwise_deletion\": true, \"note\": \"OLS 采用成对完整行（listwise）；剔除数已记录\"}\n- 解读：问题：基线收缩压与分组对干预后收缩压的OLS回归。 OLS 回归：n=59（成对完整；剔除缺失 2 行），因变量 sbp_after (mmHg)，预测变量 sbp_before (mmHg)、group。 模型：R² = 0.636，调整 R² = 0.623，F(2, 56) = 48.92，p < 0.001（精确值 5.14e-13）；残差 SD = 12.68。 系数（以自变量每变化 1 个单位为尺度）：intercept：β = 4.541（95% CI [-43.16, 52.24]，p = 0.8494）；sbp_before (mmHg)：β = 1.059（95% CI [0.7467, 1.371]，p < 0.001（精确值 7.61e-09）），显著；group=treatment：β = -24.1（95% CI [-30.73, -17.48]，p < 0.001（精确值 1.15e-09）），显著。 残差正态性：dagostino_pearson=80.08，p < 0.001（精确值 0.00e+00）（拒绝正态 → 系数 p/CI 只能作近似，可考虑稳健标准误或变量变换；见限制说明）。 结论（α=0.05）：模型整体有统计学意义（F = 48.92，p < 0.001（精确值 5.14e-13）），sbp_after (mmHg) 的线性解释比例为 63.6%。\n- 注意：线性设定是给定的：若关系呈曲线，R² 与系数会误导（看残差图）。\n- 注意：未正式检验同方差性：若残差随拟合值扩散，p 值与 CI 不可靠。\n- 注意：观察性数据中回归系数是条件平均关联，不是因果效应；预测变量间相关（共线性）会使系数不稳定。\n- 注意：R² 低不代表无关系，高点亦不代表因果。\n\n## 4. 多重比较\n\n- A01：原始 p=1.995e-07，Holm 校正 p=5.986e-07（校正后显著）\n- A02：原始 p=0.3813，Holm 校正 p=0.5178（校正后不显著）\n- A03：原始 p=0.2589，Holm 校正 p=0.5178（校正后不显著）\n\n## 5. 图表（decision：为什么画这种图）\n\n- A01：选择 `dot+mean_ci`——组间比较：点图显示全部分布，横线与误差线显示均值及 95% CI，避免只画柱状图掩盖分布；未选：只画柱状图（掩盖分布与样本量）、饼图（连续变量不适用）\n- A02：选择 `paired_slope+mean_ci`——配对设计：同一行两点的连线呈���个体变化方向，加粗点为均值与 95% CI；未选：两独立柱（忽视配对结构）\n- A03：选择 `scatter+ols_line`——两连续变量：散点图 + OLS 参考线，可同时看线性趋势、非线性与离群点；未选：折线连接散点（x 非有序时间变量时错误暗示趋势）\n- A04：选择 `residual_vs_fitted`——回归诊断：残差-拟合图用于检查线性/同方差；点在 0 线两侧随机分布才支持线性设定；未选：只给 R² 不给残差图（无法发现非线性/异方差）\n\n- 图：`figures/A01_sbp_after (mmHg)_by_group.svg`（dot+mean_ci）\n- 图：`figures/A02_paired_slope.svg`（paired_slope+mean_ci）\n- 图：`figures/A03_scatter_sbp_before (mmHg)_vs_age.svg`（scatter+ols_line）\n- 图：`figures/A04_residual_vs_fitted.svg`（residual_vs_fitted）\n\n## 6. 解释、限制与适用边界\n\n- 限制：统计显著不等于实际重要：需结合效应量 0.7831 与专业意义判断。\n- 限制：置信区间是均值差/参数的区间估计，不是个体观测值的取值范围（个体范围约 ±1.96·SD）。\n- 限制：观察性数据只能说明关联，不能表述为因果（除非设计为随机对照试验）。\n- 限制：样本量较小时检验效能低，非显著结果不能解读为'没有差异'。\n- 限制：配对检验要求同一对象的两次测量一一对应；若配对关系错位，结果无效（已按行对齐）。\n- 限制：统计显著不等于实际重要，请结合 d_z 与最小临床/实际意义差判断。\n- 限制：差值分布若严重偏态，Wilcoxon 检验更合适（已按正态性自动选择）。\n- 限制：相关 ≠ 因果：横断面数据无法确定方向性，也不能排除混杂。\n- 限制：Pearson r 只度量线性关联；非线性关系请结合散点图（figures）与 Spearman ρ 判断。\n- 限制：CI 为 Fisher z 区间；n 较小时区间很宽。\n- 限制：线性设定是给定的：若关系呈曲线，R² 与系数会误导（看残差图）。\n- 限制：未正式检验同方差性：若残差随拟合值扩散，p 值与 CI 不可靠。\n- 限制：观察性数据中回归系数是条件平均关联，不是因果效应；预测变量间相关（共线性）会使系数不稳定。\n- 限制：R² 低不代表无关系，高点亦不代表因果。\n- 限制：数据存在精确重复行：主分析保留全部行，已用去重敏感性分析交叉核对；若重复源于录入错误，应以去重结果为口径并说明。\n- 限制：存在缺失值：未填补；各分析按所需字段成对/成组剔除并记录剔除数；若缺失非完全随机（MNAR），估计可能有偏。\n- 限制：回归为 OLS 线性设定：未做正式同方差检验与共线性诊断（VIF），残差图见 figures；样本内拟合不代表外推预测力。\n- 限制：多重比较：主检验族已做 Holm 校正（significant_holm）；校正后不显著而原始显著的条目应视为探索性发现。\n- 限制：本报告未做功效分析（power）与样本量估算；未涉及实验设计/论文写作（超出本题范围）。\n- 边界：适用：结构化表格数据（CSV/TSV/XLSX/SQLite/JSON 内联表）的描述统计、两组/多组比较、配对比较、相关、简单/多元线性回归、列联表关联。\n- 边界：不适用：生存分析/删失数据、混合效应/重复测量方差分析、时间序列、因果推断（倾向评分/工具变量）、复杂抽样加权。\n- 边界：前提：行=观测单位且独立（配对设计除外）；数值列的缺失已按约定标记；分组变量水平在数据中可直接识别。\n- 建议下一步：如缺失比例高（>10%），建议补充缺失机制分析或敏感性分析（如多重插补——本包默认不做）。\n- 建议下一步：如专业上存在重要混杂变量，建议在回归中加入协变量或做分层分析（确认变量后可重跑）。\n\n## 7. 可复现信息\n\n- 运行环境：{\"python\": \"3.13.14\", \"platform\": \"win32\", \"scipy_available\": false, \"seed\": 20261225, \"alpha\": 0.05}\n- 随机种子（bootstrap）：20261225；B=600\n- 输入文件 SHA-256：[{\"path\": \"bp_study.csv\", \"sha256\": \"b15f8c03411d90637e26d1b6e35b8fbecdad0b22836f0c58043dad23e6bc0ce7\"}, {\"path\": \"case.json\", \"sha256\": \"01a835c40d8d04a2ded5618df2b92377bf7bf6642fa2c20f6bbe25e2d22e5c97\"}, {\"path\": \"task.md\", \"sha256\": \"1199641940ee6a5c43aaa1e7af3a767f29788a576511f4debc2b94ca6767f343\"}]\n- 产物：[\"/app/output\\\\raw_snapshot.json\", \"/app/output\\\\cleaned_t01.csv\", \"/app/output\\\\figures\\\\A01_sbp_after (mmHg)_by_group.svg\", \"/app/output\\\\figures\\\\A02_paired_slope.svg\", \"/app/output\\\\figures\\\\A03_scatter_sbp_before (mmHg)_vs_age.svg\", \"/app/output\\\\figures\\\\A04_residual_vs_fitted.svg\"]\n- 脚本：{\"scripts\": [\"analyze.py\", \"common.py\", \"intake.py\", \"qc.py\", \"report.py\", \"statlib.py\", \"verify.py\"], \"entrypoint\": \"SKILL.md 中 Step0–Step4 的 python3 命令\", \"stdlib_only\": true, \"python\": \"3.13.14\"}\n\n## 8. 未解决问题与需人工确认\n\n",
+  "status_note": {
+   "status": "complete",
+   "complete_analyses": 4,
+   "planned_analyses": 4,
+   "note": "complete=全部计划分析完成；partial=部分完成或只有描述统计；failed=无可用数据"
+  },
+  "contract_fill": {
+   "fields": [
+    "case_id",
+    "status",
+    "cleaned_data",
+    "descriptive_statistics",
+    "statistical_tests",
+    "effect_sizes",
+    "confidence_intervals",
+    "interpretation",
+    "charts",
+    "data_quality",
+    "claims",
+    "uncertainties"
+   ],
+   "filled_by_report": [
+    "cleaned_data",
+    "descriptive_statistics",
+    "statistical_tests",
+    "effect_sizes",
+    "confidence_intervals",
+    "interpretation",
+    "charts",
+    "data_quality"
+   ],
+   "already_present": [],
+   "spec_notes": {}
+  },
+  "verification": {
+   "verdict": "PASS",
+   "checks": [
+    {
+     "id": "V01_contract_fields",
+     "passed": true,
+     "detail": "fields=12 missing=[] none=[]"
+    },
+    {
+     "id": "V02_status",
+     "passed": true,
+     "detail": "status='complete' complete=4/4"
+    },
+    {
+     "id": "V03_case_id",
+     "passed": true,
+     "detail": "result='demo-stat-001' case='demo-stat-001'"
+    },
+    {
+     "id": "V04_structure",
+     "passed": true,
+     "detail": "problems=none"
+    },
+    {
+     "id": "V05_descriptives_recompute",
+     "passed": true,
+     "detail": "mismatches=none"
+    },
+    {
+     "id": "V06_test_recompute",
+     "passed": true,
+     "detail": "recomputed=3 mismatches=none"
+    },
+    {
+     "id": "V07_ci_consistency",
+     "passed": true,
+     "detail": "problems=none"
+    },
+    {
+     "id": "V08_effect_size_recompute",
+     "passed": true,
+     "detail": "problems=none"
+    },
+    {
+     "id": "V09_no_imputation_no_drop",
+     "passed": true,
+     "detail": "problems=none"
+    },
+    {
+     "id": "V10_report_traceable",
+     "passed": true,
+     "detail": "problems=none"
+    },
+    {
+     "id": "V11_evidence_files",
+     "passed": true,
+     "detail": "problems=none"
+    },
+    {
+     "id": "V12_conclusions_consistent",
+     "passed": true,
+     "detail": "problems=none"
+    },
+    {
+     "id": "V13_multiple_comparisons",
+     "passed": true,
+     "detail": "family=3 problems=none"
+    }
+   ],
+   "n_checks": 13,
+   "n_passed": 13,
+   "generated_at": "2026-12-25T13:50:44",
+   "alpha": 0.05
+  }
+ },
+ "claims": [
+  {
+   "claim_id": "CL01",
+   "analysis_id": "A01",
+   "claim": "结论（α=0.05）：在该显著性水平下，不同 group 组的 sbp_after (mmHg) 差异有统计学意义。",
+   "statement": "问题：干预后收缩压两组是否有差异。 分组描述（sbp_after (mmHg)（单位：mmHg））：control 组 n=31，均值 165.5，SD 19.33，中位数 163.7；treatment 组 n=29，均值 141.3，SD 13.86，中位数 142.1。 假设检查：正态性 [control: dagostino_pearson=31.54, p < 0.001（精确值 1.42e-07）；treatment: dagostino_pearson=1.821, p = 0.4022]（判定：存在组拒绝正态（p<alpha））；方差齐性（Brown-Forsythe Levene）F=0.001539, p = 0.9688 → 方差齐。 方法选择：Mann-Whitney U 检验（Wilcoxon 秩和）。理由：k=2；存在组拒绝正态（p<alpha）；方差齐性=是。 Mann-Whitney U 检验 结果：U = 801.5（U_control = 801.5，U_treatment = 97.5），z = 5.2，p < 0.001（精确值 2.00e-07）（p 口径：normal_approx_with_continuity_and_tie_correction）；中位数差（control − treatment）= 21.6（单位：mmHg）。 效应量：rank-biserial r = 0.7831（|r|≥0.3 小, ≥0.5 中, ≥0.7 大（Cohen 1988 对 r 的惯例）；bootstrap 95% CI [0.6083, 0.9221]），Cliff's δ = 0.7831，bootstrap 95% CI [0.6083, 0.9221]。 结论（α=0.05）：在该显著性水平下，不同 group 组的 sbp_after (mmHg) 差异有统计学意义。 敏感性分析：剔除精确重复行后重算（n 减少 1 行）statistic=773.5，p < 0.001（精确值 2.98e-07） → 结论与主分析一致。 敏感性分析：剔除异常值后重算（n 减少 1 行）statistic=772.5，p < 0.001（精确值 3.23e-07） → 结论与主分析一致。",
+   "evidence": {
+    "method": "mann_whitney_u",
+    "statistic": 801.5,
+    "p": 1.99547e-07,
+    "alpha": 0.05,
+    "effect_size": "rank_biserial",
+    "effect_value": 0.783092,
+    "ci": null
+   },
+   "strength": "significant",
+   "status": "supported_by_computation"
+  },
+  {
+   "claim_id": "CL02",
+   "analysis_id": "A02",
+   "claim": "结论（α=0.05）：配对差值无统计学意义，不能断言前后无变化。",
+   "statement": "问题：干预前后收缩压是否变化（配对）。 配对样本 n=59（剔除任一缺失 2 行）；差值（sbp_before (mmHg) − sbp_after (mmHg)）均值 -2.073，SD 17.4，中位数 -3.1。假设检查：差值正态性 dagostino_pearson=43.43，p < 0.001（精确值 3.71e-10）。 方法选择：Wilcoxon 符号秩检验（配对结构：同一行两列相减；差值正态性判定 → wilcoxon_signed_rank）。 结果：W = 768.5（W+ = 768.5，W− = 1002），p = 0.3813（p 口径：normal_approx_with_continuity_and_tie_correction）；差值中位数 -3.1；符号秩效应量 r = -0.1316。 附：均值差的 t 区间 95% CI [-6.608, 2.462]（bootstrap 95% CI [-7.129, 1.665]），即使主检验为非参数也给出位置差区间便于解释。 结论（α=0.05）：配对差值无统计学意义，不能断言前后无变化。",
+   "evidence": {
+    "method": "wilcoxon_signed_rank",
+    "statistic": 768.5,
+    "p": 0.381261,
+    "alpha": 0.05,
+    "effect_size": "wilcoxon_rank_biserial_r",
+    "effect_value": -0.131638,
+    "ci": {
+     "level": 0.95,
+     "low": -6.60759,
+     "high": 2.46183,
+     "method": "t_interval_on_paired_diff"
+    }
+   },
+   "strength": "null_result",
+   "status": "supported_by_computation"
+  },
+  {
+   "claim_id": "CL03",
+   "analysis_id": "A03",
+   "claim": "结论（α=0.05）：未发现 age 与 sbp_before (mmHg) 有统计学显著相关（区间 95% CI [-0.3874, 0.11]），不能断定无关联。",
+   "statement": "问题：年龄与基线收缩压的相关性。 有效样本 n=60（成对完整；剔除缺失 1 行）。假设检查：age 正态性 p = 0.4703，sbp_before (mmHg) 正态性 p = 0.0183。 方法选择：Spearman 秩相关（至少一变量正态性被拒绝或无法检验 → Spearman 秩相关）。 结果：Spearman ρ r = -0.1481，95% CI [-0.3874, 0.11]，p = 0.2589；r² = 0.02192（解释 2.192% 的方差）。 稳健性参考：Pearson r = -0.0653，p = 0.6201。 结论（α=0.05）：未发现 age 与 sbp_before (mmHg) 有统计学显著相关（区间 95% CI [-0.3874, 0.11]），不能断定无关联。",
+   "evidence": {
+    "method": "spearman",
+    "statistic": -0.148061,
+    "p": 0.258905,
+    "alpha": 0.05,
+    "effect_size": "rho_squared",
+    "effect_value": 0.021922,
+    "ci": {
+     "low": -0.38742,
+     "high": 0.11
+    }
+   },
+   "strength": "null_result",
+   "status": "supported_by_computation"
+  },
+  {
+   "claim_id": "CL04",
+   "analysis_id": "A04",
+   "claim": "结论（α=0.05）：模型整体有统计学意义（F = 48.92，p < 0.001（精确值 5.14e-13）），sbp_after (mmHg) 的线性解释比例为 63.6%。",
+   "statement": "问题：基线收缩压与分组对干预后收缩压的OLS回归。 OLS 回归：n=59（成对完整；剔除缺失 2 行），因变量 sbp_after (mmHg)，预测变量 sbp_before (mmHg)、group。 模型：R² = 0.636，调整 R² = 0.623，F(2, 56) = 48.92，p < 0.001（精确值 5.14e-13）；残差 SD = 12.68。 系数（以自变量每变化 1 个单位为尺度）：intercept：β = 4.541（95% CI [-43.16, 52.24]，p = 0.8494）；sbp_before (mmHg)：β = 1.059（95% CI [0.7467, 1.371]，p < 0.001（精确值 7.61e-09）），显著；group=treatment：β = -24.1（95% CI [-30.73, -17.48]，p < 0.001（精确值 1.15e-09）），显著。 残差正态性：dagostino_pearson=80.08，p < 0.001（精确值 0.00e+00）（拒绝正态 → 系数 p/CI 只能作近似，可考虑稳健标准误或变量变换；见限制说明）。 结论（α=0.05）：模型整体有统计学意义（F = 48.92，p < 0.001（精确值 5.14e-13）），sbp_after (mmHg) 的线性解释比例为 63.6%。",
+   "evidence": {
+    "method": "ols",
+    "statistic": 48.921,
+    "p": 5.14247e-13,
+    "alpha": 0.05,
+    "effect_size": "r_squared",
+    "effect_value": 0.63599,
+    "ci": null
+   },
+   "strength": "significant",
+   "status": "supported_by_computation"
+  },
+  {
+   "claim_id": "CL05",
+   "analysis_id": null,
+   "claim": "表 t01 存在 5 个缺失单元格、1 条精确重复行（仅标记未删除）",
+   "statement": "QC 统计直接来自清洗表；清洗不填补不删行。",
+   "evidence": {
+    "table_id": "t01",
+    "missing": 5,
+    "duplicates": 1
+   },
+   "strength": "descriptive",
+   "status": "supported_by_computation"
+  }
+ ],
+ "uncertainties": [
+  {
+   "id": "U-A01-normality",
+   "topic": "A01：正态性假设不满足，已改用秩检验",
+   "detail": "存在组拒绝正态（p<alpha）",
+   "action": "结论针对分布位置（中位数/秩），不外推到均值差；若需均值差请报告 bootstrap CI",
+   "where": "t01"
+  }
+ ],
+ "changelog": [
+  {
+   "at": "2026-12-25T13:50:43",
+   "stage": "intake",
+   "msg": "parsed 1 table(s) from 3 file(s)"
+  },
+  {
+   "at": "2026-12-25T13:50:43",
+   "stage": "qc",
+   "msg": "profiled 1 table(s); missing=5, dup_rows=1, flagged_outliers=4"
+  },
+  {
+   "at": "2026-12-25T13:50:43",
+   "stage": "analyze",
+   "msg": "planned 4 analysis(es); completed 4; alpha=0.05"
+  },
+  {
+   "at": "2026-12-25T13:50:44",
+   "stage": "report",
+   "msg": "interpreted 4 analyses; filled 8 contract field(s); status=complete; figures=4"
+  },
+  {
+   "at": "2026-12-25T13:50:44",
+   "stage": "verify",
+   "msg": "verdict=PASS (13/13 checks passed)"
+  }
+ ],
+ "cleaned_data": {
+  "cleaned_files": [
+   "/app/output\\cleaned_t01.csv"
+  ],
+  "cleaning_rules": [
+   {
+    "rule_id": "C02",
+    "stage": "qc",
+    "action": "unify_minus_sign",
+    "detail": "Unicode 负号（−/–/—/－）统一为 ASCII '-'",
+    "rows_or_cells_affected": 4,
+    "scope": "t01:columns_checked",
+    "destructive": false
+   },
+   {
+    "rule_id": "C03",
+    "stage": "qc",
+    "action": "missing_token_to_empty",
+    "detail": "缺失标记（NA/N/A/null/./- 等）→ 空，纳入缺失计数；不填补",
+    "rows_or_cells_affected": 3,
+    "scope": "t01",
+    "destructive": false
+   },
+   {
+    "rule_id": "C04",
+    "stage": "qc",
+    "action": "flag_exact_duplicates",
+    "detail": "完全重复行：保留全部行，_exact_dup=1 并记 duplicate_of；分析按'未去重'与'去重'双口径",
+    "rows_or_cells_affected": 1,
+    "scope": "t01",
+    "destructive": false
+   },
+   {
+    "rule_id": "C05",
+    "stage": "qc",
+    "action": "flag_outliers_iqr_mad",
+    "detail": "异常值仅打标（IQR 1.5 倍围栏 ∪ 修正 z>3.5），不删除不缩尾",
+    "rows_or_cells_affected": 4,
+    "scope": "t01",
+    "destructive": false
+   },
+   {
+    "rule_id": "C06",
+    "stage": "qc",
+    "action": "no_imputation_no_row_drop",
+    "detail": "缺失 5 个单元格保持不变（空），不填补、不整行删除",
+    "rows_or_cells_affected": 5,
+    "scope": "t01",
+    "destructive": false
+   }
+  ],
+  "qc_summary": [
+   {
+    "table_id": "t01",
+    "n_rows": 61,
+    "missing_cells": 5,
+    "dup_rows": 1
+   }
+  ]
+ },
+ "descriptive_statistics": {
+  "alpha": 0.05,
+  "tables": [
+   {
+    "table_id": "t01",
+    "source": {
+     "path": "bp_study.csv",
+     "sheet": null,
+     "sqlite_table": null
+    },
+    "n_rows": 61,
+    "columns": {
+     "patient_id": {
+      "n": 61,
+      "n_unique": 60,
+      "counts": {
+       "P001": 2,
+       "P002": 1,
+       "P003": 1,
+       "P004": 1,
+       "P005": 1,
+       "P006": 1,
+       "P007": 1,
+       "P008": 1,
+       "P009": 1,
+       "P010": 1,
+       "P011": 1,
+       "P012": 1,
+       "P013": 1,
+       "P014": 1,
+       "P015": 1
+      }
+     },
+     "group": {
+      "n": 61,
+      "n_unique": 2,
+      "counts": {
+       "control": 31,
+       "treatment": 30
+      }
+     },
+     "age": {
+      "n": 61,
+      "mean": 50.8689,
+      "sd": 8.94516,
+      "variance": 80.0158,
+      "se": 1.14531,
+      "median": 51.0,
+      "min": 34.0,
+      "max": 73.0,
+      "q1": 44.0,
+      "q3": 58.0,
+      "iqr": 14.0,
+      "skewness": -0.0486705,
+      "kurtosis_excess": -0.66268,
+      "ci_mean": {
+       "level": 0.95,
+       "method": "t_interval",
+       "low": 48.5779,
+       "high": 53.1598,
+       "df": 60,
+       "t_crit": 2.0003
+      },
+      "alpha": 0.05
+     },
+     "sbp_before (mmHg)": {
+      "n": 60,
+      "mean": 152.34,
+      "sd": 10.6619,
+      "variance": 113.676,
+      "se": 1.37644,
+      "median": 154.45,
+      "min": 119.8,
+      "max": 169.3,
+      "q1": 146.8,
+      "q3": 159.2,
+      "iqr": 12.4,
+      "skewness": -0.819509,
+      "kurtosis_excess": 0.504573,
+      "ci_mean": {
+       "level": 0.95,
+       "method": "t_interval",
+       "low": 149.586,
+       "high": 155.094,
+       "df": 59,
+       "t_crit": 2.001
+      },
+      "alpha": 0.05
+     },
+     "sbp_after (mmHg)": {
+      "n": 60,
+      "mean": 153.825,
+      "sd": 20.7443,
+      "variance": 430.328,
+      "se": 2.67808,
+      "median": 155.1,
+      "min": 116.0,
+      "max": 245.5,
+      "q1": 141.5,
+      "q3": 163.825,
+      "iqr": 22.325,
+      "skewness": 1.13099,
+      "kurtosis_excess": 4.69016,
+      "ci_mean": {
+       "level": 0.95,
+       "method": "t_interval",
+       "low": 148.466,
+       "high": 159.184,
+       "df": 59,
+       "t_crit": 2.001
+      },
+      "alpha": 0.05
+     },
+     "cholesterol (mmol/L)": {
+      "n": 58,
+      "mean": 5.10897,
+      "sd": 0.60425,
+      "variance": 0.365118,
+      "se": 0.0793419,
+      "median": 5.1,
+      "min": 3.59,
+      "max": 6.23,
+      "q1": 4.8125,
+      "q3": 5.55,
+      "iqr": 0.7375,
+      "skewness": -0.300131,
+      "kurtosis_excess": -0.2,
+      "ci_mean": {
+       "level": 0.95,
+       "method": "t_interval",
+       "low": 4.95009,
+       "high": 5.26784,
+       "df": 57,
+       "t_crit": 2.00247
+      },
+      "alpha": 0.05
+     }
+    }
+   }
+  ]
+ },
+ "statistical_tests": [
+  {
+   "analysis_id": "A01",
+   "question": "干预后收缩压两组是否有差异",
+   "method_selection": {
+    "chosen": "mann_whitney_u",
+    "reasons": [
+     "k=2；存在组拒绝正态（p<alpha）；方差齐性=是"
+    ],
+    "alternatives_rejected": [
+     {
+      "method": "t_test",
+      "why": "正态性被拒绝（p<0.05）"
+     }
+    ],
+    "rule_table": "正态+方差齐→参数(Student t/ANOVA)；正态+方差不齐→Welch；非正态或无法判定→秩检验(MWU/KW)"
+   },
+   "test": {
+    "ok": true,
+    "method": "mann_whitney_u",
+    "n_a": 31,
+    "n_b": 29,
+    "statistic": 801.5,
+    "statistic_name": "U_a",
+    "u_a": 801.5,
+    "u_b": 97.5,
+    "sum_ranks_a": 1297.5,
+    "sum_ranks_b": 532.5,
+    "z": 5.19976,
+    "p": 1.99547e-07,
+    "p_method": "normal_approx_with_continuity_and_tie_correction",
+    "ties_count": 2,
+    "alpha": 0.05,
+    "significant_at_alpha": true,
+    "rank_biserial": 0.783092,
+    "direction": "positive_means_a_larger"
+   },
+   "status": "complete"
+  },
+  {
+   "analysis_id": "A02",
+   "question": "干预前后收缩压是否变化（配对）",
+   "method_selection": {
+    "chosen": "wilcoxon_signed_rank",
+    "alternatives_rejected": [
+     {
+      "method": "paired_t",
+      "why": "差值正态性被拒绝或无法检验"
+     }
+    ],
+    "reasons": [
+     "配对结构：同一行两列相减；差值正态性判定 → wilcoxon_signed_rank"
+    ]
+   },
+   "test": {
+    "ok": true,
+    "method": "wilcoxon_signed_rank",
+    "n_nonzero": 59,
+    "n_zero_dropped": 0,
+    "w_plus": 768.5,
+    "w_minus": 1001.5,
+    "statistic": 768.5,
+    "z": -0.875575,
+    "p": 0.381261,
+    "p_method": "normal_approx_with_continuity_and_tie_correction",
+    "alpha": 0.05,
+    "significant_at_alpha": false,
+    "median_diff": -3.1
+   },
+   "status": "complete"
+  },
+  {
+   "analysis_id": "A03",
+   "question": "年龄与基线收缩压的相关性",
+   "method_selection": {
+    "chosen": "spearman",
+    "reasons": [
+     "至少一变量正态性被拒绝或无法检验 → Spearman 秩相关"
+    ],
+    "alternatives_rejected": [
+     {
+      "method": "pearson",
+      "why": "正态性假设不满足"
+     }
+    ]
+   },
+   "test": {
+    "ok": true,
+    "method": "spearman",
+    "n": 60,
+    "statistic": -0.148061,
+    "r": -0.148061,
+    "r_squared": 0.021922,
+    "p": 0.258905,
+    "alpha": 0.05,
+    "significant_at_alpha": false,
+    "ci": {
+     "low": -0.38742,
+     "high": 0.11
+    },
+    "ci_method": "fisher_z",
+    "df": 58,
+    "rho": -0.148061,
+    "note": "p/CI 由秩的 Pearson 近似（t 分布 df=n-2；CI 为 Fisher z）"
+   },
+   "status": "complete"
+  },
+  {
+   "analysis_id": "A04",
+   "question": "基线收缩压与分组对干预后收缩压的OLS回归",
+   "method_selection": {
+    "chosen": "ols",
+    "reasons": [
+     "连续型因变量 + 线性设定（OLS）"
+    ]
+   },
+   "test": {
+    "ok": true,
+    "method": "ols",
+    "n": 59,
+    "k_predictors": 2,
+    "df_residual": 56,
+    "coefficients": [
+     {
+      "term": "intercept",
+      "estimate": 4.54135,
+      "se": 23.8101,
+      "t": 0.190732,
+      "p": 0.849425,
+      "ci_low": -43.156,
+      "ci_high": 52.2387,
+      "significant_at_alpha": false
+     },
+     {
+      "term": "sbp_before (mmHg)",
+      "estimate": 1.05895,
+      "se": 0.155894,
+      "t": 6.79274,
+      "p": 7.61046e-09,
+      "ci_low": 0.746654,
+      "ci_high": 1.37124,
+      "significant_at_alpha": true
+     },
+     {
+      "term": "group=treatment",
+      "estimate": -24.1039,
+      "se": 3.30637,
+      "t": -7.29014,
+      "p": 1.14717e-09,
+      "ci_low": -30.7273,
+      "ci_high": -17.4804,
+      "significant_at_alpha": true
+     }
+    ],
+    "r_squared": 0.63599,
+    "adj_r_squared": 0.62299,
+    "f_statistic": 48.921,
+    "f_df1": 2,
+    "f_df2": 56,
+    "f_p": 5.14247e-13,
+    "residual_sd": 12.6805,
+    "ss_residual": 9004.56,
+    "ss_total": 24737.1,
+    "aic": 302.649,
+    "alpha": 0.05,
+    "alpha_note": "estimate/CI/t/p 以 alpha 为置信口径",
+    "residual_normality": {
+     "ok": true,
+     "method": "dagostino_pearson",
+     "statistic": 80.076,
+     "p": 0.0,
+     "n": 59,
+     "alpha": 0.05,
+     "normal_at_alpha": false,
+     "secondary": {
+      "method": "jarque_bera",
+      "statistic": 1202.68,
+      "p": 0.0,
+      "normal_at_alpha": false
+     },
+     "reason": null,
+     "df": 2
+    },
+    "target": "sbp_after (mmHg)",
+    "predictors": [
+     "sbp_before (mmHg)",
+     "group"
+    ],
+    "design_terms": [
+     "sbp_before (mmHg)",
+     "group=treatment"
+    ]
+   },
+   "status": "complete"
+  }
+ ],
+ "effect_sizes": [
+  {
+   "analysis_id": "A01",
+   "effect_size": {
+    "primary": {
+     "name": "rank_biserial",
+     "value": 0.783092,
+     "direction": "positive_means_control_larger",
+     "interpretation_scale": "|r|≥0.3 小, ≥0.5 中, ≥0.7 大（Cohen 1988 对 r 的惯例）"
+    },
+    "secondary": {
+     "name": "cliffs_delta",
+     "value": 0.783092,
+     "bootstrap_ci": {
+      "level": 0.95,
+      "low": 0.608343,
+      "high": 0.922136,
+      "B": 600,
+      "seed": 20261225,
+      "method": "stratified_percentile_bootstrap",
+      "valid_resamples": 600
+     },
+     "bootstrap_note": "百分位 bootstrap（确定性种子 20261225），B=600，仅作稳健性参考"
+    },
+    "median_diff_control_minus_treatment": 21.6
+   }
+  },
+  {
+   "analysis_id": "A02",
+   "effect_size": {
+    "primary": {
+     "name": "wilcoxon_rank_biserial_r",
+     "value": -0.131638,
+     "note": "r = (2W+ − n(n+1)/2) / (n(n+1)/2)，正值为 a 较大"
+    },
+    "secondary": {
+     "name": "median_diff",
+     "value": -3.1
+    }
+   }
+  },
+  {
+   "analysis_id": "A03",
+   "effect_size": {
+    "primary": {
+     "name": "rho_squared",
+     "value": 0.021922,
+     "note": "解释方差比例；r=-0.1481"
+    },
+    "raw_coefficient": -0.148061,
+    "ci": {
+     "low": -0.38742,
+     "high": 0.11
+    },
+    "ci_method": "fisher_z"
+   }
+  },
+  {
+   "analysis_id": "A04",
+   "effect_size": {
+    "primary": {
+     "name": "r_squared",
+     "value": 0.63599,
+     "note": "adj R²=0.62299；解释方差比例"
+    },
+    "secondary": {
+     "name": "adj_r_squared",
+     "value": 0.62299
+    }
+   }
+  }
+ ],
+ "confidence_intervals": [
+  {
+   "analysis_id": "A01",
+   "ci_diff": null,
+   "ci_mean_diff": null,
+   "ci": null,
+   "effect_ci": null
+  },
+  {
+   "analysis_id": "A02",
+   "ci_diff": null,
+   "ci_mean_diff": {
+    "level": 0.95,
+    "low": -6.60759,
+    "high": 2.46183,
+    "method": "t_interval_on_paired_diff"
+   },
+   "ci": null,
+   "effect_ci": null
+  },
+  {
+   "analysis_id": "A03",
+   "ci_diff": null,
+   "ci_mean_diff": null,
+   "ci": {
+    "low": -0.38742,
+    "high": 0.11
+   },
+   "effect_ci": null
+  },
+  {
+   "analysis_id": "A04",
+   "ci_diff": null,
+   "ci_mean_diff": null,
+   "ci": null,
+   "effect_ci": null
+  }
+ ],
+ "interpretation": {
+  "summary": "数据：1 张表，共 61 行；缺失单元格 5 个（不填补、不删行），精确重复行 1，异常值打标 4 个（不删除）。 共计划并执行 4 条统计检验（完成 4，未完成 0），α=0.05。 方法：A01（Mann-Whitney U 检验）；A02（Wilcoxon 符号秩检验）；A03（Spearman 秩相关）；A04（普通最小二乘回归）。 达到统计学显著的有：A01：干预后收缩压两组是否有差异（p < 0.001）。 未达显著的有：A02、A03。 所有结论均附效应量与置信区间；统计显著不等于实际意义，观察性数据不作因果推断。",
+  "by_analysis": [
+   {
+    "analysis_id": "A01",
+    "text": "问题：干预后收缩压两组是否有差异。 分组描述（sbp_after (mmHg)（单位：mmHg））：control 组 n=31，均值 165.5，SD 19.33，中位数 163.7；treatment 组 n=29，均值 141.3，SD 13.86，中位数 142.1。 假设检查：正态性 [control: dagostino_pearson=31.54, p < 0.001（精确值 1.42e-07）；treatment: dagostino_pearson=1.821, p = 0.4022]（判定：存在组拒绝正态（p<alpha））；方差齐性（Brown-Forsythe Levene）F=0.001539, p = 0.9688 → 方差齐。 方法选择：Mann-Whitney U 检验（Wilcoxon 秩和）。理由：k=2；存在组拒绝正态（p<alpha）；方差齐性=是。 Mann-Whitney U 检验 结果：U = 801.5（U_control = 801.5，U_treatment = 97.5），z = 5.2，p < 0.001（精确值 2.00e-07）（p 口径：normal_approx_with_continuity_and_tie_correction）；中位数差（control − treatment）= 21.6（单位：mmHg）。 效应量：rank-biserial r = 0.7831（|r|≥0.3 小, ≥0.5 中, ≥0.7 大（Cohen 1988 对 r 的惯例）；bootstrap 95% CI [0.6083, 0.9221]），Cliff's δ = 0.7831，bootstrap 95% CI [0.6083, 0.9221]。 结论（α=0.05）：在该显著性水平下，不同 group 组的 sbp_after (mmHg) 差异有统计学意义。 敏感性分析：剔除精确重复行后重算（n 减少 1 行）statistic=773.5，p < 0.001（精确值 2.98e-07） → 结论与主分析一致。 敏感性分析：剔除异常值后重算（n 减少 1 行）statistic=772.5，p < 0.001（精确值 3.23e-07） → 结论与主分析一致。"
+   },
+   {
+    "analysis_id": "A02",
+    "text": "问题：干预前后收缩压是否变化（配对）。 配对样本 n=59（剔除任一缺失 2 行）；差值（sbp_before (mmHg) − sbp_after (mmHg)）均值 -2.073，SD 17.4，中位数 -3.1。假设检查：差值正态性 dagostino_pearson=43.43，p < 0.001（精确值 3.71e-10）。 方法选择：Wilcoxon 符号秩检验（配对结构：同一行两列相减；差值正态性判定 → wilcoxon_signed_rank）。 结果：W = 768.5（W+ = 768.5，W− = 1002），p = 0.3813（p 口径：normal_approx_with_continuity_and_tie_correction）；差值中位数 -3.1；符号秩效应量 r = -0.1316。 附：均值差的 t 区间 95% CI [-6.608, 2.462]（bootstrap 95% CI [-7.129, 1.665]），即使主检验为非参数也给出位置差区间便于解释。 结论（α=0.05）：配对差值无统计学意义，不能断言前后无变化。"
+   },
+   {
+    "analysis_id": "A03",
+    "text": "问题：年龄与基线收缩压的相关性。 有效样本 n=60（成对完整；剔除缺失 1 行）。假设检查：age 正态性 p = 0.4703，sbp_before (mmHg) 正态性 p = 0.0183。 方法选择：Spearman 秩相关（至少一变量正态性被拒绝或无法检验 → Spearman 秩相关）。 结果：Spearman ρ r = -0.1481，95% CI [-0.3874, 0.11]，p = 0.2589；r² = 0.02192（解释 2.192% 的方差）。 稳健性参考：Pearson r = -0.0653，p = 0.6201。 结论（α=0.05）：未发现 age 与 sbp_before (mmHg) 有统计学显著相关（区间 95% CI [-0.3874, 0.11]），不能断定无关联。"
+   },
+   {
+    "analysis_id": "A04",
+    "text": "问题：基线收缩压与分组对干预后收缩压的OLS回归。 OLS 回归：n=59（成对完整；剔除缺失 2 行），因变量 sbp_after (mmHg)，预测变量 sbp_before (mmHg)、group。 模型：R² = 0.636，调整 R² = 0.623，F(2, 56) = 48.92，p < 0.001（精确值 5.14e-13）；残差 SD = 12.68。 系数（以自变量每变化 1 个单位为尺度）：intercept：β = 4.541（95% CI [-43.16, 52.24]，p = 0.8494）；sbp_before (mmHg)：β = 1.059（95% CI [0.7467, 1.371]，p < 0.001（精确值 7.61e-09）），显著；group=treatment：β = -24.1（95% CI [-30.73, -17.48]，p < 0.001（精确值 1.15e-09）），显著。 残差正态性：dagostino_pearson=80.08，p < 0.001（精确值 0.00e+00）（拒绝正态 → 系数 p/CI 只能作近似，可考虑稳健标准误或变量变换；见限制说明）。 结论（α=0.05）：模型整体有统计学意义（F = 48.92，p < 0.001（精确值 5.14e-13）），sbp_after (mmHg) 的线性解释比例为 63.6%。"
+   }
+  ],
+  "limitations": [
+   "统计显著不等于实际重要：需结合效应量 0.7831 与专业意义判断。",
+   "置信区间是均值差/参数的区间估计，不是个体观测值的取值范围（个体范围约 ±1.96·SD）。",
+   "观察性数据只能说明关联，不能表述为因果（除非设计为随机对照试验）。",
+   "样本量较小时检验效能低，非显著结果不能解读为'没有差异'。",
+   "配对检验要求同一对象的两次测量一一对应；若配对关系错位，结果无效（已按行对齐）。",
+   "统计显著不等于实际重要，请结合 d_z 与最小临床/实际意义差判断。",
+   "差值分布若严重偏态，Wilcoxon 检验更合适（已按正态性自动选择）。",
+   "相关 ≠ 因果：横断面数据无法确定方向性，也不能排除混杂。",
+   "Pearson r 只度量线性关联；非线性关系请结合散点图（figures）与 Spearman ρ 判断。",
+   "CI 为 Fisher z 区间；n 较小时区间很宽。",
+   "线性设定是给定的：若关系呈曲线，R² 与系数会误导（看残差图）。",
+   "未正式检验同方差性：若残差随拟合值扩散，p 值与 CI 不可靠。",
+   "观察性数据中回归系数是条件平均关联，不是因果效应；预测变量间相关（共线性）会使系数不稳定。",
+   "R² 低不代表无关系，高点亦不代表因果。",
+   "数据存在精确重复行：主分析保留全部行，已用去重敏感性分析交叉核对；若重复源于录入错误，应以去重结果为口径并说明。",
+   "存在缺失值：未填补；各分析按所需字段成对/成组剔除并记录剔除数；若缺失非完全随机（MNAR），估计可能有偏。",
+   "回归为 OLS 线性设定：未做正式同方差检验与共线性诊断（VIF），残差图见 figures；样本内拟合不代表外推预测力。",
+   "多重比较：主检验族已做 Holm 校正（significant_holm）；校正后不显著而原始显著的条目应视为探索性发现。",
+   "本报告未做功效分析（power）与样本量估算；未涉及实验设计/论文写作（超出本题范围）。"
+  ]
+ },
+ "charts": {
+  "figures": [
+   {
+    "analysis_id": "A01",
+    "rel_path": "figures/A01_sbp_after (mmHg)_by_group.svg",
+    "format": "svg",
+    "chart": "dot+mean_ci",
+    "encoding": "x=分组/变量，y=观测值/频数/残差；见标题与坐标轴标注",
+    "title": "干预后收缩压两组是否有差异"
+   },
+   {
+    "analysis_id": "A02",
+    "rel_path": "figures/A02_paired_slope.svg",
+    "format": "svg",
+    "chart": "paired_slope+mean_ci",
+    "encoding": "x=分组/变量，y=观测值/频数/残差；见标题与坐标轴标注",
+    "title": "干预前后收缩压是否变化（配对）"
+   },
+   {
+    "analysis_id": "A03",
+    "rel_path": "figures/A03_scatter_sbp_before (mmHg)_vs_age.svg",
+    "format": "svg",
+    "chart": "scatter+ols_line",
+    "encoding": "x=分组/变量，y=观测值/频数/残差；见标题与坐标轴标注",
+    "title": "年龄与基线收缩压的相关性"
+   },
+   {
+    "analysis_id": "A04",
+    "rel_path": "figures/A04_residual_vs_fitted.svg",
+    "format": "svg",
+    "chart": "residual_vs_fitted",
+    "encoding": "x=分组/变量，y=观测值/频数/残差；见标题与坐标轴标注",
+    "title": "基线收缩压与分组对干预后收缩压的OLS回归"
+   }
+  ],
+  "chart_choices": [
+   {
+    "analysis_id": "A01",
+    "chosen": "dot+mean_ci",
+    "why": "组间比较：点图显示全部分布，横线与误差线显示均值及 95% CI，避免只画柱状图掩盖分布",
+    "path": "/app/output\\figures\\A01_sbp_after (mmHg)_by_group.svg",
+    "not_chosen": [
+     "只画柱状图（掩盖分布与样本量）",
+     "饼图（连续变量不适用）"
+    ]
+   },
+   {
+    "analysis_id": "A02",
+    "chosen": "paired_slope+mean_ci",
+    "why": "配对设计：同一行两点的连线呈���个体变化方向，加粗点为均值与 95% CI",
+    "path": "/app/output\\figures\\A02_paired_slope.svg",
+    "not_chosen": [
+     "两独立柱（忽视配对结构）"
+    ]
+   },
+   {
+    "analysis_id": "A03",
+    "chosen": "scatter+ols_line",
+    "why": "两连续变量：散点图 + OLS 参考线，可同时看线性趋势、非线性与离群点",
+    "path": "/app/output\\figures\\A03_scatter_sbp_before (mmHg)_vs_age.svg",
+    "not_chosen": [
+     "折线连接散点（x 非有序时间变量时错误暗示趋势）"
+    ]
+   },
+   {
+    "analysis_id": "A04",
+    "chosen": "residual_vs_fitted",
+    "why": "回归诊断：残差-拟合图用于检查线性/同方差；点在 0 线两侧随机分布才支持线性设定",
+    "path": "/app/output\\figures\\A04_residual_vs_fitted.svg",
+    "not_chosen": [
+     "只给 R² 不给残差图（无法发现非线性/异方差）"
+    ]
+   }
+  ]
+ },
+ "data_quality": {
+  "verification": null,
+  "qc": {
+   "generated_at": "2026-12-25T13:50:43",
+   "missing_policy": "不填补、不删行；缺失按列计数并保留为空；成对/成组分析仅剔除该分析所需字段的缺失并记录 n",
+   "outlier_policy": "仅打标（IQR 1.5/3.0 围栏 + 修正 z 分数 MAD>3.5）；主分析保留全部有效值，敏感性见 analyses.sensitivity",
+   "duplicate_policy": "精确重复行保留并打标；主分析用全部行，同时在敏感性分析给出'去重后'重算结果",
+   "tables": [
+    {
+     "table_id": "t01",
+     "source": {
+      "path": "bp_study.csv",
+      "sha256": "b15f8c03411d90637e26d1b6e35b8fbecdad0b22836f0c58043dad23e6bc0ce7",
+      "sheet": null,
+      "encoding": "utf-8",
+      "delimiter": ",",
+      "sqlite_table": null,
+      "sqlite_type": null
+     },
+     "n_rows": 61,
+     "n_cols": 6,
+     "types": {
+      "patient_id": "text",
+      "group": "categorical",
+      "age": "numeric",
+      "sbp_before (mmHg)": "numeric",
+      "sbp_after (mmHg)": "numeric",
+      "cholesterol (mmol/L)": "numeric"
+     },
+     "units": {
+      "sbp_before (mmHg)": "mmHg",
+      "sbp_after (mmHg)": "mmHg",
+      "cholesterol (mmol/L)": "mmol/L"
+     },
+     "missing": {
+      "per_column": {
+       "cholesterol (mmol/L)": {
+        "count": 3,
+        "rate": 0.0491803,
+        "sample_rows": [
+         3,
+         7,
+         11
+        ]
+       },
+       "sbp_before (mmHg)": {
+        "count": 1,
+        "rate": 0.0163934,
+        "sample_rows": [
+         15
+        ]
+       },
+       "sbp_after (mmHg)": {
+        "count": 1,
+        "rate": 0.0163934,
+        "sample_rows": [
+         19
+        ]
+       }
+      },
+      "rows_with_any_missing": 5,
+      "rows_with_any_missing_sample": [
+       3,
+       7,
+       11,
+       15,
+       19
+      ],
+      "complete_rows": 56,
+      "total_cells": 366,
+      "missing_cells": 5,
+      "missing_tokens_mapped": {
+       "sbp_before (mmHg)": 1,
+       "cholesterol (mmol/L)": 2
+      }
+     },
+     "duplicates": {
+      "exact_duplicate_rows": 1,
+      "exact_duplicates_sample": [
+       {
+        "row": 60,
+        "duplicate_of": 0
+       }
+      ],
+      "key_columns": [],
+      "key_duplicate_rows": 0,
+      "key_duplicates_sample": []
+     },
+     "outliers": {
+      "age": {
+       "iqr_1.5_count": 0,
+       "iqr_3.0_count": 0,
+       "iqr_rows": [],
+       "extreme_rows": [],
+       "iqr_fences": {
+        "q1": 44.0,
+        "q3": 58.0,
+        "iqr": 14.0,
+        "lower_fence_1.5": 23.0,
+        "upper_fence_1.5": 79.0,
+        "lower_fence_3.0": 2.0,
+        "upper_fence_3.0": 100.0
+       },
+       "mad_count": 0,
+       "mad_rows": [],
+       "mad_stats": {
+        "median": 51.0,
+        "mad": 7.0,
+        "threshold": 3.5
+       },
+       "combined_rows": [],
+       "combined_rows_all": []
+      },
+      "sbp_before (mmHg)": {
+       "iqr_1.5_count": 1,
+       "iqr_3.0_count": 0,
+       "iqr_rows": [
+        18
+       ],
+       "extreme_rows": [],
+       "iqr_fences": {
+        "q1": 146.8,
+        "q3": 159.2,
+        "iqr": 12.4,
+        "lower_fence_1.5": 128.2,
+        "upper_fence_1.5": 177.8,
+        "lower_fence_3.0": 109.6,
+        "upper_fence_3.0": 196.4
+       },
+       "mad_count": 1,
+       "mad_rows": [
+        18
+       ],
+       "mad_stats": {
+        "median": 154.45,
+        "mad": 5.8,
+        "threshold": 3.5
+       },
+       "combined_rows": [
+        18
+       ],
+       "combined_rows_all": [
+        18
+       ]
+      },
+      "sbp_after (mmHg)": {
+       "iqr_1.5_count": 1,
+       "iqr_3.0_count": 1,
+       "iqr_rows": [
+        22
+       ],
+       "extreme_rows": [
+        22
+       ],
+       "iqr_fences": {
+        "q1": 141.5,
+        "q3": 163.825,
+        "iqr": 22.325,
+        "lower_fence_1.5": 108.012,
+        "upper_fence_1.5": 197.313,
+        "lower_fence_3.0": 74.525,
+        "upper_fence_3.0": 230.8
+       },
+       "mad_count": 1,
+       "mad_rows": [
+        22
+       ],
+       "mad_stats": {
+        "median": 155.1,
+        "mad": 11.75,
+        "threshold": 3.5
+       },
+       "combined_rows": [
+        22
+       ],
+       "combined_rows_all": [
+        22
+       ]
+      },
+      "cholesterol (mmol/L)": {
+       "iqr_1.5_count": 2,
+       "iqr_3.0_count": 0,
+       "iqr_rows": [
+        35,
+        42
+       ],
+       "extreme_rows": [],
+       "iqr_fences": {
+        "q1": 4.8125,
+        "q3": 5.55,
+        "iqr": 0.7375,
+        "lower_fence_1.5": 3.70625,
+        "upper_fence_1.5": 6.65625,
+        "lower_fence_3.0": 2.6,
+        "upper_fence_3.0": 7.7625
+       },
+       "mad_count": 0,
+       "mad_rows": [],
+       "mad_stats": {
+        "median": 5.1,
+        "mad": 0.4,
+        "threshold": 3.5
+       },
+       "combined_rows": [
+        35,
+        42
+       ],
+       "combined_rows_all": [
+        35,
+        42
+       ]
+      }
+     },
+     "db_fields": {
+      "declared_types": null,
+      "issues": [],
+      "note": "SQLite 采用动态类型（类型亲和性）；声明类型仅作提示，以内容推断为准"
+     },
+     "cleaned_file": "/app/output\\cleaned_t01.csv",
+     "normalized_cells": 0,
+     "column_profiles": {
+      "patient_id": {
+       "name": "patient_id",
+       "base_name": "patient_id",
+       "kind": "text",
+       "unit": null,
+       "unit_source": null,
+       "description": null,
+       "n_non_missing": 61,
+       "n_missing": 0,
+       "missing_rate": 0.0,
+       "n_unique": 60,
+       "unique_sample": [
+        "P001",
+        "P002",
+        "P003",
+        "P004",
+        "P005",
+        "P006",
+        "P007",
+        "P008"
+       ],
+       "numeric_parse_rate": 0.0,
+       "data_dictionary_declared_kind": null
+      },
+      "group": {
+       "name": "group",
+       "base_name": "group",
+       "kind": "categorical",
+       "unit": null,
+       "unit_source": null,
+       "description": null,
+       "n_non_missing": 61,
+       "n_missing": 0,
+       "missing_rate": 0.0,
+       "n_unique": 2,
+       "unique_sample": [
+        "control",
+        "treatment"
+       ],
+       "numeric_parse_rate": 0.0,
+       "data_dictionary_declared_kind": null
+      },
+      "age": {
+       "name": "age",
+       "base_name": "age",
+       "kind": "numeric",
+       "unit": null,
+       "unit_source": null,
+       "description": null,
+       "n_non_missing": 61,
+       "n_missing": 0,
+       "missing_rate": 0.0,
+       "n_unique": 31,
+       "unique_sample": null,
+       "numeric_parse_rate": 1.0,
+       "data_dictionary_declared_kind": null,
+       "min": 34.0,
+       "max": 73.0,
+       "is_integer_valued": true
+      },
+      "sbp_before (mmHg)": {
+       "name": "sbp_before (mmHg)",
+       "base_name": "sbp_before",
+       "kind": "numeric",
+       "unit": "mmHg",
+       "unit_source": "header",
+       "description": null,
+       "n_non_missing": 60,
+       "n_missing": 1,
+       "missing_rate": 0.0163934,
+       "n_unique": 54,
+       "unique_sample": null,
+       "numeric_parse_rate": 1.0,
+       "data_dictionary_declared_kind": null,
+       "min": 119.8,
+       "max": 169.3,
+       "is_integer_valued": false
+      },
+      "sbp_after (mmHg)": {
+       "name": "sbp_after (mmHg)",
+       "base_name": "sbp_after",
+       "kind": "numeric",
+       "unit": "mmHg",
+       "unit_source": "header",
+       "description": null,
+       "n_non_missing": 60,
+       "n_missing": 1,
+       "missing_rate": 0.0163934,
+       "n_unique": 58,
+       "unique_sample": null,
+       "numeric_parse_rate": 1.0,
+       "data_dictionary_declared_kind": null,
+       "min": 116.0,
+       "max": 245.5,
+       "is_integer_valued": false
+      },
+      "cholesterol (mmol/L)": {
+       "name": "cholesterol (mmol/L)",
+       "base_name": "cholesterol",
+       "kind": "numeric",
+       "unit": "mmol/L",
+       "unit_source": "data_dictionary",
+       "description": "total cholesterol",
+       "n_non_missing": 58,
+       "n_missing": 3,
+       "missing_rate": 0.0491803,
+       "n_unique": 52,
+       "unique_sample": null,
+       "numeric_parse_rate": 1.0,
+       "data_dictionary_declared_kind": null,
+       "min": 3.59,
+       "max": 6.23,
+       "is_integer_valued": false
+      }
+     }
+    }
+   ]
+  }
+ },
+ "output_contract_fields": [
+  "case_id",
+  "status",
+  "cleaned_data",
+  "descriptive_statistics",
+  "statistical_tests",
+  "effect_sizes",
+  "confidence_intervals",
+  "interpretation",
+  "charts",
+  "data_quality",
+  "claims",
+  "uncertainties"
+ ],
+ "sources": [
+  {
+   "path": "bp_study.csv",
+   "sha256": "b15f8c03411d90637e26d1b6e35b8fbecdad0b22836f0c58043dad23e6bc0ce7",
+   "size": 2195,
+   "role": "table"
+  },
+  {
+   "path": "case.json",
+   "sha256": "01a835c40d8d04a2ded5618df2b92377bf7bf6642fa2c20f6bbe25e2d22e5c97",
+   "size": 1465,
+   "role": "text"
+  },
+  {
+   "path": "task.md",
+   "sha256": "1199641940ee6a5c43aaa1e7af3a767f29788a576511f4debc2b94ca6767f343",
+   "size": 104,
+   "role": "text"
+  }
+ ],
+ "artifacts": [
+  "/app/output\\raw_snapshot.json",
+  "/app/output\\cleaned_t01.csv",
+  "/app/output\\figures\\A01_sbp_after (mmHg)_by_group.svg",
+  "/app/output\\figures\\A02_paired_slope.svg",
+  "/app/output\\figures\\A03_scatter_sbp_before (mmHg)_vs_age.svg",
+  "/app/output\\figures\\A04_residual_vs_fitted.svg",
+  "/app/output\\analysis_report.md"
+ ]
+}

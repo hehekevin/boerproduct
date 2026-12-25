@@ -1,0 +1,59 @@
+{
+ "case_id": "demo-stat-001",
+ "title": "降压干预前后血压变化",
+ "task": "Compare systolic blood pressure before and after a 12-week intervention between treatment and control groups. Examine whether age is correlated with baseline systolic blood pressure, and fit a linear regression of sbp_after on sbp_before and group.",
+ "analysis_request": [
+  {
+   "type": "group_comparison",
+   "group": "group",
+   "value": "sbp_after (mmHg)",
+   "question": "干预后收缩压两组是否有差异"
+  },
+  {
+   "type": "paired_comparison",
+   "pair": [
+    "sbp_before (mmHg)",
+    "sbp_after (mmHg)"
+   ],
+   "question": "干预前后收缩压是否变化（配对）"
+  },
+  {
+   "type": "correlation",
+   "vars": [
+    "age",
+    "sbp_before (mmHg)"
+   ],
+   "question": "年龄与基线收缩压的相关性"
+  },
+  {
+   "type": "regression",
+   "target": "sbp_after (mmHg)",
+   "predictors": [
+    "sbp_before (mmHg)",
+    "group"
+   ],
+   "question": "基线收缩压与分组对干预后收缩压的OLS回归"
+  }
+ ],
+ "alpha": 0.05,
+ "output_contract": [
+  "case_id",
+  "status",
+  "cleaned_data",
+  "descriptive_statistics",
+  "statistical_tests",
+  "effect_sizes",
+  "confidence_intervals",
+  "interpretation",
+  "charts",
+  "data_quality",
+  "claims",
+  "uncertainties"
+ ],
+ "data_dictionary": {
+  "cholesterol (mmol/L)": {
+   "unit": "mmol/L",
+   "description": "total cholesterol"
+  }
+ }
+}

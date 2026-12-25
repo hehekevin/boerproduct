@@ -1,0 +1,74 @@
+{
+ "verdict": "PASS",
+ "checks": [
+  {
+   "id": "V01_contract_fields",
+   "passed": true,
+   "detail": "fields=12 missing=[] none=[]"
+  },
+  {
+   "id": "V02_status",
+   "passed": true,
+   "detail": "status='complete' complete=4/4"
+  },
+  {
+   "id": "V03_case_id",
+   "passed": true,
+   "detail": "result='demo-stat-001' case='demo-stat-001'"
+  },
+  {
+   "id": "V04_structure",
+   "passed": true,
+   "detail": "problems=none"
+  },
+  {
+   "id": "V05_descriptives_recompute",
+   "passed": true,
+   "detail": "mismatches=none"
+  },
+  {
+   "id": "V06_test_recompute",
+   "passed": true,
+   "detail": "recomputed=3 mismatches=none"
+  },
+  {
+   "id": "V07_ci_consistency",
+   "passed": true,
+   "detail": "problems=none"
+  },
+  {
+   "id": "V08_effect_size_recompute",
+   "passed": true,
+   "detail": "problems=none"
+  },
+  {
+   "id": "V09_no_imputation_no_drop",
+   "passed": true,
+   "detail": "problems=none"
+  },
+  {
+   "id": "V10_report_traceable",
+   "passed": true,
+   "detail": "problems=none"
+  },
+  {
+   "id": "V11_evidence_files",
+   "passed": true,
+   "detail": "problems=none"
+  },
+  {
+   "id": "V12_conclusions_consistent",
+   "passed": true,
+   "detail": "problems=none"
+  },
+  {
+   "id": "V13_multiple_comparisons",
+   "passed": true,
+   "detail": "family=3 problems=none"
+  }
+ ],
+ "n_checks": 13,
+ "n_passed": 13,
+ "alpha": 0.05,
+ "generated_at": "2026-12-25T13:50:44"
+}

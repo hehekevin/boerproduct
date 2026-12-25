@@ -1,0 +1,40 @@
+{
+  "_comment": "可选补充输入模板：当 /input 里有 intake 未自动解析的数据表，或需要覆盖显著性水平时使用。放在 /app/work/extra_rules.json，按 SKILL.md 的 --extra-table / --alpha 参数传入；不传也能正常运行。",
+  "extra_tables": [
+    "/input/supplemental_table.csv"
+  ],
+  "alpha": 0.05,
+  "preferred_analyses": [
+    {
+      "type": "group_comparison",
+      "group": "treatment",
+      "value": "outcome_score",
+      "question": "按说明书写的分析问题"
+    },
+    {
+      "type": "paired_comparison",
+      "pair": ["baseline_score", "followup_score"],
+      "question": "前后配对比较"
+    },
+    {
+      "type": "correlation",
+      "vars": ["exposure", "outcome_score"],
+      "question": "两变量相关"
+    },
+    {
+      "type": "regression",
+      "target": "outcome_score",
+      "predictors": ["exposure", "treatment"],
+      "question": "多元 OLS 回归"
+    },
+    {
+      "type": "categorical_association",
+      "vars": ["sex", "responded"],
+      "question": "列联表关联"
+    }
+  ],
+  "data_dictionary": {
+    "outcome_score": {"unit": "points", "description": "主要结局评分"}
+  },
+  "notes": "preferred_analyses 与 case.json 的 analysis_request 结构一致；data_dictionary 可在合并时写入 /input/case.json。"
+}

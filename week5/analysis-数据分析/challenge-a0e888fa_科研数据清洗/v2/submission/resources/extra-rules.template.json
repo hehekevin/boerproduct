@@ -1,0 +1,16 @@
+{
+ "_说明": "extra_rules.json 模板：只写工单里明确声明的规则，不要猜测。用 rules.py --extra <本文件> 载入；优先级高于字典/表头。",
+ "units": {
+   "浓度": "mg/L"
+ },
+ "target_units": {
+   "浓度": "mg/L"
+ },
+ "bounds": {
+   "浓度": {"min": 0, "max": 50, "unit": "mg/L"},
+   "温度": {"min": 0, "max": 40, "unit": "°C"}
+ },
+ "key_columns": ["sample_id"],
+ "missing_sentinels": ["-999", "-9999"],
+ "missing_text": ["NA", "missing", "待补"]
+}

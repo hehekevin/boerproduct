@@ -1,0 +1,70 @@
+{
+ "verdict": "PASS",
+ "failed_checks": [],
+ "checks": [
+  {
+   "id": "V01_contract_fields",
+   "passed": true,
+   "detail": "缺失字段: 无；值为 null 的契约字段: 无"
+  },
+  {
+   "id": "V02_status_final",
+   "passed": true,
+   "detail": "status='complete' (others_ok=True, 进入 verify 前 status='in_progress')"
+  },
+  {
+   "id": "V03_row_conservation",
+   "passed": true,
+   "detail": "所有表 rows_out==rows_in，rows_deleted=0",
+   "count": 8
+  },
+  {
+   "id": "V04_no_imputation",
+   "passed": true,
+   "detail": "无任何填补：缺失/删失格保持标记，imputation.performed=false",
+   "count": 4
+  },
+  {
+   "id": "V05_ledger_integrity",
+   "passed": true,
+   "detail": "台账逐条与 changed 格 1:1，原值/新值/规则号齐全",
+   "count": 8
+  },
+  {
+   "id": "V06_convert_recompute",
+   "passed": true,
+   "detail": "换算 trace 全部可复算（orig*factor+offset=new）",
+   "count": 6
+  },
+  {
+   "id": "V07_qc_flag_consistency",
+   "passed": true,
+   "detail": "越界格数==清单数==报告数（1）",
+   "count": 1
+  },
+  {
+   "id": "V08_report_consistency",
+   "passed": true,
+   "detail": "quality_report 全部数字==从 cleaned.json 独立重算",
+   "count": 1
+  },
+  {
+   "id": "V09_missing_class_valid",
+   "passed": true,
+   "detail": "缺失分类均在白名单；真值 0 保持 0（1 格）",
+   "count": 1
+  },
+  {
+   "id": "V10_sources_and_snapshot",
+   "passed": true,
+   "detail": "sources 哈希与输入一致（可核对 3/3 个文件）；raw_snapshot 与 intake 表数一致"
+  },
+  {
+   "id": "V11_data_present",
+   "passed": true,
+   "detail": "解析出 1 张表，共 8 行数据",
+   "count": 8
+  }
+ ],
+ "at": "2026-12-25T09:10:17"
+}

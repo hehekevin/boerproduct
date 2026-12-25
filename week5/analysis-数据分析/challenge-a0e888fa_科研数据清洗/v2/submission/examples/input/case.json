@@ -1,0 +1,42 @@
+{
+ "case_id": "demo-clean-001",
+ "output_contract": {
+  "fields": [
+   "case_id",
+   "status",
+   "result",
+   "claims",
+   "uncertainties",
+   "changelog"
+  ]
+ },
+ "data_dictionary": {
+  "sample_id": {
+   "description": "样品唯一编号"
+  },
+  "采样日期": {
+   "description": "采样日期"
+  },
+  "浓度(ng/mL)": {
+   "unit": "mg/L",
+   "range": [
+    0,
+    50
+   ],
+   "description": "原始单位 ng/mL，统一换算为 mg/L"
+  },
+  "温度": {
+   "unit": "°C",
+   "range": [
+    0,
+    40
+   ]
+  },
+  "备注": {
+   "description": "自由文本"
+  }
+ },
+ "key_fields": [
+  "sample_id"
+ ]
+}

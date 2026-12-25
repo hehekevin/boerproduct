@@ -1,0 +1,735 @@
+{
+ "case_id": "demo-clean-001",
+ "status": "complete",
+ "result": {
+  "inputs": {
+   "case_json_readable": true,
+   "n_files": 3,
+   "n_tables": 1,
+   "tables": [
+    {
+     "table_id": "t01",
+     "source": "sample.csv",
+     "sheet": null,
+     "n_rows": 8,
+     "n_cols": 5,
+     "columns": [
+      "sample_id",
+      "采样日期",
+      "浓度(ng/mL)",
+      "温度",
+      "备注"
+     ],
+     "encoding": "utf-8",
+     "delimiter": ",",
+     "parse_warnings": [
+      "delimiter_consistency=1.00,modal_cols=5,sample_rows=9"
+     ]
+    }
+   ],
+   "files": [
+    {
+     "path": "case.json",
+     "sha256": "a2b12677ae3221f1101168140096fd2c661266bb18ac48fee691d16ae2171e99",
+     "size": 607,
+     "role": "text",
+     "readable": true,
+     "note": "",
+     "encoding": "utf-8",
+     "faults": []
+    },
+    {
+     "path": "sample.csv",
+     "sha256": "4ebbba1c8eaae892c4382f672c8dfc6f5dc28a03bb673ea6bd9e223fab317975",
+     "size": 336,
+     "role": "table",
+     "readable": true,
+     "note": "",
+     "encoding": "utf-8",
+     "faults": []
+    },
+    {
+     "path": "task.md",
+     "sha256": "647a45a964329526f791ca75ce0d134e8d50047b5ad4a2db27b06cf221e37bf7",
+     "size": 401,
+     "role": "text",
+     "readable": true,
+     "note": "",
+     "encoding": "utf-8",
+     "faults": []
+    }
+   ],
+   "parse_notes": []
+  },
+  "rules": {
+   "tables": {
+    "t01": {
+     "columns": {
+      "sample_id": {
+       "name": "sample_id",
+       "name_base": "sample_id",
+       "type": "text",
+       "type_evidence": {
+        "n_sampled": 8,
+        "n_non_missing": 8,
+        "numeric_share": 0.0
+       },
+       "unit_raw_header": null,
+       "unit_header_symbol": null,
+       "unit_declared": null,
+       "source_unit": null,
+       "target_unit": null,
+       "family": null,
+       "unit_basis": "none",
+       "unit_source_quote": null,
+       "cell_unit_literals": null,
+       "bounds": null,
+       "dict_entry_source": "$.data_dictionary.sample_id",
+       "alias": []
+      },
+      "采样日期": {
+       "name": "采样日期",
+       "name_base": "采样日期",
+       "type": "date",
+       "type_evidence": {
+        "n_sampled": 8,
+        "n_non_missing": 8,
+        "date_share": 1.0
+       },
+       "unit_raw_header": null,
+       "unit_header_symbol": null,
+       "unit_declared": null,
+       "source_unit": null,
+       "target_unit": null,
+       "family": null,
+       "unit_basis": "none",
+       "unit_source_quote": null,
+       "cell_unit_literals": null,
+       "bounds": null,
+       "dict_entry_source": "$.data_dictionary.采样日期",
+       "alias": []
+      },
+      "浓度(ng/mL)": {
+       "name": "浓度(ng/mL)",
+       "name_base": "浓度",
+       "type": "numeric",
+       "type_evidence": {
+        "n_sampled": 8,
+        "n_non_missing": 6,
+        "numeric_share": 1.0
+       },
+       "unit_raw_header": "ng/mL",
+       "unit_header_symbol": "mg/L",
+       "unit_declared": "mg/L",
+       "source_unit": "mg/L",
+       "target_unit": "mg/L",
+       "family": "mass_conc",
+       "unit_basis": "dictionary_target+header_source",
+       "unit_source_quote": "$.data_dictionary.浓度(ng/mL)",
+       "cell_unit_literals": null,
+       "bounds": {
+        "min": 0.0,
+        "max": 50.0,
+        "unit": "mg/L",
+        "source": "$.data_dictionary.浓度(ng/mL)"
+       },
+       "dict_entry_source": "$.data_dictionary.浓度(ng/mL)",
+       "alias": []
+      },
+      "温度": {
+       "name": "温度",
+       "name_base": "温度",
+       "type": "numeric",
+       "type_evidence": {
+        "n_sampled": 8,
+        "n_non_missing": 8,
+        "numeric_share": 1.0
+       },
+       "unit_raw_header": null,
+       "unit_header_symbol": null,
+       "unit_declared": "°C",
+       "source_unit": "°C",
+       "target_unit": "°C",
+       "family": "temperature",
+       "unit_basis": "dictionary",
+       "unit_source_quote": "$.data_dictionary.温度",
+       "cell_unit_literals": null,
+       "bounds": {
+        "min": 0.0,
+        "max": 40.0,
+        "unit": "°C",
+        "source": "$.data_dictionary.温度"
+       },
+       "dict_entry_source": "$.data_dictionary.温度",
+       "alias": []
+      },
+      "备注": {
+       "name": "备注",
+       "name_base": "备注",
+       "type": "text",
+       "type_evidence": {
+        "n_sampled": 8,
+        "n_non_missing": 7,
+        "numeric_share": 0.0
+       },
+       "unit_raw_header": null,
+       "unit_header_symbol": null,
+       "unit_declared": null,
+       "source_unit": null,
+       "target_unit": null,
+       "family": null,
+       "unit_basis": "none",
+       "unit_source_quote": null,
+       "cell_unit_literals": null,
+       "bounds": null,
+       "dict_entry_source": "$.data_dictionary.备注",
+       "alias": []
+      }
+     },
+     "key_columns": [
+      "sample_id"
+     ],
+     "key_source": "declared"
+    }
+   },
+   "dictionary_entries_found": 5,
+   "gaps": []
+  },
+  "cleaning": {
+   "tables": [
+    {
+     "table_id": "t01",
+     "source_path": "sample.csv",
+     "sheet": null,
+     "rows_in": 8,
+     "rows_out": 8,
+     "rows_deleted": 0,
+     "n_cols": 5,
+     "columns": [
+      "sample_id",
+      "采样日期",
+      "浓度(ng/mL)",
+      "温度",
+      "备注"
+     ],
+     "cells_total": 40,
+     "cells_changed": 8,
+     "changes_by_kind": {
+      "unit_convert": 5,
+      "missing_marker": 2,
+      "censored_normalized": 1
+     },
+     "missing_counts": {
+      "blank": 0,
+      "coded_missing": 1,
+      "not_detected": 2,
+      "below_detection": 1
+     },
+     "true_zero_cells": 1,
+     "qc_counts": {
+      "ok": 12,
+      "out_of_range": 1,
+      "not_checked": 27,
+      "unit_unresolved": 0
+     },
+     "qc_violation_count": 1,
+     "qc_violations": [
+      {
+       "row_id": "R0005",
+       "field": "浓度(ng/mL)",
+       "value": "60",
+       "unit": "mg/L",
+       "bounds": {
+        "min": 0.0,
+        "max": 50.0,
+        "unit": "mg/L",
+        "source": "$.data_dictionary.浓度(ng/mL)"
+       },
+       "raw": "60000"
+      }
+     ],
+     "qc_violations_truncated": false,
+     "duplicates": {
+      "rows_flagged": 1,
+      "groups_or_pairs": 1,
+      "list": [
+       {
+        "row_id": "R0007",
+        "duplicate_of": "R0001",
+        "dup_type": "exact"
+       }
+      ],
+      "truncated": false,
+      "key_conflict_count": 1,
+      "key_conflicts": [
+       {
+        "key_columns": [
+         "sample_id"
+        ],
+        "key": [
+         "D06"
+        ],
+        "rows": [
+         "R0006",
+         "R0008"
+        ]
+       }
+      ]
+     },
+     "key_columns": [
+      "sample_id"
+     ],
+     "key_source": "declared",
+     "outputs": {
+      "cleaned_csv": [
+       "D:/hzm/workbuddy/2026-11-11-12-12-42/week5/build/challenge-a0e888fa/v2/_meta/_demo/out\\cleaned.csv",
+       "D:/hzm/workbuddy/2026-11-11-12-12-42/week5/build/challenge-a0e888fa/v2/_meta/_demo/out\\cleaned_t01.csv"
+      ]
+     },
+     "type_counts": {
+      "text": 2,
+      "date": 1,
+      "numeric": 2
+     }
+    }
+   ],
+   "imputation": {
+    "performed": false,
+    "policy": "缺失/未检出/低于检出限/无效源值一律不填补（无均值/中位数/插值/前值填充）；保留空值或 ND/<x/NA 标记",
+    "methods_used": []
+   },
+   "rows_deleted_total": 0,
+   "duplicate_policy": "只标记不删行：完全重复行标 duplicate_of；主键同而其他列不同 → key_conflict 交人工确认",
+   "outputs": {
+    "cleaned_json": "D:/hzm/workbuddy/2026-11-11-12-12-42/week5/build/challenge-a0e888fa/v2/_meta/_demo/work\\cleaned.json",
+    "change_ledger": "D:/hzm/workbuddy/2026-11-11-12-12-42/week5/build/challenge-a0e888fa/v2/_meta/_demo/out\\change_ledger.jsonl",
+    "cleaned_csv": [
+     "D:/hzm/workbuddy/2026-11-11-12-12-42/week5/build/challenge-a0e888fa/v2/_meta/_demo/out\\cleaned.csv",
+     "D:/hzm/workbuddy/2026-11-11-12-12-42/week5/build/challenge-a0e888fa/v2/_meta/_demo/out\\cleaned_t01.csv"
+    ]
+   }
+  },
+  "quality_report": {
+   "generated_at": "2026-12-25T09:10:17",
+   "case_id": "demo-clean-001",
+   "source_of_numbers": "recomputed from /app/work/cleaned.json (not hand-written)",
+   "tables": [
+    {
+     "table_id": "t01",
+     "source_path": "sample.csv",
+     "sheet": null,
+     "rows_in": 8,
+     "rows_out": 8,
+     "rows_deleted": 0,
+     "n_cols": 5,
+     "cells_total": 40,
+     "cells_changed": 8,
+     "changes_by_kind": {
+      "unit_convert": 5,
+      "missing_marker": 2,
+      "censored_normalized": 1
+     },
+     "missing": {
+      "blank": 0,
+      "coded_missing": 1,
+      "not_detected": 2,
+      "below_detection": 1
+     },
+     "true_zero_cells": 1,
+     "out_of_range_total": 1,
+     "not_checked_total": 27,
+     "unit_unresolved_total": 0,
+     "duplicate_rows": 1,
+     "duplicate_groups": 1,
+     "key_conflict_rows": 2,
+     "key_conflicts": [
+      "R0006",
+      "R0008"
+     ],
+     "key_columns": [
+      "sample_id"
+     ],
+     "key_source": "declared",
+     "fields": [
+      {
+       "field": "sample_id",
+       "type": "text",
+       "target_unit": null,
+       "unit_basis": "none",
+       "bounds": null,
+       "n_cells": 8,
+       "n_present": 8,
+       "n_missing_total": 0,
+       "missing": {
+        "blank": 0,
+        "coded_missing": 0,
+        "not_detected": 0,
+        "below_detection": 0
+       },
+       "n_zero_values": 0,
+       "n_out_of_range": 0,
+       "n_not_checked": 8,
+       "n_unit_unresolved": 0,
+       "n_converted": 0,
+       "n_changed": 0,
+       "observed_min": null,
+       "observed_max": null
+      },
+      {
+       "field": "采样日期",
+       "type": "date",
+       "target_unit": null,
+       "unit_basis": "none",
+       "bounds": null,
+       "n_cells": 8,
+       "n_present": 8,
+       "n_missing_total": 0,
+       "missing": {
+        "blank": 0,
+        "coded_missing": 0,
+        "not_detected": 0,
+        "below_detection": 0
+       },
+       "n_zero_values": 0,
+       "n_out_of_range": 0,
+       "n_not_checked": 8,
+       "n_unit_unresolved": 0,
+       "n_converted": 0,
+       "n_changed": 0,
+       "observed_min": null,
+       "observed_max": null
+      },
+      {
+       "field": "浓度(ng/mL)",
+       "type": "numeric",
+       "target_unit": "mg/L",
+       "unit_basis": "dictionary_target+header_source",
+       "bounds": {
+        "min": 0.0,
+        "max": 50.0,
+        "unit": "mg/L",
+        "source": "$.data_dictionary.浓度(ng/mL)"
+       },
+       "n_cells": 8,
+       "n_present": 6,
+       "n_missing_total": 2,
+       "missing": {
+        "blank": 0,
+        "coded_missing": 0,
+        "not_detected": 1,
+        "below_detection": 1
+       },
+       "n_zero_values": 1,
+       "n_out_of_range": 1,
+       "n_not_checked": 2,
+       "n_unit_unresolved": 0,
+       "n_converted": 5,
+       "n_changed": 6,
+       "observed_min": "0",
+       "observed_max": "60"
+      },
+      {
+       "field": "温度",
+       "type": "numeric",
+       "target_unit": "°C",
+       "unit_basis": "dictionary",
+       "bounds": {
+        "min": 0.0,
+        "max": 40.0,
+        "unit": "°C",
+        "source": "$.data_dictionary.温度"
+       },
+       "n_cells": 8,
+       "n_present": 7,
+       "n_missing_total": 1,
+       "missing": {
+        "blank": 0,
+        "coded_missing": 1,
+        "not_detected": 0,
+        "below_detection": 0
+       },
+       "n_zero_values": 0,
+       "n_out_of_range": 0,
+       "n_not_checked": 1,
+       "n_unit_unresolved": 0,
+       "n_converted": 0,
+       "n_changed": 1,
+       "observed_min": "24.8",
+       "observed_max": "26"
+      },
+      {
+       "field": "备注",
+       "type": "text",
+       "target_unit": null,
+       "unit_basis": "none",
+       "bounds": null,
+       "n_cells": 8,
+       "n_present": 7,
+       "n_missing_total": 1,
+       "missing": {
+        "blank": 0,
+        "coded_missing": 0,
+        "not_detected": 1,
+        "below_detection": 0
+       },
+       "n_zero_values": 0,
+       "n_out_of_range": 0,
+       "n_not_checked": 8,
+       "n_unit_unresolved": 0,
+       "n_converted": 0,
+       "n_changed": 1,
+       "observed_min": null,
+       "observed_max": null
+      }
+     ],
+     "qc_violations": [
+      {
+       "row_id": "R0005",
+       "field": "浓度(ng/mL)",
+       "value": "60",
+       "unit": "mg/L",
+       "bounds": {
+        "min": 0.0,
+        "max": 50.0,
+        "unit": "mg/L",
+        "source": "$.data_dictionary.浓度(ng/mL)"
+       },
+       "raw": "60000"
+      }
+     ],
+     "date_unparsed": 0,
+     "unit_unknown": 0,
+     "non_numeric_in_numeric_column": 0
+    }
+   ],
+   "totals": {
+    "rows_in": 8,
+    "rows_out": 8,
+    "rows_deleted": 0,
+    "cells_changed": 8,
+    "missing": {
+     "blank": 0,
+     "coded_missing": 1,
+     "not_detected": 2,
+     "below_detection": 1
+    },
+    "out_of_range": 1,
+    "duplicate_rows": 1,
+    "key_conflict_rows": 2,
+    "unit_converted": 5
+   },
+   "imputation": {
+    "performed": false,
+    "policy": "不填补缺失/无效源值；不做总体统计推断"
+   },
+   "qc_policy": "越界值保留原值只标 out_of_range，绝不截断/删除/替换",
+   "duplicate_policy": "只标记不删行；主键冲突不自动合并"
+  },
+  "report": "# 数据质量报告（由 cleaned.json 重算生成，示意/运行期产物）\n\n本报告所有数字均由清洗后数据（/app/work/cleaned.json）与变更台账直接重算，未手工填写；清洗过程不做任何缺失填补、不做总体统计推断、不删除任何数据行。\n\n## 表 t01（来源 sample.csv）\n- 行数：输入 8 行，输出 8 行，删除 0 行（行守恒：是）\n- 单元格：40 个，修正 8 个（censored_normalized 1、missing_marker 2、unit_convert 5）\n- 缺失与删失：空白 0，编码哨兵(-999 等) 1，未检出(ND) 2，低于检出限(<x) 1；真值 0 共 1 格（0 不计为缺失）\n- 越界（QC 超范围，保留原值未修改）：1 条；未做 QC（无界声明）：27 格；单位未解决：0 格\n- 重复记录：完全重复行 1 行（已标 duplicate_of，未删除）；主键冲突 2 行（已标 key_conflict，待人工确认）；判重键=sample_id（declared）\n- 越界样例：R0005/浓度(ng/mL)=60（界 0.0 50.0）\n  - `sample_id`（text）：单位 未声明；观测范围 None ~ None\n  - `采样日期`（date）：单位 未声明；观测范围 None ~ None\n  - `浓度(ng/mL)`（numeric）：缺失 2（空白 0/编码 0/未检出 1/低于检出限 1），单位换算 5，越界 1，真值 0 1，单位 mg/L；观测范围 0 ~ 60\n  - `温度`（numeric）：缺失 1（空白 0/编码 1/未检出 0/低于检出限 0），格式修正 1，单位 °C；观测范围 24.8 ~ 26\n  - `备注`（text）：缺失 1（空白 0/编码 0/未检出 1/低于检出限 0），格式修正 1，单位 未声明；观测范围 None ~ None\n\n## 总体\n\n- 表数 1，输入行 8，输出行 8，删除 0；修正单元格 8\n- 缺失/删失合计：空白 0、编码哨兵 1、未检出 2、低于检出限 1；越界 1 条；重复行 1；主键冲突 2 行\n- 填补：未执行（imputation.performed=false）；原始快照见 raw_snapshot.json；逐格变更见 change_ledger.jsonl。\n",
+  "verification": {
+   "verdict": "PASS",
+   "failed_checks": [],
+   "checks": [
+    {
+     "id": "V01_contract_fields",
+     "passed": true,
+     "detail": "缺失字段: 无；值为 null 的契约字段: 无"
+    },
+    {
+     "id": "V02_status_final",
+     "passed": true,
+     "detail": "status='complete' (others_ok=True, 进入 verify 前 status='in_progress')"
+    },
+    {
+     "id": "V03_row_conservation",
+     "passed": true,
+     "detail": "所有表 rows_out==rows_in，rows_deleted=0",
+     "count": 8
+    },
+    {
+     "id": "V04_no_imputation",
+     "passed": true,
+     "detail": "无任何填补：缺失/删失格保持标记，imputation.performed=false",
+     "count": 4
+    },
+    {
+     "id": "V05_ledger_integrity",
+     "passed": true,
+     "detail": "台账逐条与 changed 格 1:1，原值/新值/规则号齐全",
+     "count": 8
+    },
+    {
+     "id": "V06_convert_recompute",
+     "passed": true,
+     "detail": "换算 trace 全部可复算（orig*factor+offset=new）",
+     "count": 6
+    },
+    {
+     "id": "V07_qc_flag_consistency",
+     "passed": true,
+     "detail": "越界格数==清单数==报告数（1）",
+     "count": 1
+    },
+    {
+     "id": "V08_report_consistency",
+     "passed": true,
+     "detail": "quality_report 全部数字==从 cleaned.json 独立重算",
+     "count": 1
+    },
+    {
+     "id": "V09_missing_class_valid",
+     "passed": true,
+     "detail": "缺失分类均在白名单；真值 0 保持 0（1 格）",
+     "count": 1
+    },
+    {
+     "id": "V10_sources_and_snapshot",
+     "passed": true,
+     "detail": "sources 哈希与输入一致（可核对 3/3 个文件）；raw_snapshot 与 intake 表数一致"
+    },
+    {
+     "id": "V11_data_present",
+     "passed": true,
+     "detail": "解析出 1 张表，共 8 行数据",
+     "count": 8
+    }
+   ],
+   "at": "2026-12-25T09:10:17",
+   "validator": "verify.py/11-checks"
+  },
+  "limits": []
+ },
+ "claims": [
+  {
+   "claim_id": "CL-01",
+   "text": "表 t01 输入 8 行、输出 8 行，未删除任何数据行（行守恒）。",
+   "locator": "quality_report.json:tables[0].rows_in/rows_out",
+   "evidence": {
+    "rows_in": 8,
+    "rows_out": 8,
+    "rows_deleted": 0
+   },
+   "status": "computed_from_cleaned"
+  },
+  {
+   "claim_id": "CL-02",
+   "text": "表 t01 共修正 8 个单元格，其中单位换算 5、缺失/删失标记归一 2、数值格式 0、日期 0。",
+   "locator": "quality_report.json:tables[0].changes_by_kind",
+   "evidence": {
+    "unit_convert": 5,
+    "missing_marker": 2,
+    "censored_normalized": 1
+   },
+   "status": "computed_from_cleaned"
+  },
+  {
+   "claim_id": "CL-03",
+   "text": "表 t01 缺失/删失：空白 0、编码哨兵 1、未检出 2、低于检出限 1；未做任何填补。",
+   "locator": "quality_report.json:tables[0].missing",
+   "evidence": {
+    "blank": 0,
+    "coded_missing": 1,
+    "not_detected": 2,
+    "below_detection": 1
+   },
+   "status": "computed_from_cleaned"
+  },
+  {
+   "claim_id": "CL-04",
+   "text": "表 t01 QC 越界 1 条（保留原值）；完全重复行 1 行（标 duplicate_of 未删）；主键冲突 2 行。",
+   "locator": "quality_report.json:tables[0].out_of_range_total/duplicate_rows/key_conflict_rows",
+   "evidence": {
+    "out_of_range": 1,
+    "duplicate_rows": 1,
+    "key_conflict_rows": 2
+   },
+   "status": "computed_from_cleaned"
+  }
+ ],
+ "uncertainties": [
+  {
+   "id": "U-01",
+   "topic": "QC 越界值（共 1 条，保留原值）",
+   "detail": "R0005/浓度(ng/mL)=60（界 0.0~50.0 mg/L）",
+   "action": "人工确认真值高值还是录入错误；本 Skill 只标记不改值",
+   "where": "cleaned_t01.csv / change_ledger.jsonl"
+  },
+  {
+   "id": "U-02",
+   "topic": "主键冲突（2 行，未自动合并）",
+   "detail": "涉及行：R0006、R0008",
+   "action": "人工核对同主键不同取值的记录，决定保留/合并/归档",
+   "where": "cleaned_t01.csv:__flags__"
+  },
+  {
+   "id": "U-03",
+   "topic": "完全重复行（1 行，已标记 duplicate_of 未删除）",
+   "detail": "重复行已在 cleaned_t01.csv 的 __flags__ 标 duplicate_of",
+   "action": "人工确认是否归档重复行（本 Skill 不删行）",
+   "where": "cleaned_t01.csv:__flags__"
+  }
+ ],
+ "changelog": [
+  {
+   "at": "2026-12-25T09:10:16",
+   "stage": "intake",
+   "msg": "parsed 1 table(s) from 3 file(s)"
+  },
+  {
+   "at": "2026-12-25T09:10:16",
+   "stage": "rules",
+   "msg": "declared rules for 1 table(s); gaps=0"
+  },
+  {
+   "at": "2026-12-25T09:10:16",
+   "stage": "clean",
+   "msg": "cleaned 1 table(s); changed cells=8; ledger rows=8"
+  },
+  {
+   "at": "2026-12-25T09:10:17",
+   "stage": "report",
+   "msg": "quality report rebuilt from cleaned.json; tables=1, claims=4, uncertainties=3"
+  },
+  {
+   "at": "2026-12-25T09:10:17",
+   "stage": "verify",
+   "msg": "verdict=PASS failed=none"
+  }
+ ],
+ "output_contract_fields": [
+  "case_id",
+  "status",
+  "result",
+  "claims",
+  "uncertainties",
+  "changelog"
+ ],
+ "sources": [
+  {
+   "path": "case.json",
+   "sha256": "a2b12677ae3221f1101168140096fd2c661266bb18ac48fee691d16ae2171e99",
+   "size": 607,
+   "role": "text"
+  },
+  {
+   "path": "sample.csv",
+   "sha256": "4ebbba1c8eaae892c4382f672c8dfc6f5dc28a03bb673ea6bd9e223fab317975",
+   "size": 336,
+   "role": "table"
+  },
+  {
+   "path": "task.md",
+   "sha256": "647a45a964329526f791ca75ce0d134e8d50047b5ad4a2db27b06cf221e37bf7",
+   "size": 401,
+   "role": "text"
+  }
+ ],
+ "artifacts": [
+  "D:/hzm/workbuddy/2026-11-11-12-12-42/week5/build/challenge-a0e888fa/v2/_meta/_demo/out\\change_ledger.jsonl",
+  "D:/hzm/workbuddy/2026-11-11-12-12-42/week5/build/challenge-a0e888fa/v2/_meta/_demo/out\\cleaned.csv",
+  "D:/hzm/workbuddy/2026-11-11-12-12-42/week5/build/challenge-a0e888fa/v2/_meta/_demo/out\\cleaned_t01.csv",
+  "D:/hzm/workbuddy/2026-11-11-12-12-42/week5/build/challenge-a0e888fa/v2/_meta/_demo/out\\quality_report.json",
+  "D:/hzm/workbuddy/2026-11-11-12-12-42/week5/build/challenge-a0e888fa/v2/_meta/_demo/out\\quality_report.md",
+  "D:/hzm/workbuddy/2026-11-11-12-12-42/week5/build/challenge-a0e888fa/v2/_meta/_demo/out\\raw_snapshot.json"
+ ]
+}

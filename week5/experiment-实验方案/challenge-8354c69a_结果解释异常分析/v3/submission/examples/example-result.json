@@ -1,0 +1,602 @@
+{
+ "case_id": "demo-exp-anomaly-001",
+ "status": "complete",
+ "result": {
+  "material_gaps": [],
+  "environment": {
+   "python_version": "3.13.14",
+   "packages": "stdlib-only",
+   "seed": null,
+   "hardware_note": "CPU 通用；机械计算，无随机数"
+  },
+  "contract_fields": [
+   "case_id",
+   "status",
+   "result",
+   "uncertainties",
+   "changelog"
+  ],
+  "dataset_ids": [
+   "ds-bend-01",
+   "ds-temp-02"
+  ],
+  "thresholds": {
+   "outlier_z": 3.0,
+   "jump_rel": 0.5,
+   "plateau_min_points": 3,
+   "plateau_tol_rel": 0.05,
+   "trend_flat_rel": 0.02,
+   "replicate_rel_dev": 0.2
+  },
+  "trend": [
+   {
+    "n": 12,
+    "unit": "MPa",
+    "dimension": "时间点",
+    "trend": {
+     "direction": "上升",
+     "delta_pct": 6.43,
+     "first_value": 48.2,
+     "last_value": 51.3,
+     "basis": "末值相对首值相对变化（端点线性近似，未做多项式/平滑拟合）"
+    },
+    "inflections": [
+     {
+      "index": 5,
+      "ref": "index=5",
+      "observed_value": 90.1,
+      "from_delta": 37.3,
+      "to_delta": -39.2,
+      "turn_magnitude": 76.5,
+      "min_turn_threshold": 5.706182,
+      "note": "相邻差分符号翻转且转向幅度≥0.5*序列SD 才报，避免把正常波动当拐点"
+     },
+     {
+      "index": 6,
+      "ref": "index=6",
+      "observed_value": 50.9,
+      "from_delta": -39.2,
+      "to_delta": 0.5,
+      "turn_magnitude": 39.7,
+      "min_turn_threshold": 5.706182,
+      "note": "相邻差分符号翻转且转向幅度≥0.5*序列SD 才报，避免把正常波动当拐点"
+     }
+    ],
+    "plateaus": [
+     {
+      "start_index": 1,
+      "end_index": 3,
+      "length": 3,
+      "mean": 50.533333,
+      "ref": "index=1 → index=3"
+     },
+     {
+      "start_index": 6,
+      "end_index": 11,
+      "length": 6,
+      "mean": 51.033333,
+      "ref": "index=6 → index=11"
+     }
+    ],
+    "deviation_sample": [
+     {
+      "index": 0,
+      "ref": "index=0",
+      "value": 48.2,
+      "baseline": 48.2,
+      "baseline_ref": "序列首值（材料未给对照基线时的替代）",
+      "deviation_pct": 0.0
+     },
+     {
+      "index": 1,
+      "ref": "index=1",
+      "value": 51.7,
+      "baseline": 48.2,
+      "baseline_ref": "序列首值（材料未给对照基线时的替代）",
+      "deviation_pct": 7.26
+     },
+     {
+      "index": 2,
+      "ref": "index=2",
+      "value": 50.3,
+      "baseline": 48.2,
+      "baseline_ref": "序列首值（材料未给对照基线时的替代）",
+      "deviation_pct": 4.36
+     },
+     {
+      "index": 3,
+      "ref": "index=3",
+      "value": 49.6,
+      "baseline": 48.2,
+      "baseline_ref": "序列首值（材料未给对照基线时的替代）",
+      "deviation_pct": 2.9
+     },
+     {
+      "index": 4,
+      "ref": "index=4",
+      "value": 52.8,
+      "baseline": 48.2,
+      "baseline_ref": "序列首值（材料未给对照基线时的替代）",
+      "deviation_pct": 9.54
+     },
+     {
+      "index": 5,
+      "ref": "index=5",
+      "value": 90.1,
+      "baseline": 48.2,
+      "baseline_ref": "序列首值（材料未给对照基线时的替代）",
+      "deviation_pct": 86.93
+     },
+     {
+      "index": 6,
+      "ref": "index=6",
+      "value": 50.9,
+      "baseline": 48.2,
+      "baseline_ref": "序列首值（材料未给对照基线时的替代）",
+      "deviation_pct": 5.6
+     },
+     {
+      "index": 7,
+      "ref": "index=7",
+      "value": 51.4,
+      "baseline": 48.2,
+      "baseline_ref": "序列首值（材料未给对照基线时的替代）",
+      "deviation_pct": 6.64
+     },
+     {
+      "index": 8,
+      "ref": "index=8",
+      "value": 49.8,
+      "baseline": 48.2,
+      "baseline_ref": "序列首值（材料未给对照基线时的替代）",
+      "deviation_pct": 3.32
+     },
+     {
+      "index": 9,
+      "ref": "index=9",
+      "value": 52.2,
+      "baseline": 48.2,
+      "baseline_ref": "序列首值（材料未给对照基线时的替代）",
+      "deviation_pct": 8.3
+     },
+     {
+      "index": 10,
+      "ref": "index=10",
+      "value": 50.6,
+      "baseline": 48.2,
+      "baseline_ref": "序列首值（材料未给对照基线时的替代）",
+      "deviation_pct": 4.98
+     },
+     {
+      "index": 11,
+      "ref": "index=11",
+      "value": 51.3,
+      "baseline": 48.2,
+      "baseline_ref": "序列首值（材料未给对照基线时的替代）",
+      "deviation_pct": 6.43
+     }
+    ],
+    "series_id": "ds-bend-01",
+    "source_ref": "datasets[0]",
+    "status": "ok",
+    "shape": "embedded"
+   },
+   {
+    "n": 16,
+    "unit": "摄氏度",
+    "dimension": "时间点",
+    "trend": {
+     "direction": "上升",
+     "delta_pct": 58.82,
+     "first_value": 10.2,
+     "last_value": 16.2,
+     "basis": "末值相对首值相对变化（端点线性近似，未做多项式/平滑拟合）"
+    },
+    "inflections": [],
+    "plateaus": [
+     {
+      "start_index": 0,
+      "end_index": 6,
+      "length": 7,
+      "mean": 10.414286,
+      "ref": "index=0 → index=6"
+     },
+     {
+      "start_index": 7,
+      "end_index": 15,
+      "length": 9,
+      "mean": 16.1,
+      "ref": "index=7 → index=15"
+     }
+    ],
+    "deviation_sample": [
+     {
+      "index": 0,
+      "ref": "index=0",
+      "value": 10.2,
+      "baseline": 10.2,
+      "baseline_ref": "序列首值（材料未给对照基线时的替代）",
+      "deviation_pct": 0.0
+     },
+     {
+      "index": 11,
+      "ref": "index=11",
+      "value": 16.3,
+      "baseline": 10.2,
+      "baseline_ref": "序列首值（材料未给对照基线时的替代）",
+      "deviation_pct": 59.8
+     },
+     {
+      "index": 15,
+      "ref": "index=15",
+      "value": 16.2,
+      "baseline": 10.2,
+      "baseline_ref": "序列首值（材料未给对照基线时的替代）",
+      "deviation_pct": 58.82
+     }
+    ],
+    "series_id": "ds-temp-02",
+    "source_ref": "datasets[1]",
+    "status": "ok",
+    "shape": "embedded"
+   }
+  ],
+  "trend_thresholds": {
+   "trend_flat_rel": 0.02,
+   "plateau_min_points": 3.0,
+   "plateau_tol_rel": 0.05,
+   "outlier_z": 3.0
+  },
+  "group_compare": [],
+  "anomalies": [
+   {
+    "anomaly_id": "AN-01",
+    "dataset_id": "ds-bend-01",
+    "dimension": "时间点",
+    "object_ref": "index=5",
+    "dims": {},
+    "anomaly_type": "outlier",
+    "observed_value": 90.1,
+    "unit": "MPa",
+    "threshold_used": "outlier_z=3.00",
+    "severity": "z=3.16",
+    "baseline": {
+     "value": 51.1,
+     "reference": "全序列中位数"
+    },
+    "baseline_ref": "全序列中位数",
+    "deviation": "+76.3%",
+    "evidence_location": "datasets[0][record 5]",
+    "possible_cause": null
+   },
+   {
+    "anomaly_id": "AN-03",
+    "dataset_id": "ds-temp-02",
+    "dimension": "时间点",
+    "object_ref": "index=7",
+    "dims": {},
+    "anomaly_type": "jump",
+    "observed_value": 15.8,
+    "unit": "摄氏度",
+    "threshold_used": "jump_rel=0.50",
+    "severity": "相对前一读数 50.5%",
+    "baseline": {
+     "value": 10.5,
+     "reference": "相邻前一个读数"
+    },
+    "baseline_ref": "相邻前一个读数",
+    "deviation": "+50.5%",
+    "evidence_location": "datasets[1][record 7]",
+    "possible_cause": null
+   },
+   {
+    "anomaly_id": "AN-02",
+    "dataset_id": "ds-bend-01",
+    "dimension": "时间点",
+    "object_ref": "index=5",
+    "dims": {},
+    "anomaly_type": "jump",
+    "observed_value": 90.1,
+    "unit": "MPa",
+    "threshold_used": "jump_rel=0.50",
+    "severity": "相对前一读数 70.6%",
+    "baseline": {
+     "value": 52.8,
+     "reference": "相邻前一个读数"
+    },
+    "baseline_ref": "相邻前一个读数",
+    "deviation": "+70.6%",
+    "evidence_location": "datasets[0][record 5]",
+    "possible_cause": null
+   }
+  ],
+  "detection": {
+   "computed_by": "scripts/anomaly_detect.py",
+   "thresholds_used": {
+    "outlier_z": 3.0,
+    "jump_rel": 0.5,
+    "plateau_min_points": 3.0,
+    "plateau_tol_rel": 0.05,
+    "replicate_rel_dev": 0.2
+   },
+   "datasets_scanned": 2,
+   "anomalies_detected_total": 3,
+   "anomalies_reported": 3,
+   "anomaly_types": {
+    "jump": 2,
+    "outlier": 1
+   },
+   "per_dataset": [
+    {
+     "dataset_id": "ds-bend-01",
+     "status": "ok",
+     "stats": {
+      "n": 12,
+      "mean": 54.075,
+      "sd": 11.412364,
+      "max": 90.1,
+      "min": 48.2,
+      "plateaus": [
+       {
+        "start": 1,
+        "end": 3,
+        "length": 3,
+        "mean": 50.533333
+       },
+       {
+        "start": 6,
+        "end": 11,
+        "length": 6,
+        "mean": 51.033333
+       }
+      ],
+      "dim_levels": {},
+      "replicate_coverage": {
+       "replicate_dim_present": false,
+       "note": "记录无 replicate 维；n=1 时无法评估重复变异（不可判，不当作正常）"
+      }
+     },
+     "detected": 2
+    },
+    {
+     "dataset_id": "ds-temp-02",
+     "status": "ok",
+     "stats": {
+      "n": 16,
+      "mean": 13.6125,
+      "sd": 2.916362,
+      "max": 16.3,
+      "min": 10.2,
+      "plateaus": [
+       {
+        "start": 0,
+        "end": 6,
+        "length": 7,
+        "mean": 10.414286
+       },
+       {
+        "start": 7,
+        "end": 15,
+        "length": 9,
+        "mean": 16.1
+       }
+      ],
+      "dim_levels": {},
+      "replicate_coverage": {
+       "replicate_dim_present": false,
+       "note": "记录无 replicate 维；n=1 时无法评估重复变异（不可判，不当作正常）"
+      }
+     },
+     "detected": 1
+    }
+   ]
+  },
+  "causes": [
+   {
+    "cause": "单点异常（无维度聚集佐证）",
+    "evidence_strength": "中",
+    "support": "检出 3 个异常点，但均无 sample/batch/channel/well/split/estimator 等维度键可聚集",
+    "exclusion": "无重复/对照/维度元数据，无法判断是系统性还是随机；需补维度标注",
+    "causation_risk": "无法跨维度复现，暂不能归因到特定样本/批次/通道/孔位/分组",
+    "evidence_refs": [
+     "AN-01",
+     "AN-03",
+     "AN-02"
+    ],
+    "source_rule": "single_point",
+    "cause_id": "C-01"
+   }
+  ],
+  "rechecks": [
+   {
+    "recheck_id": "R-01",
+    "action": "回查原始读数与单位",
+    "object": "index=5 @ datasets[0][record 5]",
+    "field": "observed_value / unit",
+    "criteria": "核对该点值 90.1（单位 MPa）与原始数据一致；阈值 outlier_z=3.00；偏离 +76.3%；类型 outlier",
+    "checkable": "四要素齐全，第二人可照做",
+    "priority": "高",
+    "kind": "anomaly:AN-01"
+   },
+   {
+    "recheck_id": "R-02",
+    "action": "回查原始读数与单位",
+    "object": "index=7 @ datasets[1][record 7]",
+    "field": "observed_value / unit",
+    "criteria": "核对该点值 15.8（单位 摄氏度）与原始数据一致；阈值 jump_rel=0.50；偏离 +50.5%；类型 jump",
+    "checkable": "四要素齐全，第二人可照做",
+    "priority": "中",
+    "kind": "anomaly:AN-03"
+   },
+   {
+    "recheck_id": "R-03",
+    "action": "确认无重复单元的 n=1 状态",
+    "object": "2 个序列（ds-bend-01,ds-temp-02）",
+    "field": "detection.per_dataset[].stats.replicate_coverage",
+    "criteria": "这些序列无同单元重复（n=1），无法评估重复变异；核对其原始设计是否本就单次测量，并在结论中明示",
+    "checkable": "四要素齐全，第二人可照做",
+    "priority": "中",
+    "kind": "replicate_coverage"
+   }
+  ],
+  "followups": [
+   {
+    "change": "对无重复单元补平行重复（n≥3）并保留每次原始读数",
+    "purpose": "让重复变异可评估，避免 n=1 把不可判当正常",
+    "evidence_gap": "这些序列无同单元重复（n=1），重复变异不可评估"
+   }
+  ],
+  "data_flags": {
+   "n_flags": 0,
+   "unit_conflict": [],
+   "series_truncated": [],
+   "other": []
+  },
+  "conflicts": [],
+  "source_files": [],
+  "plan": {
+   "objective": "对 case demo-exp-anomaly-001 的实验数据做结果解释与异常分析：定位异常、给出按证据强度排序的候选原因、可执行复核步骤与后续实验改动",
+   "hypothesis": [
+    {
+     "id": "H1",
+     "statement": "单点异常（无维度聚集佐证）",
+     "evidence_strength": "中",
+     "causation_risk": "无法跨维度复现，暂不能归因到特定样本/批次/通道/孔位/分组"
+    }
+   ],
+   "variables": {
+    "independent": [],
+    "dependent": [
+     {
+      "name": "ds-bend-01",
+      "unit": "MPa",
+      "n": 12,
+      "direction": "上升"
+     },
+     {
+      "name": "ds-temp-02",
+      "unit": "摄氏度",
+      "n": 16,
+      "direction": "上升"
+     }
+    ],
+    "controlled": []
+   },
+   "controls": [
+    "未识别区组/对照维度：组间比较只能合并均值，建议补配对对照",
+    "未给对照基线，趋势偏离以序列首值/中位数为替代基线"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "do": "对无重复单元补平行重复（n≥3）并保留每次原始读数",
+     "purpose": "让重复变异可评估，避免 n=1 把不可判当正常"
+    }
+   ],
+   "parameters": [
+    "事前声明阈值：{\"outlier_z\": 3.0, \"jump_rel\": 0.5, \"plateau_min_points\": 3, \"plateau_tol_rel\": 0.05, \"trend_flat_rel\": 0.02, \"replicate_rel_dev\": 0.2}",
+    "序列记录数：ds-bend-01 n=12; ds-temp-02 n=16",
+    "重复判定阈值 replicate_rel_dev=0.2（同单元均值相对偏离）"
+   ],
+   "resources": [
+    "数据再分析：仅 Python 3 标准库（scripts/ 下 8 个脚本复算，0 外部依赖）",
+    "若执行后续实验：需原仪器、原样本与耗材，输入材料未给出可得性，见 confirmations.equipment_availability"
+   ],
+   "readout_criteria": [
+    "异常点判读：|z|>3.0（离群）/ 相邻相对变化>0.5（跳变）/ 最大值连续≥3 次或触上限常量（饱和）/ 同单元重复偏离>0.2（重复偏离）",
+    "组间判读：同一区组内两水平配对差同号且丢一区组后仍同号 → 方向一致；否则记为方向不一致",
+    "复核通过标准：每条 rechecks 的四要素对象可在原始材料中定位并复算一致"
+   ]
+  },
+  "risks": [
+   {
+    "risk": "归因风险：无法跨维度复现，暂不能归因到特定样本/批次/通道/孔位/分组",
+    "source": "C-01",
+    "severity": "中",
+    "mitigation": "无重复/对照/维度元数据，无法判断是系统性还是随机；需补维度标注"
+   },
+   {
+    "risk": "重复变异不可评估或重复间不一致（n=1 不可判，不当作正常）",
+    "source": "detection.per_dataset[].replicate_coverage",
+    "severity": "中",
+    "mitigation": "补平行重复 n≥3 并登记 RSD"
+   }
+  ],
+  "confirmations": {
+   "safety": {
+    "status": "待人工确认",
+    "note": "本管线仅做已有数据的再分析，未涉及新操作；若执行 followups 的补测，需按所在实验室规程确认试剂/设备/废弃物安全，脚本无法代替"
+   },
+   "ethics": {
+    "status": "待人工确认",
+    "note": "输入材料未声明是否涉及人/动物样本或受试者数据；如涉及，需先确认伦理审批与知情同意"
+   },
+   "equipment_availability": {
+    "status": "待人工确认",
+    "note": "后续补测所需仪器的量程/校准状态与样本可得性未在输入材料中给出"
+   },
+   "expert_confirmation": {
+    "status": "待人工确认",
+    "items": [
+     "原因归因是否成立（相关≠因果）"
+    ],
+    "note": "机理归因、是否截顶、冲突口径需领域专家复核；脚本只给机械证据"
+   }
+  },
+  "report": "一、总体结论：本报告对输入实验数据做机械解释与异常分析，共提取 2 条数值序列，事前声明阈值 {\"outlier_z\": 3.0, \"jump_rel\": 0.5, \"plateau_min_points\": 3, \"plateau_tol_rel\": 0.05, \"trend_flat_rel\": 0.02, \"replicate_rel_dev\": 0.2} 后由脚本逐条计算；所有结论均回指到序列、记录索引与阈值，不做机理推断。二、趋势与分组：2 条序列给出走势、拐点与平台期；分组对比覆盖 0 条序列共 0 对比较，有区组者给逐区组配对差与丢一敏感性，无区组者仅报合并均值并注明不能排除构成差异。三、异常点：在声明阈值下共检出 3 个异常点（类型分布 {\"jump\": 2, \"outlier\": 1}），每条含观测值、基线、阈值与证据位置。四、可能原因候选（按证据强度排序，仅统计证据）：C-01[中]单点异常（无维度聚集佐证）。五、复核与后续：给出 3 条四要素复核步骤与 1 条后续实验建议，每条复核步骤第二人可照做复算。六、证据缺口与待人工复核项：材料缺口 0 条、来源冲突 0 条；未带重复维的序列按 n=1（无重复）如实声明，重复变异不可评估、不当作正常；原因归因、是否截顶与口径冲突均待领域专家确认。",
+  "gain_evidence": {
+   "available": false,
+   "reason": "预算过50%降级"
+  },
+  "run_status": {
+   "state": "ok",
+   "reason": null,
+   "manual_takeover": []
+  },
+  "verdict": "complete",
+  "verdict_basis": "verify_check 机检 12 条；判据看 validator_verdict 与 result 各段字段",
+  "source_summary": {
+   "files": [],
+   "n_series": 2,
+   "n_tables": 0,
+   "sheets": [],
+   "papers": [],
+   "matlab": [],
+   "shapes": {
+    "embedded": 2
+   }
+  }
+ },
+ "uncertainties": {
+  "unreported": [],
+  "unverifiable": [
+   "无重复单元：未带重复维或同单元仅 1 次的序列为 n=1，重复变异不可评估（不可判，不作为正常）"
+  ],
+  "conflicts": [],
+  "n1_unassessable": [],
+  "human_review": [],
+  "summary": "已完成五段+三块；缺口/冲突/待确认项见 unverifiable 与 result.confirmations"
+ },
+ "changelog": [
+  {
+   "step": "step0",
+   "change": "build_skeleton 落骨架"
+  },
+  {
+   "step": "step4",
+   "change": "写入成文报告与不确定性（selftest）"
+  }
+ ],
+ "validator_verdict": "PASS",
+ "checks_passed": 12,
+ "checks_total": 12,
+ "self_check": [
+  {
+   "item": "verify_check",
+   "verdict": "PASS",
+   "passed": 12,
+   "total": 12,
+   "failed": []
+  }
+ ]
+}

@@ -1,0 +1,86 @@
+{
+ "case_id": "demo-library-001",
+ "task_type": "library_repair",
+ "note": "合成示意案例（非正式答案、非真实文献）：仅用于本地自测整条链路。",
+ "naming_template": "{author}-{year}-{shorttitle}",
+ "categories": [
+  {
+   "name": "bioinformatics",
+   "keywords": [
+    "protein",
+    "蛋白质",
+    "结构预测"
+   ]
+  },
+  {
+   "name": "medical-imaging",
+   "keywords": [
+    "CT",
+    "imaging",
+    "影像"
+   ]
+  }
+ ],
+ "tag_vocabulary": [
+  "deep learning",
+  {
+   "term": "protein structure",
+   "aliases": [
+    "protein structure prediction"
+   ]
+  },
+  "self-supervised",
+  "CT denoising",
+  "dataset"
+ ],
+ "requests": [
+  {
+   "id": "Q01",
+   "question": "Find all documents about protein structure prediction"
+  },
+  {
+   "id": "Q02",
+   "question": "Which documents are about CT denoising?",
+   "year": "2023"
+  },
+  {
+   "id": "Q03",
+   "question": "重建索引并确认索引与清单一致",
+   "action": "index"
+  },
+  {
+   "id": "Q04",
+   "question": "验证可回滚：撤销最近一次整理并恢复",
+   "action": "recovery"
+  }
+ ],
+ "output_contract": {
+  "fields": [
+   "case_id",
+   "status",
+   "inventory",
+   "classification",
+   "tags",
+   "naming",
+   "version_groups",
+   "operations",
+   "search_answers",
+   "failures",
+   "report",
+   "claims",
+   "uncertainties",
+   "changelog"
+  ],
+  "descriptions": {
+   "inventory": "文件清单与哈希",
+   "classification": "目录归类与类型",
+   "tags": "标签",
+   "naming": "命名结果",
+   "version_groups": "去重与版本关系",
+   "operations": "操作日志与证据",
+   "search_answers": "索引与检索问答",
+   "failures": "失败与恢复记录",
+   "report": "整理报告"
+  }
+ }
+}

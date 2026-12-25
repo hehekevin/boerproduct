@@ -1,0 +1,174 @@
+{
+ "case_id": "demo-library-001",
+ "library_dir": "/app/output\\library",
+ "n_ops": 9,
+ "by_role": {
+  "keep": 6,
+  "exact_duplicate": 1,
+  "superseded_version": 2
+ },
+ "by_type": {
+  "journal-article": 2,
+  "preprint": 2,
+  "dataset": 1,
+  "supplement": 1,
+  "other": 1,
+  "conference-paper": 1,
+  "thesis": 1
+ },
+ "ops": [
+  {
+   "op_id": "OP01",
+   "doc_id": "D01",
+   "action": "copy",
+   "src_rel": "downloads/smith et al. - 2022 - Attention Networks (published).md",
+   "dest_rel": "library/bioinformatics/journal-article/2022/Smith-2022-attention-networks-for-protein-structure-prediction.md",
+   "sha256": "11f01f1f91e49591a11424a7853982e50b364f99141caee381bb220daa0f89e1",
+   "size": 498,
+   "role": "keep",
+   "group_id": "G01",
+   "keep_doc_id": "D01",
+   "doc_type": "journal-article",
+   "reason": "保留件：类型 journal-article，按命名模板归入 library/bioinformatics/journal-article/2022/Smith-2022-attention-networks-for-protein-structure-prediction.md"
+  },
+  {
+   "op_id": "OP02",
+   "doc_id": "D02",
+   "action": "copy",
+   "src_rel": "downloads/smith_attention (1).md",
+   "dest_rel": "library/_archive/duplicates/Smith-2022-attention-networks-for-protein-structure-prediction-2.md",
+   "sha256": "11f01f1f91e49591a11424a7853982e50b364f99141caee381bb220daa0f89e1",
+   "size": 498,
+   "role": "exact_duplicate",
+   "group_id": "G01",
+   "keep_doc_id": "D01",
+   "doc_type": "journal-article",
+   "reason": "与保留件内容完全相同（同 sha256），归档到 _archive/duplicates，不删除"
+  },
+  {
+   "op_id": "OP03",
+   "doc_id": "D03",
+   "action": "copy",
+   "src_rel": "inbox/attention_preprint_v1.md",
+   "dest_rel": "library/_archive/superseded/Smith-2021-attention-networks-for-protein-structure-prediction.md",
+   "sha256": "ec60164d22c95eeb13c8f9295a4fdd54f58d2686055a335bdc29363b031e64f2",
+   "size": 527,
+   "role": "superseded_version",
+   "group_id": "G01",
+   "keep_doc_id": "D01",
+   "doc_type": "preprint",
+   "reason": "同组存在更高优先版本（保留 D01），本件为旧版本，归档到 _archive/superseded"
+  },
+  {
+   "op_id": "OP04",
+   "doc_id": "D04",
+   "action": "copy",
+   "src_rel": "inbox/dataset_readme.md",
+   "dest_rel": "library/bioinformatics/dataset/2022/Smith-2022-benchmark-dataset-for-protein-contact-maps.md",
+   "sha256": "79f43abd2afe37effe8d3fac8ce55aa33080ba837bab1dd0aedcbfe28b630d94",
+   "size": 260,
+   "role": "keep",
+   "group_id": "G02",
+   "keep_doc_id": "D04",
+   "doc_type": "dataset",
+   "reason": "保留件：类型 dataset，按命名模板归入 library/bioinformatics/dataset/2022/Smith-2022-benchmark-dataset-for-protein-contact-maps.md"
+  },
+  {
+   "op_id": "OP05",
+   "doc_id": "D05",
+   "action": "copy",
+   "src_rel": "inbox/supplementary_materials.md",
+   "dest_rel": "library/bioinformatics/supplement/2022/Smith-2022-supplementary-information-for-attention-networks-for.md",
+   "sha256": "3fdcd0712be5203961d533f6429be29a77b4e696d420cbad68e376bb9f65b065",
+   "size": 260,
+   "role": "keep",
+   "group_id": "G03",
+   "keep_doc_id": "D05",
+   "doc_type": "supplement",
+   "reason": "保留件：类型 supplement，按命名模板归入 library/bioinformatics/supplement/2022/Smith-2022-supplementary-information-for-attention-networks-for.md"
+  },
+  {
+   "op_id": "OP06",
+   "doc_id": "D06",
+   "action": "copy",
+   "src_rel": "inbox/无标题扫描件.txt",
+   "dest_rel": "library/unsorted/other/unknown/unknown-nd-无标题扫描件.txt",
+   "sha256": "a6fe2cca5209e80b9bfe9e21da0161fa5c917327d5921192e7a6e488722d3f9b",
+   "size": 31,
+   "role": "keep",
+   "group_id": "G04",
+   "keep_doc_id": "D06",
+   "doc_type": "other",
+   "reason": "保留件：类型 other，按命名模板归入 library/unsorted/other/unknown/unknown-nd-无标题扫描件.txt"
+  },
+  {
+   "op_id": "OP07",
+   "doc_id": "D07",
+   "action": "copy",
+   "src_rel": "misc/attention_neurips.md",
+   "dest_rel": "library/_archive/superseded/Smith-2022-attention-networks-for-protein-structure-prediction.md",
+   "sha256": "da8db48af4015c3d651004498f9925d3805a76e936595bdab30c47f151f56e88",
+   "size": 374,
+   "role": "superseded_version",
+   "group_id": "G01",
+   "keep_doc_id": "D01",
+   "doc_type": "conference-paper",
+   "reason": "同组存在更高优先版本（保留 D01），本件为旧版本，归档到 _archive/superseded"
+  },
+  {
+   "op_id": "OP08",
+   "doc_id": "D08",
+   "action": "copy",
+   "src_rel": "misc/ct_physics_note.txt",
+   "dest_rel": "library/medical-imaging/preprint/2023/Chen-2023-low-dose-ct-denoising-with-self-supervised-learning.txt",
+   "sha256": "f03d1fd7298d8c126575a0bce7d3ad38726fbca1098bb06f9c820c652c722729",
+   "size": 352,
+   "role": "keep",
+   "group_id": "G05",
+   "keep_doc_id": "D08",
+   "doc_type": "preprint",
+   "reason": "保留件：类型 preprint，按命名模板归入 library/medical-imaging/preprint/2023/Chen-2023-low-dose-ct-denoising-with-self-supervised-learning.txt"
+  },
+  {
+   "op_id": "OP09",
+   "doc_id": "D09",
+   "action": "copy",
+   "src_rel": "misc/李-2023-低剂量CT噪声抑制.md",
+   "dest_rel": "library/medical-imaging/thesis/2023/李雷-2023-基于自监督学习的低剂量ct噪声抑制研究.md",
+   "sha256": "2808633275b2bfbb148ad870815af3484f13b935f446cf3a4075bf521f5f8763",
+   "size": 384,
+   "role": "keep",
+   "group_id": "G06",
+   "keep_doc_id": "D09",
+   "doc_type": "thesis",
+   "reason": "保留件：类型 thesis，按命名模板归入 library/medical-imaging/thesis/2023/李雷-2023-基于自监督学习的低剂量ct噪声抑制研究.md"
+  }
+ ],
+ "tree": {
+  "library/bioinformatics/journal-article/2022": [
+   "Smith-2022-attention-networks-for-protein-structure-prediction.md"
+  ],
+  "library/_archive/duplicates": [
+   "Smith-2022-attention-networks-for-protein-structure-prediction-2.md"
+  ],
+  "library/_archive/superseded": [
+   "Smith-2021-attention-networks-for-protein-structure-prediction.md",
+   "Smith-2022-attention-networks-for-protein-structure-prediction.md"
+  ],
+  "library/bioinformatics/dataset/2022": [
+   "Smith-2022-benchmark-dataset-for-protein-contact-maps.md"
+  ],
+  "library/bioinformatics/supplement/2022": [
+   "Smith-2022-supplementary-information-for-attention-networks-for.md"
+  ],
+  "library/unsorted/other/unknown": [
+   "unknown-nd-无标题扫描件.txt"
+  ],
+  "library/medical-imaging/preprint/2023": [
+   "Chen-2023-low-dose-ct-denoising-with-self-supervised-learning.txt"
+  ],
+  "library/medical-imaging/thesis/2023": [
+   "李雷-2023-基于自监督学习的低剂量ct噪声抑制研究.md"
+  ]
+ }
+}

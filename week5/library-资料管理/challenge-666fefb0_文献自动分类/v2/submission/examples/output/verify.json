@@ -1,0 +1,92 @@
+{
+ "verdict": "PASS",
+ "checks": [
+  {
+   "id": "V01",
+   "name": "contract_fields_non_null",
+   "passed": true,
+   "detail": "missing/null: []"
+  },
+  {
+   "id": "V02",
+   "name": "case_id_match",
+   "passed": true,
+   "detail": "result=demo-library-001 scan=demo-library-001"
+  },
+  {
+   "id": "V03",
+   "name": "status_consistent",
+   "passed": true,
+   "detail": "status=complete ok=9/9 idempotent=True"
+  },
+  {
+   "id": "V04",
+   "name": "inventory_conservation",
+   "passed": true,
+   "detail": "manifest=9 actual=9"
+  },
+  {
+   "id": "V05",
+   "name": "library_files_identical",
+   "passed": true,
+   "detail": "bad=[]"
+  },
+  {
+   "id": "V06",
+   "name": "naming_valid_unique",
+   "passed": true,
+   "detail": "template={author}-{year}-{shorttitle} bad=[] dup=0"
+  },
+  {
+   "id": "V07",
+   "name": "classification_dir_consistent",
+   "passed": true,
+   "detail": "bad=[]"
+  },
+  {
+   "id": "V08",
+   "name": "dedup_version_integrity",
+   "passed": true,
+   "detail": "bad=[]"
+  },
+  {
+   "id": "V09",
+   "name": "metadata_traceable_no_fabrication",
+   "passed": true,
+   "detail": "fabricated=[]"
+  },
+  {
+   "id": "V10",
+   "name": "idempotent_and_plan_match",
+   "passed": true,
+   "detail": "idempotent=True copied=0 drift=[]"
+  },
+  {
+   "id": "V11",
+   "name": "rollback_verified",
+   "passed": true,
+   "detail": "ok=True removed=9 restored=0 err=0"
+  },
+  {
+   "id": "V12",
+   "name": "index_consistent",
+   "passed": true,
+   "detail": "bad=[]"
+  },
+  {
+   "id": "V13",
+   "name": "answers_grounded",
+   "passed": true,
+   "detail": "requests=4 answers=4 bad=[]"
+  },
+  {
+   "id": "V14",
+   "name": "report_numbers_consistent",
+   "passed": true,
+   "detail": "len=3374 missing=[]"
+  }
+ ],
+ "n_checks": 14,
+ "n_passed": 14,
+ "generated_at": "2026-12-25T15:02:00"
+}

@@ -1,0 +1,65 @@
+{
+ "at": "2026-12-25T15:02:00",
+ "source_run": "R1",
+ "n_removed": 9,
+ "n_restored": 0,
+ "n_skipped": 0,
+ "n_error": 0,
+ "ops": [
+  {
+   "op_id": "OP09",
+   "dest_rel": "library/medical-imaging/thesis/2023/李雷-2023-基于自监督学习的低剂量ct噪声抑制研究.md",
+   "result": "removed",
+   "dest_exists_after": false
+  },
+  {
+   "op_id": "OP08",
+   "dest_rel": "library/medical-imaging/preprint/2023/Chen-2023-low-dose-ct-denoising-with-self-supervised-learning.txt",
+   "result": "removed",
+   "dest_exists_after": false
+  },
+  {
+   "op_id": "OP07",
+   "dest_rel": "library/_archive/superseded/Smith-2022-attention-networks-for-protein-structure-prediction.md",
+   "result": "removed",
+   "dest_exists_after": false
+  },
+  {
+   "op_id": "OP06",
+   "dest_rel": "library/unsorted/other/unknown/unknown-nd-无标题扫描件.txt",
+   "result": "removed",
+   "dest_exists_after": false
+  },
+  {
+   "op_id": "OP05",
+   "dest_rel": "library/bioinformatics/supplement/2022/Smith-2022-supplementary-information-for-attention-networks-for.md",
+   "result": "removed",
+   "dest_exists_after": false
+  },
+  {
+   "op_id": "OP04",
+   "dest_rel": "library/bioinformatics/dataset/2022/Smith-2022-benchmark-dataset-for-protein-contact-maps.md",
+   "result": "removed",
+   "dest_exists_after": false
+  },
+  {
+   "op_id": "OP03",
+   "dest_rel": "library/_archive/superseded/Smith-2021-attention-networks-for-protein-structure-prediction.md",
+   "result": "removed",
+   "dest_exists_after": false
+  },
+  {
+   "op_id": "OP02",
+   "dest_rel": "library/_archive/duplicates/Smith-2022-attention-networks-for-protein-structure-prediction-2.md",
+   "result": "removed",
+   "dest_exists_after": false
+  },
+  {
+   "op_id": "OP01",
+   "dest_rel": "library/bioinformatics/journal-article/2022/Smith-2022-attention-networks-for-protein-structure-prediction.md",
+   "result": "removed",
+   "dest_exists_after": false
+  }
+ ],
+ "ok": true
+}

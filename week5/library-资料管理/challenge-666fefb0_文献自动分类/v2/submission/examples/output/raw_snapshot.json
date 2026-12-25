@@ -1,0 +1,78 @@
+{
+ "generated_at": "2026-12-25T15:01:59",
+ "input_root": "/input",
+ "files": [
+  {
+   "doc_id": "D01",
+   "rel_path": "downloads/smith et al. - 2022 - Attention Networks (published).md",
+   "sha256": "11f01f1f91e49591a11424a7853982e50b364f99141caee381bb220daa0f89e1",
+   "size": 498,
+   "format": "text",
+   "text_status": "ok"
+  },
+  {
+   "doc_id": "D02",
+   "rel_path": "downloads/smith_attention (1).md",
+   "sha256": "11f01f1f91e49591a11424a7853982e50b364f99141caee381bb220daa0f89e1",
+   "size": 498,
+   "format": "text",
+   "text_status": "ok"
+  },
+  {
+   "doc_id": "D03",
+   "rel_path": "inbox/attention_preprint_v1.md",
+   "sha256": "ec60164d22c95eeb13c8f9295a4fdd54f58d2686055a335bdc29363b031e64f2",
+   "size": 527,
+   "format": "text",
+   "text_status": "ok"
+  },
+  {
+   "doc_id": "D04",
+   "rel_path": "inbox/dataset_readme.md",
+   "sha256": "79f43abd2afe37effe8d3fac8ce55aa33080ba837bab1dd0aedcbfe28b630d94",
+   "size": 260,
+   "format": "text",
+   "text_status": "ok"
+  },
+  {
+   "doc_id": "D05",
+   "rel_path": "inbox/supplementary_materials.md",
+   "sha256": "3fdcd0712be5203961d533f6429be29a77b4e696d420cbad68e376bb9f65b065",
+   "size": 260,
+   "format": "text",
+   "text_status": "ok"
+  },
+  {
+   "doc_id": "D06",
+   "rel_path": "inbox/无标题扫描件.txt",
+   "sha256": "a6fe2cca5209e80b9bfe9e21da0161fa5c917327d5921192e7a6e488722d3f9b",
+   "size": 31,
+   "format": "text",
+   "text_status": "ok"
+  },
+  {
+   "doc_id": "D07",
+   "rel_path": "misc/attention_neurips.md",
+   "sha256": "da8db48af4015c3d651004498f9925d3805a76e936595bdab30c47f151f56e88",
+   "size": 374,
+   "format": "text",
+   "text_status": "ok"
+  },
+  {
+   "doc_id": "D08",
+   "rel_path": "misc/ct_physics_note.txt",
+   "sha256": "f03d1fd7298d8c126575a0bce7d3ad38726fbca1098bb06f9c820c652c722729",
+   "size": 352,
+   "format": "text",
+   "text_status": "ok"
+  },
+  {
+   "doc_id": "D09",
+   "rel_path": "misc/李-2023-低剂量CT噪声抑制.md",
+   "sha256": "2808633275b2bfbb148ad870815af3484f13b935f446cf3a4075bf521f5f8763",
+   "size": 384,
+   "format": "text",
+   "text_status": "ok"
+  }
+ ]
+}

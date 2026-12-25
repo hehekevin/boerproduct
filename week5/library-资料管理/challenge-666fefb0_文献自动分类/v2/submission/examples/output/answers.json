@@ -1,0 +1,211 @@
+[
+ {
+  "request_id": "Q01",
+  "question": "Find all documents about protein structure prediction",
+  "kind": "search",
+  "found": true,
+  "n_hits": 5,
+  "answer": "找到 5 份匹配资料：\n1. Attention Networks for Protein Structure Prediction（2022，journal-article，保留；命中：protein、structure、prediction）→ library/bioinformatics/journal-article/2022/Smith-2022-attention-networks-for-protein-structure-prediction.md\n2. Attention Networks for Protein Structure Prediction（2022，journal-article，exact_duplicate；命中：protein、structure、prediction）→ library/_archive/duplicates/Smith-2022-attention-networks-for-protein-structure-prediction-2.md\n3. Attention Networks for Protein Structure Prediction（2021，preprint，superseded_version；命中：protein、structure、prediction）→ library/_archive/superseded/Smith-2021-attention-networks-for-protein-structure-prediction.md\n4. Supplementary Information for Attention Networks for Protein Structure Prediction（2022，supplement，保留；命中：protein、structure、prediction）→ library/bioinformatics/supplement/2022/Smith-2022-supplementary-information-for-attention-networks-for.md\n5. Attention Networks for Protein Structure Prediction（2022，conference-paper，superseded_version；命中：protein、structure、prediction）→ library/_archive/superseded/Smith-2022-attention-networks-for-protein-structure-prediction.md",
+  "hits": [
+   {
+    "doc_id": "D01",
+    "title": "Attention Networks for Protein Structure Prediction",
+    "doc_type": "journal-article",
+    "year": "2022",
+    "tags": [
+     "protein structure",
+     "deep learning",
+     "attention",
+     "type:journal-article",
+     "topic:bioinformatics"
+    ],
+    "role": "keep",
+    "path": "library/bioinformatics/journal-article/2022/Smith-2022-attention-networks-for-protein-structure-prediction.md",
+    "sha256": "11f01f1f91e49591a11424a7853982e50b364f99141caee381bb220daa0f89e1",
+    "score": 12.0,
+    "matched": [
+     "protein",
+     "structure",
+     "prediction"
+    ]
+   },
+   {
+    "doc_id": "D02",
+    "title": "Attention Networks for Protein Structure Prediction",
+    "doc_type": "journal-article",
+    "year": "2022",
+    "tags": [
+     "protein structure",
+     "deep learning",
+     "attention",
+     "type:journal-article",
+     "topic:bioinformatics"
+    ],
+    "role": "exact_duplicate",
+    "path": "library/_archive/duplicates/Smith-2022-attention-networks-for-protein-structure-prediction-2.md",
+    "sha256": "11f01f1f91e49591a11424a7853982e50b364f99141caee381bb220daa0f89e1",
+    "score": 12.0,
+    "matched": [
+     "protein",
+     "structure",
+     "prediction"
+    ]
+   },
+   {
+    "doc_id": "D03",
+    "title": "Attention Networks for Protein Structure Prediction",
+    "doc_type": "preprint",
+    "year": "2021",
+    "tags": [
+     "protein structure",
+     "deep learning",
+     "attention",
+     "type:preprint",
+     "topic:bioinformatics"
+    ],
+    "role": "superseded_version",
+    "path": "library/_archive/superseded/Smith-2021-attention-networks-for-protein-structure-prediction.md",
+    "sha256": "ec60164d22c95eeb13c8f9295a4fdd54f58d2686055a335bdc29363b031e64f2",
+    "score": 12.0,
+    "matched": [
+     "protein",
+     "structure",
+     "prediction"
+    ]
+   },
+   {
+    "doc_id": "D05",
+    "title": "Supplementary Information for Attention Networks for Protein Structure Prediction",
+    "doc_type": "supplement",
+    "year": "2022",
+    "tags": [
+     "protein structure",
+     "type:supplement",
+     "topic:bioinformatics"
+    ],
+    "role": "keep",
+    "path": "library/bioinformatics/supplement/2022/Smith-2022-supplementary-information-for-attention-networks-for.md",
+    "sha256": "3fdcd0712be5203961d533f6429be29a77b4e696d420cbad68e376bb9f65b065",
+    "score": 12.0,
+    "matched": [
+     "protein",
+     "structure",
+     "prediction"
+    ]
+   },
+   {
+    "doc_id": "D07",
+    "title": "Attention Networks for Protein Structure Prediction",
+    "doc_type": "conference-paper",
+    "year": "2022",
+    "tags": [
+     "protein structure",
+     "attention",
+     "type:conference-paper",
+     "topic:bioinformatics"
+    ],
+    "role": "superseded_version",
+    "path": "library/_archive/superseded/Smith-2022-attention-networks-for-protein-structure-prediction.md",
+    "sha256": "da8db48af4015c3d651004498f9925d3805a76e936595bdab30c47f151f56e88",
+    "score": 12.0,
+    "matched": [
+     "protein",
+     "structure",
+     "prediction"
+    ]
+   }
+  ],
+  "tokens": [
+   "documents",
+   "protein",
+   "structure",
+   "prediction"
+  ],
+  "filters": null,
+  "gaps": []
+ },
+ {
+  "request_id": "Q02",
+  "question": "Which documents are about CT denoising?",
+  "kind": "search",
+  "found": true,
+  "n_hits": 2,
+  "answer": "找到 2 份匹配资料：\n1. Low-dose CT denoising with self-supervised learning（2023，preprint，保留；命中：ct、denoising）→ library/medical-imaging/preprint/2023/Chen-2023-low-dose-ct-denoising-with-self-supervised-learning.txt\n2. 基于自监督学习的低剂量CT噪声抑制研究（2023，thesis，保留；命中：ct）→ library/medical-imaging/thesis/2023/李雷-2023-基于自监督学习的低剂量ct噪声抑制研究.md",
+  "hits": [
+   {
+    "doc_id": "D08",
+    "title": "Low-dose CT denoising with self-supervised learning",
+    "doc_type": "preprint",
+    "year": "2023",
+    "tags": [
+     "ct denoising",
+     "self-supervised",
+     "medical imaging",
+     "type:preprint",
+     "topic:medical-imaging"
+    ],
+    "role": "keep",
+    "path": "library/medical-imaging/preprint/2023/Chen-2023-low-dose-ct-denoising-with-self-supervised-learning.txt",
+    "sha256": "f03d1fd7298d8c126575a0bce7d3ad38726fbca1098bb06f9c820c652c722729",
+    "score": 8.0,
+    "matched": [
+     "ct",
+     "denoising"
+    ]
+   },
+   {
+    "doc_id": "D09",
+    "title": "基于自监督学习的低剂量CT噪声抑制研究",
+    "doc_type": "thesis",
+    "year": "2023",
+    "tags": [
+     "CT去噪",
+     "自监督",
+     "医学影像",
+     "type:thesis",
+     "topic:medical-imaging"
+    ],
+    "role": "keep",
+    "path": "library/medical-imaging/thesis/2023/李雷-2023-基于自监督学习的低剂量ct噪声抑制研究.md",
+    "sha256": "2808633275b2bfbb148ad870815af3484f13b935f446cf3a4075bf521f5f8763",
+    "score": 4.0,
+    "matched": [
+     "ct"
+    ]
+   }
+  ],
+  "tokens": [
+   "documents",
+   "ct",
+   "denoising"
+  ],
+  "filters": {
+   "year": "2023"
+  },
+  "gaps": []
+ },
+ {
+  "request_id": "Q03",
+  "question": "重建索引并确认索引与清单一致",
+  "kind": "index",
+  "found": true,
+  "performed": true,
+  "answer": "索引已从清单重建：documents 9 行、works 6 行、ops 9 行（index.sqlite / index.json）。",
+  "evidence": {
+   "db": "index.sqlite",
+   "n_docs": 9
+  }
+ },
+ {
+  "request_id": "Q04",
+  "question": "验证可回滚：撤销最近一次整理并恢复",
+  "kind": "recovery",
+  "found": true,
+  "performed": true,
+  "answer": "已在工作副本中完成 apply → rollback → re-apply 回滚演练：移除 9 个文件、恢复备份 0 个、错误 0，回滚校验 通过；正式产物仍保留在 library/，回滚记录见 recovery.json，操作日志见 _journal/journal.json。",
+  "evidence": {
+   "journal": "_journal/journal.json",
+   "recovery": "recovery.json"
+  }
+ }
+]

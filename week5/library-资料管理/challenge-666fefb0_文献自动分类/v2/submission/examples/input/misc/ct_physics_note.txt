@@ -1,0 +1,10 @@
+Title: Low-dose CT denoising with self-supervised learning
+Authors: Chen, Wei
+Year: 2023
+Venue: arXiv
+DOI: 10.48550/arXiv.2301.00001
+Version: preprint
+Keywords: CT denoising, self-supervised, medical imaging
+Alias: Self-supervised low-dose CT image denoising
+
+Abstract: We study self-supervised denoising for low-dose CT imaging without clean targets.

@@ -1,0 +1,102 @@
+{
+ "tool": "stdlib-svg",
+ "status": "svg_only",
+ "deck": "_meta/tmp/ex/example.pptx",
+ "note": "SVG 为几何/文字近似预览（同口径折行与继承几何），未调用 LibreOffice/PowerPoint 渲染；最终版式以 PowerPoint/WPS 打开为准。字体栈: 'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',Arial,sans-serif",
+ "slide_size_in": [
+  13.333,
+  7.5
+ ],
+ "files": [
+  "slide-1.svg",
+  "slide-2.svg",
+  "slide-3.svg",
+  "slide-4.svg",
+  "slide-5.svg",
+  "slide-6.svg"
+ ],
+ "slides": [
+  {
+   "no": 1,
+   "file": "slide-1.svg",
+   "layout": "Title Slide",
+   "title": "城市绿地的夏季降温效应",
+   "shapes": 3,
+   "decor_shapes": 2,
+   "text_shapes": 3,
+   "chars": 30,
+   "svg_bytes": 1354,
+   "inheritance": "placeholder",
+   "warnings": []
+  },
+  {
+   "no": 2,
+   "file": "slide-2.svg",
+   "layout": "Title and Content",
+   "title": "背景：地表温度为什么重要",
+   "shapes": 3,
+   "decor_shapes": 2,
+   "text_shapes": 4,
+   "chars": 74,
+   "svg_bytes": 2229,
+   "inheritance": "placeholder",
+   "warnings": []
+  },
+  {
+   "no": 3,
+   "file": "slide-3.svg",
+   "layout": "Two Content",
+   "title": "两条证据线：观测与模型",
+   "shapes": 4,
+   "decor_shapes": 2,
+   "text_shapes": 5,
+   "chars": 84,
+   "svg_bytes": 2631,
+   "inheritance": "placeholder",
+   "warnings": []
+  },
+  {
+   "no": 4,
+   "file": "slide-4.svg",
+   "layout": "Title Only",
+   "title": "分组结果（合成示意）",
+   "shapes": 3,
+   "decor_shapes": 2,
+   "text_shapes": 1,
+   "chars": 48,
+   "svg_bytes": 4567,
+   "inheritance": "placeholder",
+   "warnings": []
+  },
+  {
+   "no": 5,
+   "file": "slide-5.svg",
+   "layout": "Title and Content",
+   "title": "限制与边界",
+   "shapes": 3,
+   "decor_shapes": 2,
+   "text_shapes": 4,
+   "chars": 54,
+   "svg_bytes": 2148,
+   "inheritance": "placeholder",
+   "warnings": []
+  },
+  {
+   "no": 6,
+   "file": "slide-6.svg",
+   "layout": "Title Slide",
+   "title": "结论与致谢",
+   "shapes": 3,
+   "decor_shapes": 2,
+   "text_shapes": 3,
+   "chars": 32,
+   "svg_bytes": 1355,
+   "inheritance": "placeholder",
+   "warnings": []
+  }
+ ],
+ "warnings": [],
+ "ok": true,
+ "slides_rendered": 6,
+ "warnings_total": 0
+}

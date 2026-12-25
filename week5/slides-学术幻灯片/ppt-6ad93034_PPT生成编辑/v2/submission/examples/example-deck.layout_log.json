@@ -1,0 +1,234 @@
+{
+ "builder": "standalone-minimal",
+ "template": null,
+ "ablation": [],
+ "deck_title": "城市绿地的夏季降温效应（合成示例）",
+ "slide_size_in": [
+  13.3333,
+  7.5
+ ],
+ "template_fingerprint": "e162120ab16995b546a7e1ea524aa3bfa036b04bd5e14261f53335e400a5adbd",
+ "layouts_available": [
+  "Title Slide",
+  "Title and Content",
+  "Two Content",
+  "Section Header",
+  "Title Only",
+  "Blank"
+ ],
+ "existing_slides_kept": 0,
+ "slides": [
+  {
+   "layout": "title",
+   "placeholders_used": [
+    {
+     "idx": null,
+     "type": "ctrTitle",
+     "role": "title"
+    },
+    {
+     "idx": "1",
+     "type": "subTitle",
+     "role": "subtitle"
+    }
+   ],
+   "warnings": [],
+   "template_layout": "Title Slide",
+   "template_layout_part": "ppt/slideLayouts/slideLayout1.xml",
+   "title_font_pt": 30.0,
+   "notes_part": "ppt/notesSlides/notesSlide1.xml",
+   "slide_part": "ppt/slides/slide1.xml",
+   "slide_no_in_deck": 1,
+   "inheritance": "placeholder",
+   "body_font_pt": null,
+   "budget": null,
+   "notes": {
+    "ok": true,
+    "len": 59
+   },
+   "notes_len": 59,
+   "n_shapes": 3,
+   "no": 1
+  },
+  {
+   "layout": "bullets",
+   "placeholders_used": [
+    {
+     "idx": null,
+     "type": "title",
+     "role": "title"
+    },
+    {
+     "idx": "1",
+     "type": "",
+     "role": "body"
+    }
+   ],
+   "warnings": [],
+   "template_layout": "Title and Content",
+   "template_layout_part": "ppt/slideLayouts/slideLayout2.xml",
+   "title_font_pt": 30.0,
+   "notes_part": "ppt/notesSlides/notesSlide2.xml",
+   "slide_part": "ppt/slides/slide2.xml",
+   "slide_no_in_deck": 2,
+   "inheritance": "placeholder",
+   "body_font_pt": 18.0,
+   "budget": {
+    "font_pt": 18.0,
+    "fits": true,
+    "lines_total": 3,
+    "height_needed_pt": 83.3,
+    "height_avail_pt": 370.8,
+    "action": "ok"
+   },
+   "notes": {
+    "ok": true,
+    "len": 70
+   },
+   "notes_len": 70,
+   "n_shapes": 3,
+   "no": 2
+  },
+  {
+   "layout": "two-col",
+   "placeholders_used": [
+    {
+     "idx": null,
+     "type": "title",
+     "role": "title"
+    },
+    {
+     "idx": "1",
+     "type": "",
+     "role": "column1"
+    },
+    {
+     "idx": "2",
+     "type": "",
+     "role": "column2"
+    }
+   ],
+   "warnings": [],
+   "template_layout": "Two Content",
+   "template_layout_part": "ppt/slideLayouts/slideLayout3.xml",
+   "title_font_pt": 30.0,
+   "notes_part": "ppt/notesSlides/notesSlide3.xml",
+   "slide_part": "ppt/slides/slide3.xml",
+   "slide_no_in_deck": 3,
+   "inheritance": "placeholder",
+   "body_font_pt": null,
+   "budget": null,
+   "notes": {
+    "ok": true,
+    "len": 70
+   },
+   "notes_len": 70,
+   "n_shapes": 4,
+   "no": 3
+  },
+  {
+   "layout": "table",
+   "placeholders_used": [
+    {
+     "idx": null,
+     "type": "title",
+     "role": "title"
+    }
+   ],
+   "warnings": [],
+   "template_layout": "Title Only",
+   "template_layout_part": "ppt/slideLayouts/slideLayout5.xml",
+   "title_font_pt": 30.0,
+   "notes_part": "ppt/notesSlides/notesSlide4.xml",
+   "slide_part": "ppt/slides/slide4.xml",
+   "slide_no_in_deck": 4,
+   "inheritance": "placeholder",
+   "body_font_pt": null,
+   "budget": null,
+   "notes": {
+    "ok": true,
+    "len": 75
+   },
+   "notes_len": 75,
+   "n_shapes": 3,
+   "no": 4
+  },
+  {
+   "layout": "bullets",
+   "placeholders_used": [
+    {
+     "idx": null,
+     "type": "title",
+     "role": "title"
+    },
+    {
+     "idx": "1",
+     "type": "",
+     "role": "body"
+    }
+   ],
+   "warnings": [],
+   "template_layout": "Title and Content",
+   "template_layout_part": "ppt/slideLayouts/slideLayout2.xml",
+   "title_font_pt": 30.0,
+   "notes_part": "ppt/notesSlides/notesSlide5.xml",
+   "slide_part": "ppt/slides/slide5.xml",
+   "slide_no_in_deck": 5,
+   "inheritance": "placeholder",
+   "body_font_pt": 18.0,
+   "budget": {
+    "font_pt": 18.0,
+    "fits": true,
+    "lines_total": 3,
+    "height_needed_pt": 83.3,
+    "height_avail_pt": 370.8,
+    "action": "ok"
+   },
+   "notes": {
+    "ok": true,
+    "len": 71
+   },
+   "notes_len": 71,
+   "n_shapes": 3,
+   "no": 5
+  },
+  {
+   "layout": "closing",
+   "placeholders_used": [
+    {
+     "idx": null,
+     "type": "ctrTitle",
+     "role": "title"
+    },
+    {
+     "idx": "1",
+     "type": "subTitle",
+     "role": "subtitle"
+    }
+   ],
+   "warnings": [],
+   "template_layout": "Title Slide",
+   "template_layout_part": "ppt/slideLayouts/slideLayout1.xml",
+   "title_font_pt": 30.0,
+   "notes_part": "ppt/notesSlides/notesSlide6.xml",
+   "slide_part": "ppt/slides/slide6.xml",
+   "slide_no_in_deck": 6,
+   "inheritance": "placeholder",
+   "body_font_pt": null,
+   "budget": null,
+   "notes": {
+    "ok": true,
+    "len": 72
+   },
+   "notes_len": 72,
+   "n_shapes": 3,
+   "no": 6
+  }
+ ],
+ "warnings": [],
+ "output": "_meta/tmp/ex/example.pptx",
+ "output_sha256": "a64fe865b727d18bb8f21e94a03eaf62e329a686daab92e62108998b5cb2070f",
+ "slide_count_in_deck": 6,
+ "template_preserved_in_output": "e162120ab16995b546a7e1ea524aa3bfa036b04bd5e14261f53335e400a5adbd",
+ "ok": true
+}

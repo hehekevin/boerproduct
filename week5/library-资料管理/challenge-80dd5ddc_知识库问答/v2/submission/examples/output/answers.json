@@ -1,0 +1,1952 @@
+[
+ {
+  "answer_id": "Q01",
+  "request_id": "Q01",
+  "question": "Which documents study attention models for protein structure prediction?",
+  "kind": "search",
+  "qtype": "list",
+  "status": "answered",
+  "answer_text": "共检索到 3 份匹配文档（同作品的重复件与历史版本已合并到保留件，并在“同作品其他版本”列出）：\n1. 《Attention Networks for Protein Structure Prediction》（D01，2022，journal-article，published）— 依据：“The curated training set of the attention models contains 12,000 protein structures collected from the Protein Data Bank.”（第 3 段，行 12–12）\n2. 《Graph Attention Networks for Protein Folding》（D07，2024，conference-paper，conference）— 依据：“The graph attention model is trained on 20,000 protein structures and reuses the public training set of the attention models.”（第 3 段，行 10–10）\n3. 《Benchmark dataset for protein contact maps》（D04，2022，dataset，dataset）— 依据：“This dataset contains protein contact maps for benchmarking structure prediction models.”（第 2 段，行 8–8）",
+  "claims": [
+   {
+    "claim_id": "C001",
+    "answer_id": "Q01",
+    "text": "The curated training set of the attention models contains 12,000 protein structures collected from the Protein Data Bank.",
+    "quote": "The curated training set of the attention models contains 12,000 protein structures collected from the Protein Data Bank.",
+    "doc_id": "D01",
+    "title": "Attention Networks for Protein Structure Prediction",
+    "source_rel": "downloads/smith et al. - 2022 - Attention Networks (published).md",
+    "sha256": "1a14d8694ad69227c819018d93e16ef08a7a901a86cdba31a01c6bd8537d751c",
+    "doc_type": "journal-article",
+    "year": 2022,
+    "version_label": "published",
+    "role": "keep",
+    "group_id": "G01",
+    "keep_doc_id": "D01",
+    "locator": {
+     "unit_id": "U0003",
+     "para_no": 3,
+     "line_start": 12,
+     "line_end": 12,
+     "char_start": 424,
+     "char_end": 545
+    },
+    "score": 6.6808,
+    "wcov": 1.0,
+    "matched_terms": [
+     "attention",
+     "model",
+     "models",
+     "protein",
+     "structure"
+    ]
+   },
+   {
+    "claim_id": "C002",
+    "answer_id": "Q01",
+    "text": "The graph attention model is trained on 20,000 protein structures and reuses the public training set of the attention models.",
+    "quote": "The graph attention model is trained on 20,000 protein structures and reuses the public training set of the attention models.",
+    "doc_id": "D07",
+    "title": "Graph Attention Networks for Protein Folding",
+    "source_rel": "misc/attention_graph_neurips.md",
+    "sha256": "0f1cdf68e4c33d62aacea866f65273c291560694df8377c4aae5b2d453cdcff2",
+    "doc_type": "conference-paper",
+    "year": 2024,
+    "version_label": "conference",
+    "role": "keep",
+    "group_id": "G05",
+    "keep_doc_id": "D07",
+    "locator": {
+     "unit_id": "U0024",
+     "para_no": 3,
+     "line_start": 10,
+     "line_end": 10,
+     "char_start": 340,
+     "char_end": 465
+    },
+    "score": 7.6613,
+    "wcov": 1.0,
+    "matched_terms": [
+     "attention",
+     "model",
+     "models",
+     "protein",
+     "structure"
+    ]
+   },
+   {
+    "claim_id": "C003",
+    "answer_id": "Q01",
+    "text": "This dataset contains protein contact maps for benchmarking structure prediction models.",
+    "quote": "This dataset contains protein contact maps for benchmarking structure prediction models.",
+    "doc_id": "D04",
+    "title": "Benchmark dataset for protein contact maps",
+    "source_rel": "inbox/dataset_readme.md",
+    "sha256": "2c03271ca9fce95f6c8ea65344ec9637d5719cfa0ee6fdd60e1f1a2ed86fb48c",
+    "doc_type": "dataset",
+    "year": 2022,
+    "version_label": "dataset",
+    "role": "keep",
+    "group_id": "G02",
+    "keep_doc_id": "D04",
+    "locator": {
+     "unit_id": "U0016",
+     "para_no": 2,
+     "line_start": 8,
+     "line_end": 8,
+     "char_start": 171,
+     "char_end": 259
+    },
+    "score": 6.7194,
+    "wcov": 0.847,
+    "matched_terms": [
+     "model",
+     "models",
+     "prediction",
+     "protein",
+     "structure"
+    ]
+   }
+  ],
+  "citations": [
+   {
+    "claim_id": "C001",
+    "doc_id": "D01",
+    "title": "Attention Networks for Protein Structure Prediction",
+    "source_rel": "downloads/smith et al. - 2022 - Attention Networks (published).md",
+    "version_label": "published",
+    "role": "keep",
+    "locator": {
+     "unit_id": "U0003",
+     "para_no": 3,
+     "line_start": 12,
+     "line_end": 12,
+     "char_start": 424,
+     "char_end": 545
+    },
+    "quote_excerpt": "The curated training set of the attention models contains 12,000 protein structures collected from the Protein Data Bank."
+   },
+   {
+    "claim_id": "C002",
+    "doc_id": "D07",
+    "title": "Graph Attention Networks for Protein Folding",
+    "source_rel": "misc/attention_graph_neurips.md",
+    "version_label": "conference",
+    "role": "keep",
+    "locator": {
+     "unit_id": "U0024",
+     "para_no": 3,
+     "line_start": 10,
+     "line_end": 10,
+     "char_start": 340,
+     "char_end": 465
+    },
+    "quote_excerpt": "The graph attention model is trained on 20,000 protein structures and reuses the public training set of the attention models."
+   },
+   {
+    "claim_id": "C003",
+    "doc_id": "D04",
+    "title": "Benchmark dataset for protein contact maps",
+    "source_rel": "inbox/dataset_readme.md",
+    "version_label": "dataset",
+    "role": "keep",
+    "locator": {
+     "unit_id": "U0016",
+     "para_no": 2,
+     "line_start": 8,
+     "line_end": 8,
+     "char_start": 171,
+     "char_end": 259
+    },
+    "quote_excerpt": "This dataset contains protein contact maps for benchmarking structure prediction models."
+   }
+  ],
+  "confidence": "high",
+  "uncertainty": "none",
+  "gaps": [],
+  "notes": [
+   "同作品其他版本（不单独作为主引文）：D02(exact_duplicate,published)、D03(superseded_version,v1 preprint)"
+  ],
+  "also_in": [
+   {
+    "doc_id": "D02",
+    "role": "exact_duplicate",
+    "version_label": "published",
+    "title": "Attention Networks for Protein Structure Prediction"
+   },
+   {
+    "doc_id": "D03",
+    "role": "superseded_version",
+    "version_label": "v1 preprint",
+    "title": "Attention Networks for Protein Structure Prediction"
+   }
+  ],
+  "retrieval": {
+   "query": "Which documents study attention models for protein structure prediction?",
+   "tokens": [
+    "attention",
+    "models",
+    "model",
+    "protein",
+    "structure",
+    "prediction"
+   ],
+   "content_terms": [
+    "attention",
+    "models",
+    "model",
+    "protein",
+    "structure",
+    "prediction"
+   ],
+   "oov_terms": [],
+   "filters": {},
+   "n_hits": 21,
+   "hits": [
+    {
+     "unit_id": "U0024",
+     "doc_id": "D07",
+     "score": 7.6613,
+     "wcov": 1.0,
+     "matched": [
+      "attention",
+      "model",
+      "models",
+      "protein",
+      "structure"
+     ]
+    },
+    {
+     "unit_id": "U0016",
+     "doc_id": "D04",
+     "score": 6.7194,
+     "wcov": 0.847,
+     "matched": [
+      "model",
+      "models",
+      "prediction",
+      "protein",
+      "structure"
+     ]
+    },
+    {
+     "unit_id": "U0003",
+     "doc_id": "D01",
+     "score": 6.6808,
+     "wcov": 1.0,
+     "matched": [
+      "attention",
+      "model",
+      "models",
+      "protein",
+      "structure"
+     ]
+    },
+    {
+     "unit_id": "U0008",
+     "doc_id": "D02",
+     "score": 6.6808,
+     "wcov": 1.0,
+     "matched": [
+      "attention",
+      "model",
+      "models",
+      "protein",
+      "structure"
+     ]
+    },
+    {
+     "unit_id": "U0002",
+     "doc_id": "D01",
+     "score": 5.2099,
+     "wcov": 0.714,
+     "matched": [
+      "model",
+      "prediction",
+      "protein",
+      "structure"
+     ]
+    },
+    {
+     "unit_id": "U0007",
+     "doc_id": "D02",
+     "score": 5.2099,
+     "wcov": 0.714,
+     "matched": [
+      "model",
+      "prediction",
+      "protein",
+      "structure"
+     ]
+    },
+    {
+     "unit_id": "U0025",
+     "doc_id": "D07",
+     "score": 4.5069,
+     "wcov": 0.714,
+     "matched": [
+      "attention",
+      "model"
+     ]
+    },
+    {
+     "unit_id": "U0013",
+     "doc_id": "D03",
+     "score": 4.3001,
+     "wcov": 0.561,
+     "matched": [
+      "prediction",
+      "protein",
+      "structure"
+     ]
+    }
+   ],
+   "best_wcov": 1.0,
+   "top_score": 7.6613
+  }
+ },
+ {
+  "answer_id": "Q02",
+  "request_id": "Q02",
+  "question": "What mean TM-score does the published attention model achieve on the CASP14 benchmark?",
+  "kind": "search",
+  "qtype": "factoid",
+  "status": "answered",
+  "answer_text": "依据 D01（Attention Networks for Protein Structure Prediction，published，第 4 段，行 14–14）：“On the CASP14 benchmark the model achieves a mean TM-score of 0.72 and improves over the best prior baseline by 0.08.”",
+  "claims": [
+   {
+    "claim_id": "C004",
+    "answer_id": "Q02",
+    "text": "On the CASP14 benchmark the model achieves a mean TM-score of 0.72 and improves over the best prior baseline by 0.08.",
+    "quote": "On the CASP14 benchmark the model achieves a mean TM-score of 0.72 and improves over the best prior baseline by 0.08.",
+    "doc_id": "D01",
+    "title": "Attention Networks for Protein Structure Prediction",
+    "source_rel": "downloads/smith et al. - 2022 - Attention Networks (published).md",
+    "sha256": "1a14d8694ad69227c819018d93e16ef08a7a901a86cdba31a01c6bd8537d751c",
+    "doc_type": "journal-article",
+    "year": 2022,
+    "version_label": "published",
+    "role": "keep",
+    "group_id": "G01",
+    "keep_doc_id": "D01",
+    "locator": {
+     "unit_id": "U0004",
+     "para_no": 4,
+     "line_start": 14,
+     "line_end": 14,
+     "char_start": 547,
+     "char_end": 664
+    },
+    "score": 13.9861,
+    "wcov": 0.882,
+    "matched_terms": [
+     "achieve",
+     "benchmark",
+     "casp14",
+     "mean",
+     "model",
+     "tm-score"
+    ]
+   }
+  ],
+  "citations": [
+   {
+    "claim_id": "C004",
+    "doc_id": "D01",
+    "title": "Attention Networks for Protein Structure Prediction",
+    "source_rel": "downloads/smith et al. - 2022 - Attention Networks (published).md",
+    "version_label": "published",
+    "role": "keep",
+    "locator": {
+     "unit_id": "U0004",
+     "para_no": 4,
+     "line_start": 14,
+     "line_end": 14,
+     "char_start": 547,
+     "char_end": 664
+    },
+    "quote_excerpt": "On the CASP14 benchmark the model achieves a mean TM-score of 0.72 and improves over the best prior baseline by 0.08."
+   }
+  ],
+  "confidence": "high",
+  "uncertainty": "none",
+  "gaps": [],
+  "notes": [
+   "同作品其他版本（不单独作为主引文）：D02(exact_duplicate,published)、D03(superseded_version,v1 preprint)"
+  ],
+  "also_in": [
+   {
+    "doc_id": "D02",
+    "role": "exact_duplicate",
+    "version_label": "published",
+    "title": "Attention Networks for Protein Structure Prediction"
+   },
+   {
+    "doc_id": "D03",
+    "role": "superseded_version",
+    "version_label": "v1 preprint",
+    "title": "Attention Networks for Protein Structure Prediction"
+   }
+  ],
+  "retrieval": {
+   "query": "What mean TM-score does the published attention model achieve on the CASP14 benchmark?",
+   "tokens": [
+    "mean",
+    "tm-score",
+    "published",
+    "attention",
+    "model",
+    "achieve",
+    "casp14",
+    "benchmark"
+   ],
+   "content_terms": [
+    "mean",
+    "tm-score",
+    "published",
+    "attention",
+    "model",
+    "achieve",
+    "casp14",
+    "benchmark"
+   ],
+   "oov_terms": [],
+   "filters": {},
+   "n_hits": 20,
+   "hits": [
+    {
+     "unit_id": "U0004",
+     "doc_id": "D01",
+     "score": 13.9861,
+     "wcov": 0.882,
+     "matched": [
+      "achieve",
+      "benchmark",
+      "casp14",
+      "mean",
+      "model",
+      "tm-score"
+     ]
+    },
+    {
+     "unit_id": "U0009",
+     "doc_id": "D02",
+     "score": 13.9861,
+     "wcov": 0.882,
+     "matched": [
+      "achieve",
+      "benchmark",
+      "casp14",
+      "mean",
+      "model",
+      "tm-score"
+     ]
+    },
+    {
+     "unit_id": "U0002",
+     "doc_id": "D01",
+     "score": 5.8739,
+     "wcov": 0.364,
+     "matched": [
+      "benchmark",
+      "model",
+      "published"
+     ]
+    },
+    {
+     "unit_id": "U0007",
+     "doc_id": "D02",
+     "score": 5.8739,
+     "wcov": 0.364,
+     "matched": [
+      "benchmark",
+      "model",
+      "published"
+     ]
+    },
+    {
+     "unit_id": "U0025",
+     "doc_id": "D07",
+     "score": 4.3868,
+     "wcov": 0.247,
+     "matched": [
+      "attention",
+      "benchmark",
+      "model"
+     ]
+    },
+    {
+     "unit_id": "U0014",
+     "doc_id": "D03",
+     "score": 4.3236,
+     "wcov": 0.27,
+     "matched": [
+      "model",
+      "tm-score"
+     ]
+    },
+    {
+     "unit_id": "U0021",
+     "doc_id": "D05",
+     "score": 3.455,
+     "wcov": 0.2,
+     "matched": [
+      "attention",
+      "tm-score"
+     ]
+    },
+    {
+     "unit_id": "U0024",
+     "doc_id": "D07",
+     "score": 3.0778,
+     "wcov": 0.14,
+     "matched": [
+      "attention",
+      "model"
+     ]
+    }
+   ],
+   "best_wcov": 0.882,
+   "top_score": 13.9861
+  }
+ },
+ {
+  "answer_id": "Q03",
+  "request_id": "Q03",
+  "question": "How many protein structures are in the training set of the attention models?",
+  "kind": "search",
+  "qtype": "numeric",
+  "status": "conflict",
+  "answer_text": "资料中对同一问题给出的数值不一致，已并列保留各来源原文，未做取舍：\n- C005（D07，conference，第 3 段，行 10–10）：“The graph attention model is trained on 20,000 protein structures and reuses the public training set of the attention models.”\n- C006（D01，published，第 3 段，行 12–12）：“The curated training set of the attention models contains 12,000 protein structures collected from the Protein Data Bank.”",
+  "claims": [
+   {
+    "claim_id": "C005",
+    "answer_id": "Q03",
+    "text": "The graph attention model is trained on 20,000 protein structures and reuses the public training set of the attention models.",
+    "quote": "The graph attention model is trained on 20,000 protein structures and reuses the public training set of the attention models.",
+    "doc_id": "D07",
+    "title": "Graph Attention Networks for Protein Folding",
+    "source_rel": "misc/attention_graph_neurips.md",
+    "sha256": "0f1cdf68e4c33d62aacea866f65273c291560694df8377c4aae5b2d453cdcff2",
+    "doc_type": "conference-paper",
+    "year": 2024,
+    "version_label": "conference",
+    "role": "keep",
+    "group_id": "G05",
+    "keep_doc_id": "D07",
+    "locator": {
+     "unit_id": "U0024",
+     "para_no": 3,
+     "line_start": 10,
+     "line_end": 10,
+     "char_start": 340,
+     "char_end": 465
+    },
+    "score": 13.4602,
+    "wcov": 1.0,
+    "matched_terms": [
+     "attention",
+     "model",
+     "models",
+     "protein",
+     "set",
+     "structure",
+     "structures",
+     "training"
+    ]
+   },
+   {
+    "claim_id": "C006",
+    "answer_id": "Q03",
+    "text": "The curated training set of the attention models contains 12,000 protein structures collected from the Protein Data Bank.",
+    "quote": "The curated training set of the attention models contains 12,000 protein structures collected from the Protein Data Bank.",
+    "doc_id": "D01",
+    "title": "Attention Networks for Protein Structure Prediction",
+    "source_rel": "downloads/smith et al. - 2022 - Attention Networks (published).md",
+    "sha256": "1a14d8694ad69227c819018d93e16ef08a7a901a86cdba31a01c6bd8537d751c",
+    "doc_type": "journal-article",
+    "year": 2022,
+    "version_label": "published",
+    "role": "keep",
+    "group_id": "G01",
+    "keep_doc_id": "D01",
+    "locator": {
+     "unit_id": "U0003",
+     "para_no": 3,
+     "line_start": 12,
+     "line_end": 12,
+     "char_start": 424,
+     "char_end": 545
+    },
+    "score": 12.891,
+    "wcov": 1.0,
+    "matched_terms": [
+     "attention",
+     "model",
+     "models",
+     "protein",
+     "set",
+     "structure",
+     "structures",
+     "training"
+    ]
+   }
+  ],
+  "citations": [
+   {
+    "claim_id": "C005",
+    "doc_id": "D07",
+    "title": "Graph Attention Networks for Protein Folding",
+    "source_rel": "misc/attention_graph_neurips.md",
+    "version_label": "conference",
+    "role": "keep",
+    "locator": {
+     "unit_id": "U0024",
+     "para_no": 3,
+     "line_start": 10,
+     "line_end": 10,
+     "char_start": 340,
+     "char_end": 465
+    },
+    "quote_excerpt": "The graph attention model is trained on 20,000 protein structures and reuses the public training set of the attention models."
+   },
+   {
+    "claim_id": "C006",
+    "doc_id": "D01",
+    "title": "Attention Networks for Protein Structure Prediction",
+    "source_rel": "downloads/smith et al. - 2022 - Attention Networks (published).md",
+    "version_label": "published",
+    "role": "keep",
+    "locator": {
+     "unit_id": "U0003",
+     "para_no": 3,
+     "line_start": 12,
+     "line_end": 12,
+     "char_start": 424,
+     "char_end": 545
+    },
+    "quote_excerpt": "The curated training set of the attention models contains 12,000 protein structures collected from the Protein Data Bank."
+   }
+  ],
+  "confidence": "medium",
+  "uncertainty": "medium",
+  "gaps": [
+   {
+    "type": "conflict",
+    "detail": "不同来源对同一数量给出不同数值：C005(D07)=20,000；C006(D01)=12,000",
+    "claims": [
+     "C005",
+     "C006"
+    ]
+   }
+  ],
+  "notes": [
+   "同作品其他版本（不单独作为主引文）：D02(exact_duplicate,published)、D03(superseded_version,v1 preprint)"
+  ],
+  "also_in": [
+   {
+    "doc_id": "D02",
+    "role": "exact_duplicate",
+    "version_label": "published",
+    "title": "Attention Networks for Protein Structure Prediction"
+   },
+   {
+    "doc_id": "D03",
+    "role": "superseded_version",
+    "version_label": "v1 preprint",
+    "title": "Attention Networks for Protein Structure Prediction"
+   }
+  ],
+  "retrieval": {
+   "query": "How many protein structures are in the training set of the attention models?",
+   "tokens": [
+    "protein",
+    "structures",
+    "structure",
+    "training",
+    "set",
+    "attention",
+    "models",
+    "model"
+   ],
+   "content_terms": [
+    "protein",
+    "structures",
+    "structure",
+    "training",
+    "set",
+    "attention",
+    "models",
+    "model"
+   ],
+   "oov_terms": [],
+   "filters": {},
+   "n_hits": 21,
+   "hits": [
+    {
+     "unit_id": "U0024",
+     "doc_id": "D07",
+     "score": 13.4602,
+     "wcov": 1.0,
+     "matched": [
+      "attention",
+      "model",
+      "models",
+      "protein",
+      "set",
+      "structure",
+      "structures",
+      "training"
+     ]
+    },
+    {
+     "unit_id": "U0003",
+     "doc_id": "D01",
+     "score": 12.891,
+     "wcov": 1.0,
+     "matched": [
+      "attention",
+      "model",
+      "models",
+      "protein",
+      "set",
+      "structure",
+      "structures",
+      "training"
+     ]
+    },
+    {
+     "unit_id": "U0008",
+     "doc_id": "D02",
+     "score": 12.891,
+     "wcov": 1.0,
+     "matched": [
+      "attention",
+      "model",
+      "models",
+      "protein",
+      "set",
+      "structure",
+      "structures",
+      "training"
+     ]
+    },
+    {
+     "unit_id": "U0016",
+     "doc_id": "D04",
+     "score": 5.4014,
+     "wcov": 0.386,
+     "matched": [
+      "model",
+      "models",
+      "protein",
+      "structure"
+     ]
+    },
+    {
+     "unit_id": "U0013",
+     "doc_id": "D03",
+     "score": 5.2295,
+     "wcov": 0.386,
+     "matched": [
+      "protein",
+      "structure",
+      "structures"
+     ]
+    },
+    {
+     "unit_id": "U0002",
+     "doc_id": "D01",
+     "score": 3.8919,
+     "wcov": 0.311,
+     "matched": [
+      "model",
+      "protein",
+      "structure"
+     ]
+    },
+    {
+     "unit_id": "U0007",
+     "doc_id": "D02",
+     "score": 3.8919,
+     "wcov": 0.311,
+     "matched": [
+      "model",
+      "protein",
+      "structure"
+     ]
+    },
+    {
+     "unit_id": "U0025",
+     "doc_id": "D07",
+     "score": 3.6844,
+     "wcov": 0.311,
+     "matched": [
+      "attention",
+      "model"
+     ]
+    }
+   ],
+   "best_wcov": 1.0,
+   "top_score": 13.4602
+  }
+ },
+ {
+  "answer_id": "Q04",
+  "request_id": "Q04",
+  "question": "李雷的学位论文中低剂量CT噪声抑制方法把峰值信噪比提高了多少？",
+  "kind": "search",
+  "qtype": "numeric",
+  "status": "answered",
+  "answer_text": "依据 D09（基于自监督学习的低剂量CT噪声抑制研究，camera-ready，第 3 段，行 15–15）：“在低剂量 CT 数据集上，该方法将峰值信噪比提高 2.1 dB，结构相似性达到 0.93。”",
+  "claims": [
+   {
+    "claim_id": "C007",
+    "answer_id": "Q04",
+    "text": "在低剂量 CT 数据集上，该方法将峰值信噪比提高 2.1 dB，结构相似性达到 0.93。",
+    "quote": "在低剂量 CT 数据集上，该方法将峰值信噪比提高 2.1 dB，结构相似性达到 0.93。",
+    "doc_id": "D09",
+    "title": "基于自监督学习的低剂量CT噪声抑制研究",
+    "source_rel": "misc/李-2023-低剂量CT噪声抑制.md",
+    "sha256": "9f20b3db64c4f4193e68049549e133414253fbc130b7a8dabfca3cf43118df44",
+    "doc_type": "thesis",
+    "year": 2023,
+    "version_label": "camera-ready",
+    "role": "keep",
+    "group_id": "G07",
+    "keep_doc_id": "D09",
+    "locator": {
+     "unit_id": "U0032",
+     "para_no": 3,
+     "line_start": 15,
+     "line_end": 15,
+     "char_start": 164,
+     "char_end": 209
+    },
+    "score": 25.7549,
+    "wcov": 0.761,
+    "matched_terms": [
+     "ct",
+     "低剂",
+     "信噪",
+     "值信",
+     "剂量",
+     "峰值",
+     "提高",
+     "方法"
+    ]
+   }
+  ],
+  "citations": [
+   {
+    "claim_id": "C007",
+    "doc_id": "D09",
+    "title": "基于自监督学习的低剂量CT噪声抑制研究",
+    "source_rel": "misc/李-2023-低剂量CT噪声抑制.md",
+    "version_label": "camera-ready",
+    "role": "keep",
+    "locator": {
+     "unit_id": "U0032",
+     "para_no": 3,
+     "line_start": 15,
+     "line_end": 15,
+     "char_start": 164,
+     "char_end": 209
+    },
+    "quote_excerpt": "在低剂量 CT 数据集上，该方法将峰值信噪比提高 2.1 dB，结构相似性达到 0.93。"
+   }
+  ],
+  "confidence": "medium",
+  "uncertainty": "low",
+  "gaps": [],
+  "notes": [],
+  "also_in": [],
+  "retrieval": {
+   "query": "李雷的学位论文中低剂量CT噪声抑制方法把峰值信噪比提高了多少？",
+   "tokens": [
+    "ct",
+    "李雷",
+    "学位",
+    "位论",
+    "低剂",
+    "剂量",
+    "噪声",
+    "声抑",
+    "抑制",
+    "制方",
+    "方法",
+    "峰值",
+    "值信",
+    "信噪",
+    "提高"
+   ],
+   "content_terms": [
+    "ct",
+    "李雷",
+    "学位",
+    "位论",
+    "低剂",
+    "剂量",
+    "噪声",
+    "声抑",
+    "抑制",
+    "制方",
+    "方法",
+    "峰值",
+    "值信",
+    "信噪",
+    "提高"
+   ],
+   "oov_terms": [],
+   "filters": {},
+   "n_hits": 7,
+   "hits": [
+    {
+     "unit_id": "U0032",
+     "doc_id": "D09",
+     "score": 25.7549,
+     "wcov": 0.761,
+     "matched": [
+      "ct",
+      "低剂",
+      "信噪",
+      "值信",
+      "剂量",
+      "峰值",
+      "提高",
+      "方法"
+     ]
+    },
+    {
+     "unit_id": "U0033",
+     "doc_id": "D09",
+     "score": 19.808,
+     "wcov": 0.441,
+     "matched": [
+      "ct",
+      "低剂",
+      "制方",
+      "剂量",
+      "噪声",
+      "声抑",
+      "抑制",
+      "方法"
+     ]
+    },
+    {
+     "unit_id": "U0030",
+     "doc_id": "D09",
+     "score": 17.4387,
+     "wcov": 0.681,
+     "matched": [
+      "ct",
+      "位论",
+      "低剂",
+      "剂量",
+      "噪声",
+      "声抑",
+      "学位",
+      "抑制",
+      "李雷"
+     ]
+    },
+    {
+     "unit_id": "U0031",
+     "doc_id": "D09",
+     "score": 15.795,
+     "wcov": 0.441,
+     "matched": [
+      "ct",
+      "低剂",
+      "制方",
+      "剂量",
+      "噪声",
+      "声抑",
+      "抑制",
+      "方法"
+     ]
+    },
+    {
+     "unit_id": "U0026",
+     "doc_id": "D08",
+     "score": 2.1314,
+     "wcov": 0.039,
+     "matched": [
+      "ct"
+     ]
+    },
+    {
+     "unit_id": "U0027",
+     "doc_id": "D08",
+     "score": 1.7345,
+     "wcov": 0.039,
+     "matched": [
+      "ct"
+     ]
+    },
+    {
+     "unit_id": "U0028",
+     "doc_id": "D08",
+     "score": 1.5878,
+     "wcov": 0.039,
+     "matched": [
+      "ct"
+     ]
+    }
+   ],
+   "best_wcov": 0.761,
+   "top_score": 25.7549
+  }
+ },
+ {
+  "answer_id": "Q05",
+  "request_id": "Q05",
+  "question": "How much does the self-supervised CT denoising model improve PSNR over the supervised baseline?",
+  "kind": "search",
+  "qtype": "numeric",
+  "status": "answered",
+  "answer_text": "依据 D08（Low-dose CT denoising with self-supervised learning，preprint，第 3 段，行 12–12）：“On the AAPM-Mayo clinic low-dose CT dataset, the self-supervised model improves PSNR by 1.6 dB over the supervised baseline.”",
+  "claims": [
+   {
+    "claim_id": "C008",
+    "answer_id": "Q05",
+    "text": "On the AAPM-Mayo clinic low-dose CT dataset, the self-supervised model improves PSNR by 1.6 dB over the supervised baseline.",
+    "quote": "On the AAPM-Mayo clinic low-dose CT dataset, the self-supervised model improves PSNR by 1.6 dB over the supervised baseline.",
+    "doc_id": "D08",
+    "title": "Low-dose CT denoising with self-supervised learning",
+    "source_rel": "misc/ct_physics_note.txt",
+    "sha256": "a1c29d8f5804744f7f3ac68383e54c7a4e2f8fdb82d5e8c1902b5ef861819738",
+    "doc_type": "preprint",
+    "year": 2023,
+    "version_label": "preprint",
+    "role": "keep",
+    "group_id": "G06",
+    "keep_doc_id": "D08",
+    "locator": {
+     "unit_id": "U0028",
+     "para_no": 3,
+     "line_start": 12,
+     "line_end": 12,
+     "char_start": 353,
+     "char_end": 477
+    },
+    "score": 19.8728,
+    "wcov": 1.0,
+    "matched_terms": [
+     "baseline",
+     "ct",
+     "improve",
+     "model",
+     "over",
+     "psnr",
+     "self-supervised",
+     "supervised"
+    ]
+   }
+  ],
+  "citations": [
+   {
+    "claim_id": "C008",
+    "doc_id": "D08",
+    "title": "Low-dose CT denoising with self-supervised learning",
+    "source_rel": "misc/ct_physics_note.txt",
+    "version_label": "preprint",
+    "role": "keep",
+    "locator": {
+     "unit_id": "U0028",
+     "para_no": 3,
+     "line_start": 12,
+     "line_end": 12,
+     "char_start": 353,
+     "char_end": 477
+    },
+    "quote_excerpt": "On the AAPM-Mayo clinic low-dose CT dataset, the self-supervised model improves PSNR by 1.6 dB over the supervised baseline."
+   }
+  ],
+  "confidence": "high",
+  "uncertainty": "none",
+  "gaps": [],
+  "notes": [],
+  "also_in": [],
+  "retrieval": {
+   "query": "How much does the self-supervised CT denoising model improve PSNR over the supervised baseline?",
+   "tokens": [
+    "self-supervised",
+    "ct",
+    "denoising",
+    "model",
+    "improve",
+    "psnr",
+    "over",
+    "supervised",
+    "baseline"
+   ],
+   "content_terms": [
+    "self-supervised",
+    "ct",
+    "denoising",
+    "model",
+    "improve",
+    "psnr",
+    "over",
+    "supervised",
+    "baseline"
+   ],
+   "oov_terms": [],
+   "filters": {},
+   "n_hits": 17,
+   "hits": [
+    {
+     "unit_id": "U0028",
+     "doc_id": "D08",
+     "score": 19.8728,
+     "wcov": 1.0,
+     "matched": [
+      "baseline",
+      "ct",
+      "improve",
+      "model",
+      "over",
+      "psnr",
+      "self-supervised",
+      "supervised"
+     ]
+    },
+    {
+     "unit_id": "U0026",
+     "doc_id": "D08",
+     "score": 9.0183,
+     "wcov": 0.323,
+     "matched": [
+      "ct",
+      "denoising",
+      "self-supervised"
+     ]
+    },
+    {
+     "unit_id": "U0014",
+     "doc_id": "D03",
+     "score": 8.2063,
+     "wcov": 0.361,
+     "matched": [
+      "baseline",
+      "improve",
+      "model",
+      "over"
+     ]
+    },
+    {
+     "unit_id": "U0004",
+     "doc_id": "D01",
+     "score": 7.5122,
+     "wcov": 0.361,
+     "matched": [
+      "baseline",
+      "improve",
+      "model",
+      "over"
+     ]
+    },
+    {
+     "unit_id": "U0009",
+     "doc_id": "D02",
+     "score": 7.5122,
+     "wcov": 0.361,
+     "matched": [
+      "baseline",
+      "improve",
+      "model",
+      "over"
+     ]
+    },
+    {
+     "unit_id": "U0027",
+     "doc_id": "D08",
+     "score": 7.339,
+     "wcov": 0.323,
+     "matched": [
+      "ct",
+      "denoising",
+      "self-supervised"
+     ]
+    },
+    {
+     "unit_id": "U0033",
+     "doc_id": "D09",
+     "score": 1.7345,
+     "wcov": 0.076,
+     "matched": [
+      "ct"
+     ]
+    },
+    {
+     "unit_id": "U0030",
+     "doc_id": "D09",
+     "score": 1.6326,
+     "wcov": 0.076,
+     "matched": [
+      "ct"
+     ]
+    }
+   ],
+   "best_wcov": 1.0,
+   "top_score": 19.8728
+  }
+ },
+ {
+  "answer_id": "Q06",
+  "request_id": "Q06",
+  "question": "Does the self-supervised CT denoising model need clean targets?",
+  "kind": "search",
+  "qtype": "yesno",
+  "status": "answered",
+  "answer_text": "依据 D08（Low-dose CT denoising with self-supervised learning，preprint，第 2 段，行 10–10）：“Abstract: We study self-supervised denoising for low-dose CT imaging without clean targets.”\n（以上为原文表述，未超出原文作推断；直接判定请核对所引段落上下文。）",
+  "claims": [
+   {
+    "claim_id": "C009",
+    "answer_id": "Q06",
+    "text": "Abstract: We study self-supervised denoising for low-dose CT imaging without clean targets.",
+    "quote": "Abstract: We study self-supervised denoising for low-dose CT imaging without clean targets.",
+    "doc_id": "D08",
+    "title": "Low-dose CT denoising with self-supervised learning",
+    "source_rel": "misc/ct_physics_note.txt",
+    "sha256": "a1c29d8f5804744f7f3ac68383e54c7a4e2f8fdb82d5e8c1902b5ef861819738",
+    "doc_type": "preprint",
+    "year": 2023,
+    "version_label": "preprint",
+    "role": "keep",
+    "group_id": "G06",
+    "keep_doc_id": "D08",
+    "locator": {
+     "unit_id": "U0027",
+     "para_no": 2,
+     "line_start": 10,
+     "line_end": 10,
+     "char_start": 260,
+     "char_end": 351
+    },
+    "score": 17.1112,
+    "wcov": 0.745,
+    "matched_terms": [
+     "clean",
+     "ct",
+     "denoising",
+     "self-supervised",
+     "target",
+     "targets"
+    ]
+   }
+  ],
+  "citations": [
+   {
+    "claim_id": "C009",
+    "doc_id": "D08",
+    "title": "Low-dose CT denoising with self-supervised learning",
+    "source_rel": "misc/ct_physics_note.txt",
+    "version_label": "preprint",
+    "role": "keep",
+    "locator": {
+     "unit_id": "U0027",
+     "para_no": 2,
+     "line_start": 10,
+     "line_end": 10,
+     "char_start": 260,
+     "char_end": 351
+    },
+    "quote_excerpt": "Abstract: We study self-supervised denoising for low-dose CT imaging without clean targets."
+   }
+  ],
+  "confidence": "medium",
+  "uncertainty": "low",
+  "gaps": [],
+  "notes": [],
+  "also_in": [],
+  "retrieval": {
+   "query": "Does the self-supervised CT denoising model need clean targets?",
+   "tokens": [
+    "self-supervised",
+    "ct",
+    "denoising",
+    "model",
+    "need",
+    "clean",
+    "targets",
+    "target"
+   ],
+   "content_terms": [
+    "self-supervised",
+    "ct",
+    "denoising",
+    "model",
+    "clean",
+    "targets",
+    "target"
+   ],
+   "oov_terms": [
+    "need"
+   ],
+   "filters": {},
+   "n_hits": 19,
+   "hits": [
+    {
+     "unit_id": "U0027",
+     "doc_id": "D08",
+     "score": 17.1112,
+     "wcov": 0.745,
+     "matched": [
+      "clean",
+      "ct",
+      "denoising",
+      "self-supervised",
+      "target",
+      "targets"
+     ]
+    },
+    {
+     "unit_id": "U0026",
+     "doc_id": "D08",
+     "score": 9.0183,
+     "wcov": 0.319,
+     "matched": [
+      "ct",
+      "denoising",
+      "self-supervised"
+     ]
+    },
+    {
+     "unit_id": "U0028",
+     "doc_id": "D08",
+     "score": 6.9422,
+     "wcov": 0.374,
+     "matched": [
+      "ct",
+      "model",
+      "self-supervised"
+     ]
+    },
+    {
+     "unit_id": "U0005",
+     "doc_id": "D01",
+     "score": 2.6092,
+     "wcov": 0.114,
+     "matched": [
+      "target"
+     ]
+    },
+    {
+     "unit_id": "U0010",
+     "doc_id": "D02",
+     "score": 2.6092,
+     "wcov": 0.114,
+     "matched": [
+      "target"
+     ]
+    },
+    {
+     "unit_id": "U0033",
+     "doc_id": "D09",
+     "score": 1.7345,
+     "wcov": 0.075,
+     "matched": [
+      "ct"
+     ]
+    },
+    {
+     "unit_id": "U0030",
+     "doc_id": "D09",
+     "score": 1.6326,
+     "wcov": 0.075,
+     "matched": [
+      "ct"
+     ]
+    },
+    {
+     "unit_id": "U0024",
+     "doc_id": "D07",
+     "score": 1.5389,
+     "wcov": 0.054,
+     "matched": [
+      "model"
+     ]
+    }
+   ],
+   "best_wcov": 0.745,
+   "top_score": 17.1112
+  }
+ },
+ {
+  "answer_id": "Q07",
+  "request_id": "Q07",
+  "question": "Compare the attention models for protein structure prediction and protein folding.",
+  "kind": "search",
+  "qtype": "compare",
+  "status": "answered",
+  "answer_text": "依据 D07（Graph Attention Networks for Protein Folding，conference，第 3 段，行 10–10）：“The graph attention model is trained on 20,000 protein structures and reuses the public training set of the attention models.”\n另见 D01（Attention Networks for Protein Structure Prediction，published，第 3 段，行 12–12）：“The curated training set of the attention models contains 12,000 protein structures collected from the Protein Data Bank.”",
+  "claims": [
+   {
+    "claim_id": "C010",
+    "answer_id": "Q07",
+    "text": "The graph attention model is trained on 20,000 protein structures and reuses the public training set of the attention models.",
+    "quote": "The graph attention model is trained on 20,000 protein structures and reuses the public training set of the attention models.",
+    "doc_id": "D07",
+    "title": "Graph Attention Networks for Protein Folding",
+    "source_rel": "misc/attention_graph_neurips.md",
+    "sha256": "0f1cdf68e4c33d62aacea866f65273c291560694df8377c4aae5b2d453cdcff2",
+    "doc_type": "conference-paper",
+    "year": 2024,
+    "version_label": "conference",
+    "role": "keep",
+    "group_id": "G05",
+    "keep_doc_id": "D07",
+    "locator": {
+     "unit_id": "U0024",
+     "para_no": 3,
+     "line_start": 10,
+     "line_end": 10,
+     "char_start": 340,
+     "char_end": 465
+    },
+    "score": 8.5748,
+    "wcov": 0.706,
+    "matched_terms": [
+     "attention",
+     "model",
+     "models",
+     "protein",
+     "structure"
+    ]
+   },
+   {
+    "claim_id": "C011",
+    "answer_id": "Q07",
+    "text": "The curated training set of the attention models contains 12,000 protein structures collected from the Protein Data Bank.",
+    "quote": "The curated training set of the attention models contains 12,000 protein structures collected from the Protein Data Bank.",
+    "doc_id": "D01",
+    "title": "Attention Networks for Protein Structure Prediction",
+    "source_rel": "downloads/smith et al. - 2022 - Attention Networks (published).md",
+    "sha256": "1a14d8694ad69227c819018d93e16ef08a7a901a86cdba31a01c6bd8537d751c",
+    "doc_type": "journal-article",
+    "year": 2022,
+    "version_label": "published",
+    "role": "keep",
+    "group_id": "G01",
+    "keep_doc_id": "D01",
+    "locator": {
+     "unit_id": "U0003",
+     "para_no": 3,
+     "line_start": 12,
+     "line_end": 12,
+     "char_start": 424,
+     "char_end": 545
+    },
+    "score": 6.6808,
+    "wcov": 0.516,
+    "matched_terms": [
+     "attention",
+     "model",
+     "models",
+     "protein",
+     "structure"
+    ]
+   }
+  ],
+  "citations": [
+   {
+    "claim_id": "C010",
+    "doc_id": "D07",
+    "title": "Graph Attention Networks for Protein Folding",
+    "source_rel": "misc/attention_graph_neurips.md",
+    "version_label": "conference",
+    "role": "keep",
+    "locator": {
+     "unit_id": "U0024",
+     "para_no": 3,
+     "line_start": 10,
+     "line_end": 10,
+     "char_start": 340,
+     "char_end": 465
+    },
+    "quote_excerpt": "The graph attention model is trained on 20,000 protein structures and reuses the public training set of the attention models."
+   },
+   {
+    "claim_id": "C011",
+    "doc_id": "D01",
+    "title": "Attention Networks for Protein Structure Prediction",
+    "source_rel": "downloads/smith et al. - 2022 - Attention Networks (published).md",
+    "version_label": "published",
+    "role": "keep",
+    "locator": {
+     "unit_id": "U0003",
+     "para_no": 3,
+     "line_start": 12,
+     "line_end": 12,
+     "char_start": 424,
+     "char_end": 545
+    },
+    "quote_excerpt": "The curated training set of the attention models contains 12,000 protein structures collected from the Protein Data Bank."
+   }
+  ],
+  "confidence": "medium",
+  "uncertainty": "low",
+  "gaps": [],
+  "notes": [
+   "同作品其他版本（不单独作为主引文）：D02(exact_duplicate,published)、D03(superseded_version,v1 preprint)"
+  ],
+  "also_in": [
+   {
+    "doc_id": "D02",
+    "role": "exact_duplicate",
+    "version_label": "published",
+    "title": "Attention Networks for Protein Structure Prediction"
+   },
+   {
+    "doc_id": "D03",
+    "role": "superseded_version",
+    "version_label": "v1 preprint",
+    "title": "Attention Networks for Protein Structure Prediction"
+   }
+  ],
+  "retrieval": {
+   "query": "Compare the attention models for protein structure prediction and protein folding.",
+   "tokens": [
+    "compare",
+    "attention",
+    "models",
+    "model",
+    "protein",
+    "structure",
+    "prediction",
+    "folding"
+   ],
+   "content_terms": [
+    "attention",
+    "models",
+    "model",
+    "protein",
+    "structure",
+    "prediction",
+    "folding"
+   ],
+   "oov_terms": [
+    "compare"
+   ],
+   "filters": {},
+   "n_hits": 21,
+   "hits": [
+    {
+     "unit_id": "U0024",
+     "doc_id": "D07",
+     "score": 8.5748,
+     "wcov": 0.706,
+     "matched": [
+      "attention",
+      "model",
+      "models",
+      "protein",
+      "structure"
+     ]
+    },
+    {
+     "unit_id": "U0023",
+     "doc_id": "D07",
+     "score": 7.2891,
+     "wcov": 0.48,
+     "matched": [
+      "attention",
+      "folding",
+      "prediction",
+      "protein"
+     ]
+    },
+    {
+     "unit_id": "U0016",
+     "doc_id": "D04",
+     "score": 6.7194,
+     "wcov": 0.437,
+     "matched": [
+      "model",
+      "models",
+      "prediction",
+      "protein",
+      "structure"
+     ]
+    },
+    {
+     "unit_id": "U0003",
+     "doc_id": "D01",
+     "score": 6.6808,
+     "wcov": 0.516,
+     "matched": [
+      "attention",
+      "model",
+      "models",
+      "protein",
+      "structure"
+     ]
+    },
+    {
+     "unit_id": "U0008",
+     "doc_id": "D02",
+     "score": 6.6808,
+     "wcov": 0.516,
+     "matched": [
+      "attention",
+      "model",
+      "models",
+      "protein",
+      "structure"
+     ]
+    },
+    {
+     "unit_id": "U0025",
+     "doc_id": "D07",
+     "score": 5.4205,
+     "wcov": 0.559,
+     "matched": [
+      "attention",
+      "model"
+     ]
+    },
+    {
+     "unit_id": "U0022",
+     "doc_id": "D07",
+     "score": 5.3156,
+     "wcov": 0.48,
+     "matched": [
+      "attention",
+      "folding",
+      "prediction",
+      "protein",
+      "structure"
+     ]
+    },
+    {
+     "unit_id": "U0002",
+     "doc_id": "D01",
+     "score": 5.2099,
+     "wcov": 0.368,
+     "matched": [
+      "model",
+      "prediction",
+      "protein",
+      "structure"
+     ]
+    }
+   ],
+   "best_wcov": 0.706,
+   "top_score": 8.5748
+  }
+ },
+ {
+  "answer_id": "Q08",
+  "request_id": "Q08",
+  "question": "What is the sample size of the randomized clinical trial for the proposed drug?",
+  "kind": "search",
+  "qtype": "factoid",
+  "status": "insufficient_evidence",
+  "answer_text": "知识库中没有足以回答该问题的依据，不敢给出结论。问题中的关键词 sample、size、randomized、clinical、trial、proposed、drug 在所有可检索段落中均未出现。已检查 8 个可检索文档、33 个段落单元（不可读 1 份）。",
+  "claims": [],
+  "citations": [],
+  "confidence": "low",
+  "uncertainty": "high",
+  "gaps": [
+   {
+    "type": "no_evidence",
+    "detail": "无段落达到覆盖阈值（wcov>=0.55）",
+    "content_terms": [],
+    "oov_terms": [
+     "sample",
+     "size",
+     "randomized",
+     "clinical",
+     "trial",
+     "proposed",
+     "drug"
+    ],
+    "best_wcov": 0.0,
+    "n_units_checked": 33
+   }
+  ],
+  "notes": [],
+  "also_in": [],
+  "retrieval": {
+   "query": "What is the sample size of the randomized clinical trial for the proposed drug?",
+   "tokens": [
+    "sample",
+    "size",
+    "randomized",
+    "clinical",
+    "trial",
+    "proposed",
+    "drug"
+   ],
+   "content_terms": [],
+   "oov_terms": [
+    "sample",
+    "size",
+    "randomized",
+    "clinical",
+    "trial",
+    "proposed",
+    "drug"
+   ],
+   "filters": {},
+   "n_hits": 0,
+   "hits": [],
+   "best_wcov": 0.0,
+   "top_score": 0.0
+  }
+ },
+ {
+  "answer_id": "Q09",
+  "request_id": "Q09",
+  "question": "扫描件里报告了哪些实验结果？",
+  "kind": "search",
+  "qtype": "factoid",
+  "status": "insufficient_evidence",
+  "answer_text": "知识库中没有足以回答该问题的依据，不敢给出结论。问题中的关键词 扫描、描件、实验、验结、结果 在所有可检索段落中均未出现。已检查 8 个可检索文档、33 个段落单元（不可读 1 份）。",
+  "claims": [],
+  "citations": [],
+  "confidence": "low",
+  "uncertainty": "high",
+  "gaps": [
+   {
+    "type": "no_evidence",
+    "detail": "无段落达到覆盖阈值（wcov>=0.55）",
+    "content_terms": [],
+    "oov_terms": [
+     "扫描",
+     "描件",
+     "实验",
+     "验结",
+     "结果"
+    ],
+    "best_wcov": 0.0,
+    "n_units_checked": 33
+   },
+   {
+    "type": "unreadable_source",
+    "doc_id": "D06",
+    "rel_path": "inbox/扫描件_未导出文本.txt",
+    "detail": "文件 D06（empty，empty）在题名/文件名层面命中 扫描、描件，但无可用文本层或文件为空（text_status=empty, format=empty），无法从中取证",
+    "terms": [
+     "扫描",
+     "描件"
+    ]
+   }
+  ],
+  "notes": [],
+  "also_in": [],
+  "retrieval": {
+   "query": "扫描件里报告了哪些实验结果？",
+   "tokens": [
+    "扫描",
+    "描件",
+    "实验",
+    "验结",
+    "结果"
+   ],
+   "content_terms": [],
+   "oov_terms": [
+    "扫描",
+    "描件",
+    "实验",
+    "验结",
+    "结果"
+   ],
+   "filters": {},
+   "n_hits": 0,
+   "hits": [],
+   "best_wcov": 0.0,
+   "top_score": 0.0
+  }
+ },
+ {
+  "answer_id": "Q10",
+  "request_id": "Q10",
+  "question": "重建知识库索引并确认文档、段落单元与版本组统计一致",
+  "kind": "index",
+  "qtype": "index",
+  "status": "answered",
+  "answer_text": "知识库索引已重建并通过一致性复核：输入文档 9 份（可检索 8 份、不可读/无文本层 1 份），段落单元 33 个，版本组 7 个（keep 7、exact_duplicate 1、superseded_version 1），索引指纹 2739a579236bc0c3。输入文件未改动。",
+  "claims": [],
+  "citations": [],
+  "confidence": "high",
+  "uncertainty": "none",
+  "gaps": [],
+  "notes": [
+   "index 请求：由 kb.json / versions.json 实时统计生成"
+  ],
+  "also_in": [],
+  "evidence_stats": {
+   "n_docs": 9,
+   "n_units": 33,
+   "n_groups": 7,
+   "n_keep": 7,
+   "n_duplicates": 1,
+   "n_superseded": 1,
+   "kb_sha256": "2739a579236bc0c30a62ff8071e056258655a542771495bd1dadcaf2272dea83"
+  },
+  "retrieval": {
+   "query": "重建知识库索引并确认文档、段落单元与版本组统计一致",
+   "tokens": [],
+   "content_terms": [],
+   "oov_terms": [],
+   "filters": {},
+   "n_hits": 0,
+   "hits": [],
+   "best_wcov": 0.0,
+   "top_score": 0.0
+  }
+ },
+ {
+  "answer_id": "Q11",
+  "request_id": "Q11",
+  "question": "确认本次操作是否修改了输入文件，并给出只读与恢复说明",
+  "kind": "recovery",
+  "qtype": "recovery",
+  "status": "answered",
+  "answer_text": "本技能对 /input 只读：不移动、不删除、不覆盖任何输入文件，因此不存在需要回滚的写操作；原始文件保持原状（清单中 9 份文件均已记录 sha256 供核对）。重复件与旧版通过版本组标注并在检索中以 keep 版本为主引用，而非删除。不可读/无文本层文件 D06 已在 failures.unreadable 登记，检索时跳过并由 gaps 显式提示。",
+  "claims": [],
+  "citations": [],
+  "confidence": "high",
+  "uncertainty": "none",
+  "gaps": [],
+  "notes": [
+   "recovery 请求：由 kb.json / versions.json 实时统计生成"
+  ],
+  "also_in": [],
+  "evidence_stats": {
+   "n_docs": 9,
+   "readonly": true,
+   "unreadable": [
+    "D06"
+   ]
+  },
+  "retrieval": {
+   "query": "确认本次操作是否修改了输入文件，并给出只读与恢复说明",
+   "tokens": [],
+   "content_terms": [],
+   "oov_terms": [],
+   "filters": {},
+   "n_hits": 0,
+   "hits": [],
+   "best_wcov": 0.0,
+   "top_score": 0.0
+  }
+ },
+ {
+  "answer_id": "Q12",
+  "request_id": "Q12",
+  "question": "Which documents discuss protein folding?",
+  "kind": "search",
+  "qtype": "list",
+  "status": "answered",
+  "answer_text": "共检索到 1 份匹配文档（同作品的重复件与历史版本已合并到保留件，并在“同作品其他版本”列出）：\n1. 《Graph Attention Networks for Protein Folding》（D07，2024，conference-paper，conference）— 依据：“Graph attention networks are used for protein folding and residue contact prediction.”（第 2 段，行 8–8）",
+  "claims": [
+   {
+    "claim_id": "C012",
+    "answer_id": "Q12",
+    "text": "Graph attention networks are used for protein folding and residue contact prediction.",
+    "quote": "Graph attention networks are used for protein folding and residue contact prediction.",
+    "doc_id": "D07",
+    "title": "Graph Attention Networks for Protein Folding",
+    "source_rel": "misc/attention_graph_neurips.md",
+    "sha256": "0f1cdf68e4c33d62aacea866f65273c291560694df8377c4aae5b2d453cdcff2",
+    "doc_type": "conference-paper",
+    "year": 2024,
+    "version_label": "conference",
+    "role": "keep",
+    "group_id": "G05",
+    "keep_doc_id": "D07",
+    "locator": {
+     "unit_id": "U0023",
+     "para_no": 2,
+     "line_start": 8,
+     "line_end": 8,
+     "char_start": 253,
+     "char_end": 338
+    },
+    "score": 3.9889,
+    "wcov": 1.0,
+    "matched_terms": [
+     "folding",
+     "protein"
+    ]
+   }
+  ],
+  "citations": [
+   {
+    "claim_id": "C012",
+    "doc_id": "D07",
+    "title": "Graph Attention Networks for Protein Folding",
+    "source_rel": "misc/attention_graph_neurips.md",
+    "version_label": "conference",
+    "role": "keep",
+    "locator": {
+     "unit_id": "U0023",
+     "para_no": 2,
+     "line_start": 8,
+     "line_end": 8,
+     "char_start": 253,
+     "char_end": 338
+    },
+    "quote_excerpt": "Graph attention networks are used for protein folding and residue contact prediction."
+   }
+  ],
+  "confidence": "high",
+  "uncertainty": "none",
+  "gaps": [],
+  "notes": [],
+  "also_in": [],
+  "retrieval": {
+   "query": "Which documents discuss protein folding?",
+   "tokens": [
+    "protein",
+    "folding"
+   ],
+   "content_terms": [
+    "protein",
+    "folding"
+   ],
+   "oov_terms": [],
+   "filters": {
+    "year": 2024
+   },
+   "n_hits": 3,
+   "hits": [
+    {
+     "unit_id": "U0023",
+     "doc_id": "D07",
+     "score": 3.9889,
+     "wcov": 1.0,
+     "matched": [
+      "folding",
+      "protein"
+     ]
+    },
+    {
+     "unit_id": "U0022",
+     "doc_id": "D07",
+     "score": 2.8938,
+     "wcov": 1.0,
+     "matched": [
+      "folding",
+      "protein"
+     ]
+    },
+    {
+     "unit_id": "U0024",
+     "doc_id": "D07",
+     "score": 1.7053,
+     "wcov": 1.0,
+     "matched": [
+      "protein"
+     ]
+    }
+   ],
+   "best_wcov": 1.0,
+   "top_score": 3.9889
+  }
+ }
+]

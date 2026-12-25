@@ -1,0 +1,78 @@
+{
+ "case_id": "demo-kb-qa-001",
+ "task_type": "knowledge_base_qa",
+ "note": "合成示意案例（非正式答案、非真实文献）：仅用于本地自测整条链路。",
+ "naming_template": "{author}-{year}-{shorttitle}",
+ "categories": [
+  {
+   "name": "bioinformatics",
+   "keywords": ["protein", "structure prediction", "folding", "蛋白质"]
+  },
+  {
+   "name": "medical-imaging",
+   "keywords": ["CT", "denoising", "低剂量", "医学影像"]
+  }
+ ],
+ "tag_vocabulary": [
+  "deep learning",
+  {"term": "protein structure", "aliases": ["protein structure prediction"]},
+  "self-supervised",
+  "CT denoising",
+  "dataset",
+  "attention"
+ ],
+ "requests": [
+  {"id": "Q01", "question": "Which documents study attention models for protein structure prediction?"},
+  {"id": "Q02", "question": "What mean TM-score does the published attention model achieve on the CASP14 benchmark?"},
+  {"id": "Q03", "question": "How many protein structures are in the training set of the attention models?"},
+  {"id": "Q04", "question": "李雷的学位论文中低剂量CT噪声抑制方法把峰值信噪比提高了多少？"},
+  {"id": "Q05", "question": "How much does the self-supervised CT denoising model improve PSNR over the supervised baseline?"},
+  {"id": "Q06", "question": "Does the self-supervised CT denoising model need clean targets?"},
+  {"id": "Q07", "question": "Compare the attention models for protein structure prediction and protein folding."},
+  {"id": "Q08", "question": "What is the sample size of the randomized clinical trial for the proposed drug?"},
+  {"id": "Q09", "question": "扫描件里报告了哪些实验结果？"},
+  {"id": "Q10", "question": "重建知识库索引并确认文档、段落单元与版本组统计一致", "action": "index"},
+  {"id": "Q11", "question": "确认本次操作是否修改了输入文件，并给出只读与恢复说明", "action": "recovery"},
+  {"id": "Q12", "question": "Which documents discuss protein folding?", "year": 2024}
+ ],
+ "output_contract": {
+  "fields": [
+   "case_id",
+   "status",
+   "inventory",
+   "knowledge_base",
+   "search_scope",
+   "retrieval",
+   "answers",
+   "citations",
+   "gaps",
+   "confidence_summary",
+   "manifest",
+   "version_groups",
+   "operations",
+   "failures",
+   "report",
+   "claims",
+   "uncertainties",
+   "changelog"
+  ],
+  "descriptions": {
+   "inventory": "文件清单、哈希与文本可读状态",
+   "knowledge_base": "段落级知识库结构、切分与索引指纹",
+   "search_scope": "检索范围与元数据过滤条件",
+   "retrieval": "检索策略、词项权重与命中列表",
+   "answers": "逐条问题的回答、状态与置信度",
+   "citations": "引用回链：引文、文件、段落、行号、字符区间、sha256",
+   "gaps": "证据缺口：无依据、不可读、冲突等",
+   "confidence_summary": "置信度与不确定性汇总",
+   "manifest": "文档元数据、版本角色与分组",
+   "version_groups": "去重与版本关系组",
+   "operations": "操作日志与证据（只读/写 work）",
+   "failures": "不可读、跳过、冲突与未解决项",
+   "report": "问答报告（report.md）",
+   "claims": "全部引文论断清单",
+   "uncertainties": "不确定性与处理方式",
+   "changelog": "处理变更记录"
+  }
+ }
+}

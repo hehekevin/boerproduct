@@ -1,0 +1,484 @@
+{
+ "case_id": "demo-kb-qa-001",
+ "n_docs": 9,
+ "n_docs_readable": 8,
+ "n_units": 33,
+ "avg_len": 17.39,
+ "sha256": "2739a579236bc0c30a62ff8071e056258655a542771495bd1dadcaf2272dea83",
+ "tokenizer": "en-word(lower,light-plural)+zh-bigram",
+ "k1": 1.4,
+ "b": 0.6,
+ "unreadable": [
+  {
+   "doc_id": "D06",
+   "rel_path": "inbox/扫描件_未导出文本.txt",
+   "format": "empty",
+   "text_status": "empty",
+   "reason": "无可用文本层或文件为空（text_status=empty, format=empty）",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "flags": [
+    "meta_missing"
+   ]
+  }
+ ],
+ "docs": [
+  {
+   "doc_id": "D01",
+   "rel_path": "downloads/smith et al. - 2022 - Attention Networks (published).md",
+   "sha256": "1a14d8694ad69227c819018d93e16ef08a7a901a86cdba31a01c6bd8537d751c",
+   "format": "text",
+   "text_status": "ok",
+   "doc_type": "journal-article",
+   "role": "keep",
+   "version_label": "published",
+   "group_id": "G01",
+   "n_units": 5,
+   "title": "Attention Networks for Protein Structure Prediction",
+   "year": 2022
+  },
+  {
+   "doc_id": "D02",
+   "rel_path": "downloads/smith_attention (1).md",
+   "sha256": "1a14d8694ad69227c819018d93e16ef08a7a901a86cdba31a01c6bd8537d751c",
+   "format": "text",
+   "text_status": "ok",
+   "doc_type": "journal-article",
+   "role": "exact_duplicate",
+   "version_label": "published",
+   "group_id": "G01",
+   "n_units": 5,
+   "title": "Attention Networks for Protein Structure Prediction",
+   "year": 2022
+  },
+  {
+   "doc_id": "D03",
+   "rel_path": "inbox/attention_preprint_v1.md",
+   "sha256": "a1255e6cf66703fe9337dafdc043e192fe7c86e62cf92419d718cdb117bea569",
+   "format": "text",
+   "text_status": "ok",
+   "doc_type": "preprint",
+   "role": "superseded_version",
+   "version_label": "v1 preprint",
+   "group_id": "G01",
+   "n_units": 4,
+   "title": "Attention Networks for Protein Structure Prediction",
+   "year": 2021
+  },
+  {
+   "doc_id": "D04",
+   "rel_path": "inbox/dataset_readme.md",
+   "sha256": "2c03271ca9fce95f6c8ea65344ec9637d5719cfa0ee6fdd60e1f1a2ed86fb48c",
+   "format": "text",
+   "text_status": "ok",
+   "doc_type": "dataset",
+   "role": "keep",
+   "version_label": "dataset",
+   "group_id": "G02",
+   "n_units": 4,
+   "title": "Benchmark dataset for protein contact maps",
+   "year": 2022
+  },
+  {
+   "doc_id": "D05",
+   "rel_path": "inbox/supplementary_materials.md",
+   "sha256": "85e57a17dbb7559e02af191848efb42084a994c951d929436decbb5b1ed3a323",
+   "format": "text",
+   "text_status": "ok",
+   "doc_type": "supplement",
+   "role": "keep",
+   "version_label": "supplement",
+   "group_id": "G03",
+   "n_units": 3,
+   "title": "Supplementary Information for Attention Networks for Protein Structure Prediction",
+   "year": 2022
+  },
+  {
+   "doc_id": "D06",
+   "rel_path": "inbox/扫描件_未导出文本.txt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "format": "empty",
+   "text_status": "empty",
+   "doc_type": "other",
+   "role": "keep",
+   "version_label": "unknown",
+   "group_id": "G04",
+   "n_units": 0,
+   "title": "",
+   "year": null
+  },
+  {
+   "doc_id": "D07",
+   "rel_path": "misc/attention_graph_neurips.md",
+   "sha256": "0f1cdf68e4c33d62aacea866f65273c291560694df8377c4aae5b2d453cdcff2",
+   "format": "text",
+   "text_status": "ok",
+   "doc_type": "conference-paper",
+   "role": "keep",
+   "version_label": "conference",
+   "group_id": "G05",
+   "n_units": 4,
+   "title": "Graph Attention Networks for Protein Folding",
+   "year": 2024
+  },
+  {
+   "doc_id": "D08",
+   "rel_path": "misc/ct_physics_note.txt",
+   "sha256": "a1c29d8f5804744f7f3ac68383e54c7a4e2f8fdb82d5e8c1902b5ef861819738",
+   "format": "text",
+   "text_status": "ok",
+   "doc_type": "preprint",
+   "role": "keep",
+   "version_label": "preprint",
+   "group_id": "G06",
+   "n_units": 4,
+   "title": "Low-dose CT denoising with self-supervised learning",
+   "year": 2023
+  },
+  {
+   "doc_id": "D09",
+   "rel_path": "misc/李-2023-低剂量CT噪声抑制.md",
+   "sha256": "9f20b3db64c4f4193e68049549e133414253fbc130b7a8dabfca3cf43118df44",
+   "format": "text",
+   "text_status": "ok",
+   "doc_type": "thesis",
+   "role": "keep",
+   "version_label": "camera-ready",
+   "group_id": "G07",
+   "n_units": 4,
+   "title": "基于自监督学习的低剂量CT噪声抑制研究",
+   "year": 2023
+  }
+ ],
+ "units_digest": [
+  {
+   "unit_id": "U0001",
+   "doc_id": "D01",
+   "para_no": 1,
+   "line_start": 1,
+   "line_end": 8,
+   "char_start": 0,
+   "char_end": 275,
+   "n_chars": 275
+  },
+  {
+   "unit_id": "U0002",
+   "doc_id": "D01",
+   "para_no": 2,
+   "line_start": 10,
+   "line_end": 10,
+   "char_start": 277,
+   "char_end": 422,
+   "n_chars": 145
+  },
+  {
+   "unit_id": "U0003",
+   "doc_id": "D01",
+   "para_no": 3,
+   "line_start": 12,
+   "line_end": 12,
+   "char_start": 424,
+   "char_end": 545,
+   "n_chars": 121
+  },
+  {
+   "unit_id": "U0004",
+   "doc_id": "D01",
+   "para_no": 4,
+   "line_start": 14,
+   "line_end": 14,
+   "char_start": 547,
+   "char_end": 664,
+   "n_chars": 117
+  },
+  {
+   "unit_id": "U0005",
+   "doc_id": "D01",
+   "para_no": 5,
+   "line_start": 16,
+   "line_end": 16,
+   "char_start": 666,
+   "char_end": 725,
+   "n_chars": 59
+  },
+  {
+   "unit_id": "U0006",
+   "doc_id": "D02",
+   "para_no": 1,
+   "line_start": 1,
+   "line_end": 8,
+   "char_start": 0,
+   "char_end": 275,
+   "n_chars": 275
+  },
+  {
+   "unit_id": "U0007",
+   "doc_id": "D02",
+   "para_no": 2,
+   "line_start": 10,
+   "line_end": 10,
+   "char_start": 277,
+   "char_end": 422,
+   "n_chars": 145
+  },
+  {
+   "unit_id": "U0008",
+   "doc_id": "D02",
+   "para_no": 3,
+   "line_start": 12,
+   "line_end": 12,
+   "char_start": 424,
+   "char_end": 545,
+   "n_chars": 121
+  },
+  {
+   "unit_id": "U0009",
+   "doc_id": "D02",
+   "para_no": 4,
+   "line_start": 14,
+   "line_end": 14,
+   "char_start": 547,
+   "char_end": 664,
+   "n_chars": 117
+  },
+  {
+   "unit_id": "U0010",
+   "doc_id": "D02",
+   "para_no": 5,
+   "line_start": 16,
+   "line_end": 16,
+   "char_start": 666,
+   "char_end": 725,
+   "n_chars": 59
+  },
+  {
+   "unit_id": "U0011",
+   "doc_id": "D03",
+   "para_no": 1,
+   "line_start": 1,
+   "line_end": 11,
+   "char_start": 0,
+   "char_end": 274,
+   "n_chars": 274
+  },
+  {
+   "unit_id": "U0012",
+   "doc_id": "D03",
+   "para_no": 2,
+   "line_start": 13,
+   "line_end": 13,
+   "char_start": 276,
+   "char_end": 286,
+   "n_chars": 10
+  },
+  {
+   "unit_id": "U0013",
+   "doc_id": "D03",
+   "para_no": 3,
+   "line_start": 15,
+   "line_end": 15,
+   "char_start": 288,
+   "char_end": 404,
+   "n_chars": 116
+  },
+  {
+   "unit_id": "U0014",
+   "doc_id": "D03",
+   "para_no": 4,
+   "line_start": 17,
+   "line_end": 17,
+   "char_start": 406,
+   "char_end": 499,
+   "n_chars": 93
+  },
+  {
+   "unit_id": "U0015",
+   "doc_id": "D04",
+   "para_no": 1,
+   "line_start": 1,
+   "line_end": 6,
+   "char_start": 0,
+   "char_end": 169,
+   "n_chars": 169
+  },
+  {
+   "unit_id": "U0016",
+   "doc_id": "D04",
+   "para_no": 2,
+   "line_start": 8,
+   "line_end": 8,
+   "char_start": 171,
+   "char_end": 259,
+   "n_chars": 88
+  },
+  {
+   "unit_id": "U0017",
+   "doc_id": "D04",
+   "para_no": 3,
+   "line_start": 10,
+   "line_end": 10,
+   "char_start": 261,
+   "char_end": 341,
+   "n_chars": 80
+  },
+  {
+   "unit_id": "U0018",
+   "doc_id": "D04",
+   "para_no": 4,
+   "line_start": 12,
+   "line_end": 12,
+   "char_start": 343,
+   "char_end": 421,
+   "n_chars": 78
+  },
+  {
+   "unit_id": "U0019",
+   "doc_id": "D05",
+   "para_no": 1,
+   "line_start": 1,
+   "line_end": 5,
+   "char_start": 0,
+   "char_end": 198,
+   "n_chars": 198
+  },
+  {
+   "unit_id": "U0020",
+   "doc_id": "D05",
+   "para_no": 2,
+   "line_start": 7,
+   "line_end": 7,
+   "char_start": 200,
+   "char_end": 259,
+   "n_chars": 59
+  },
+  {
+   "unit_id": "U0021",
+   "doc_id": "D05",
+   "para_no": 3,
+   "line_start": 9,
+   "line_end": 9,
+   "char_start": 261,
+   "char_end": 395,
+   "n_chars": 134
+  },
+  {
+   "unit_id": "U0022",
+   "doc_id": "D07",
+   "para_no": 1,
+   "line_start": 1,
+   "line_end": 6,
+   "char_start": 0,
+   "char_end": 251,
+   "n_chars": 251
+  },
+  {
+   "unit_id": "U0023",
+   "doc_id": "D07",
+   "para_no": 2,
+   "line_start": 8,
+   "line_end": 8,
+   "char_start": 253,
+   "char_end": 338,
+   "n_chars": 85
+  },
+  {
+   "unit_id": "U0024",
+   "doc_id": "D07",
+   "para_no": 3,
+   "line_start": 10,
+   "line_end": 10,
+   "char_start": 340,
+   "char_end": 465,
+   "n_chars": 125
+  },
+  {
+   "unit_id": "U0025",
+   "doc_id": "D07",
+   "para_no": 4,
+   "line_start": 12,
+   "line_end": 12,
+   "char_start": 467,
+   "char_end": 559,
+   "n_chars": 92
+  },
+  {
+   "unit_id": "U0026",
+   "doc_id": "D08",
+   "para_no": 1,
+   "line_start": 1,
+   "line_end": 8,
+   "char_start": 0,
+   "char_end": 258,
+   "n_chars": 258
+  },
+  {
+   "unit_id": "U0027",
+   "doc_id": "D08",
+   "para_no": 2,
+   "line_start": 10,
+   "line_end": 10,
+   "char_start": 260,
+   "char_end": 351,
+   "n_chars": 91
+  },
+  {
+   "unit_id": "U0028",
+   "doc_id": "D08",
+   "para_no": 3,
+   "line_start": 12,
+   "line_end": 12,
+   "char_start": 353,
+   "char_end": 477,
+   "n_chars": 124
+  },
+  {
+   "unit_id": "U0029",
+   "doc_id": "D08",
+   "para_no": 4,
+   "line_start": 14,
+   "line_end": 14,
+   "char_start": 479,
+   "char_end": 570,
+   "n_chars": 91
+  },
+  {
+   "unit_id": "U0030",
+   "doc_id": "D09",
+   "para_no": 1,
+   "line_start": 1,
+   "line_end": 9,
+   "char_start": 0,
+   "char_end": 118,
+   "n_chars": 118
+  },
+  {
+   "unit_id": "U0031",
+   "doc_id": "D09",
+   "para_no": 2,
+   "line_start": 13,
+   "line_end": 13,
+   "char_start": 126,
+   "char_end": 162,
+   "n_chars": 36
+  },
+  {
+   "unit_id": "U0032",
+   "doc_id": "D09",
+   "para_no": 3,
+   "line_start": 15,
+   "line_end": 15,
+   "char_start": 164,
+   "char_end": 209,
+   "n_chars": 45
+  },
+  {
+   "unit_id": "U0033",
+   "doc_id": "D09",
+   "para_no": 4,
+   "line_start": 17,
+   "line_end": 17,
+   "char_start": 211,
+   "char_end": 231,
+   "n_chars": 20
+  }
+ ]
+}

@@ -1,0 +1,122 @@
+{
+ "verdict": "PASS",
+ "n_checks": 16,
+ "n_pass": 16,
+ "n_fail": 0,
+ "checked_at": "2026-12-25T15:23:10",
+ "case_id": "demo-kb-qa-001",
+ "checks": [
+  {
+   "id": "V01",
+   "name": "契约字段齐全非空",
+   "ok": true,
+   "n_problems": 0,
+   "problems": []
+  },
+  {
+   "id": "V02",
+   "name": "状态与结构完整",
+   "ok": true,
+   "n_problems": 0,
+   "problems": []
+  },
+  {
+   "id": "V03",
+   "name": "输入文件守恒（独立重遍历比 sha256）",
+   "ok": true,
+   "n_problems": 0,
+   "problems": []
+  },
+  {
+   "id": "V04",
+   "name": "知识库索引指纹一致",
+   "ok": true,
+   "n_problems": 0,
+   "problems": []
+  },
+  {
+   "id": "V05",
+   "name": "引文逐字性与来源 sha256",
+   "ok": true,
+   "n_problems": 0,
+   "problems": []
+  },
+  {
+   "id": "V06",
+   "name": "定位坐标（段落号/行号/单元边界）",
+   "ok": true,
+   "n_problems": 0,
+   "problems": []
+  },
+  {
+   "id": "V07",
+   "name": "引文—回答—引用清单一致",
+   "ok": true,
+   "n_problems": 0,
+   "problems": []
+  },
+  {
+   "id": "V08",
+   "name": "请求覆盖与状态合法",
+   "ok": true,
+   "n_problems": 0,
+   "problems": []
+  },
+  {
+   "id": "V09",
+   "name": "弃答诚实性与作答门槛",
+   "ok": true,
+   "n_problems": 0,
+   "problems": []
+  },
+  {
+   "id": "V10",
+   "name": "数值冲突检测",
+   "ok": true,
+   "n_problems": 0,
+   "problems": []
+  },
+  {
+   "id": "V11",
+   "name": "版本与去重处置",
+   "ok": true,
+   "n_problems": 0,
+   "problems": []
+  },
+  {
+   "id": "V12",
+   "name": "检索命中与权重真实",
+   "ok": true,
+   "n_problems": 0,
+   "problems": []
+  },
+  {
+   "id": "V13",
+   "name": "报告计数与引文落盘一致",
+   "ok": true,
+   "n_problems": 0,
+   "problems": []
+  },
+  {
+   "id": "V14",
+   "name": "元数据绑定与只读快照",
+   "ok": true,
+   "n_problems": 0,
+   "problems": []
+  },
+  {
+   "id": "V15",
+   "name": "不确定性登记",
+   "ok": true,
+   "n_problems": 0,
+   "problems": []
+  },
+  {
+   "id": "V16",
+   "name": "不可读文件缺口提示",
+   "ok": true,
+   "n_problems": 0,
+   "problems": []
+  }
+ ]
+}

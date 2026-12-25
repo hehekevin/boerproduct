@@ -1,0 +1,70 @@
+{
+  "_comment": "library-organizer 受控词表与分类词表模板（可选参考）。实际生效的 controls 由运行时 case.json 提供（tag_vocabulary / categories 等键）；本文件不含任何案例答案，只示范可复用的词表写法与归一化约定。",
+  "usage": {
+    "where": "把如下 tag_vocabulary / categories 片段粘贴或改写到案例的 case.json 顶层（或 rules 对象下）",
+    "tag_normalization": "标签小写、合并空白；aliases/synonyms 中的写法统一归并到 term；显式 keywords 先保留，再追加词表命中项，最后追加 type:<类型> 与 topic:<主题>；总数封顶 8",
+    "synonym_rule": "同名异写（如 protein structure / protein structure prediction）合并为一个 term，避免标签爆炸",
+    "hierarchy_rule": "上下位关系用 broader 字段标注，仅作文档说明；实际命中以 term/aliases/keywords 为准，不自动展开"
+  },
+  "tag_vocabulary": [
+    {
+      "term": "protein structure",
+      "aliases": ["protein structure prediction", "protein folding", "结构预测", "蛋白质结构"],
+      "broader": "structural biology"
+    },
+    {
+      "term": "deep learning",
+      "aliases": ["neural network", "transformer", "attention network", "深度学习"],
+      "broader": "machine learning"
+    },
+    {
+      "term": "ct denoising",
+      "aliases": ["ct noise reduction", "low-dose ct denoising", "CT去噪", "低剂量CT"],
+      "broader": "medical imaging"
+    },
+    {
+      "term": "self-supervised",
+      "aliases": ["self-supervised learning", "自监督", "自监督学习"],
+      "broader": "machine learning"
+    },
+    {
+      "term": "benchmark dataset",
+      "aliases": ["benchmark", "dataset", "基准数据集", "数据集"],
+      "broader": "research data"
+    }
+  ],
+  "categories": [
+    {
+      "name": "bioinformatics",
+      "keywords": ["protein", "sequence", "genome", "bioinformatics", "蛋白质", "生物信息"],
+      "aliases": ["computational biology"]
+    },
+    {
+      "name": "medical-imaging",
+      "keywords": ["ct", "mri", "medical imaging", "radiology", "医学影像", "低剂量"],
+      "aliases": ["imaging"]
+    },
+    {
+      "name": "machine-learning",
+      "keywords": ["neural network", "transformer", "self-supervised", "deep learning", "机器学习"],
+      "aliases": ["ml", "ai"]
+    }
+  ],
+  "version_order_default": [
+    "published",
+    "camera-ready",
+    "conference-paper",
+    "accepted",
+    "revised",
+    "preprint",
+    "draft"
+  ],
+  "admin_note_phrases": {
+    "keep": ["保留", "以此为准", "正式版", "最终版", "定稿", "keep", "official", "current", "use this"],
+    "demote": ["superseded", "被替代", "已废弃", "作废", "旧版", "deprecated", "old", "archive", "不要用", "replaced by", "draft"]
+  },
+  "notes": [
+    "本文件是模板与约定说明，不携带任何固定案例的文件名或答案。",
+    "词表为空时脚本不会凭空造标签或主题，只保留显式 keywords 与 type:/topic: 前缀。"
+  ]
+}

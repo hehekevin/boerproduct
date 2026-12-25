@@ -1,0 +1,72 @@
+{
+  "_comment": "library-organizer 命名模板库（可选参考）。实际生效的模板由运行时 case.json 的 naming_template 决定；本文件只是可复用的推荐模板与降级规则说明，脚本不会自动读取本文件。",
+  "placeholders": {
+    "{author}": "第一作者姓（无则 unknown）",
+    "{authors}": "第一作者姓；超过两位作者追加 -etal（无则 unknown）",
+    "{year}": "发表/成文年份（无则 nd）",
+    "{title}": "标题 or 原文件名主干（截断 56）",
+    "{shorttitle}": "同 {title}，标题优先、缺失时用原文件名主干",
+    "{venue}": "期刊/会议名 slug（无则 novenue）",
+    "{journal}": "{venue} 的别名",
+    "{doi}": "DOI（/ 替换为 -，无则 nodoi）",
+    "{version}": "版本号（无则空）",
+    "{type}": "规范类型枚举值（如 journal-article）",
+    "{topic}": "主题目录名（无则 unsorted）",
+    "{id}": "doc_id（如 D01）",
+    "{stem}": "原文件名主干（截断 40）",
+    "{ext}": "原扩展名（含点，小写）；模板未含 {ext} 时自动追加原扩展名"
+  },
+  "sanitize": {
+    "illegal_chars": "\\/:*?\"<>| 与控制字符替换为 -",
+    "whitespace": "合并连续空白为单个 -",
+    "max_name_chars": 120,
+    "duplicate_suffix": "-2, -3, ...（同目录同名时追加）"
+  },
+  "templates": [
+    {
+      "id": "default-author-year-shorttitle",
+      "template": "{author}-{year}-{shorttitle}",
+      "use_when": "默认模板；作者与年份元数据较全的普通资料库",
+      "example": "Smith-2022-attention-networks-for-protein-structure-prediction.pdf",
+      "degraded_example": "unknown-nd-无标题扫描件.txt"
+    },
+    {
+      "id": "author-year-title-doi",
+      "template": "{author}-{year}-{shorttitle}-{doi}",
+      "use_when": "有 DOI 的期刊论文，便于与引文工具对接",
+      "example": "Smith-2022-attention-networks-10.1000-j.attn.2022.001.pdf",
+      "degraded_example": "Chen-2023-low-dose-ct-denoising-nodoi.txt"
+    },
+    {
+      "id": "venue-author-year",
+      "template": "{venue}-{author}-{year}-{version}",
+      "use_when": "会议论文/预印本仓库，按会议或期刊归档",
+      "example": "neurips-Smith-2022-v2.md",
+      "degraded_example": "novenue-李雷-2023-thesis.md"
+    },
+    {
+      "id": "type-topic-id-prefix",
+      "template": "{type}-{topic}-{year}-{author}-{id}",
+      "use_when": "大批量整理需要稳定唯一编号、便于与 manifest 对账",
+      "example": "journal-article-bioinformatics-2022-Smith-D01.pdf",
+      "degraded_example": "other-unsorted-unknown-unknown-D06.txt"
+    },
+    {
+      "id": "original-stem",
+      "template": "{stem}",
+      "use_when": "只做目录归类、保留原文件名（仍需去非法字符与查重）",
+      "example": "smith_attention (1).md → smith_attention-1.md",
+      "degraded_example": "untitled.txt"
+    }
+  ],
+  "directory_patterns": [
+    {"id": "topic-type-year", "pattern": "{topic}/{type}/{year}", "use_when": "case.json 提供 categories/taxonomy/topics 时"},
+    {"id": "type-year", "pattern": "{type}/{year}", "use_when": "未提供主题词表时（默认）"}
+  ],
+  "archive_paths": {
+    "exact_duplicate": "library/_archive/duplicates/",
+    "superseded_version": "library/_archive/superseded/",
+    "backup_on_overwrite": "_journal/backup/",
+    "note": "归档区不按 type/year 分目录，文件名沿用模板渲染结果；从不删除文件"
+  }
+}

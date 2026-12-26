@@ -1,0 +1,23 @@
+{"role": "user", "content": "参加 Bohrium 产品赛（bohr-product）题目「深度研究 Agent」（challenge-id: agent-f8fb8bda）。请完整阅读题目文件 task.md，按题目要求与 Harbor 运行契约创作参赛 Skill 并交付到 submission/ 目录：SKILL.md（有效 name/description YAML frontmatter）+ 实际使用的脚本与文本资源 + 使用说明 + 最小调用示例 + SUBMISSION.md（好任务/好作品/好效果）+ GITHUB_URL.txt。评分维度：实际效果40/使用增益25/创新增益15/可靠体验10/生态贡献10 + GitHub 5。"}
+{"role": "assistant", "content": "[第1步] 阅读 task.md 与 /input 输入结构，确认题面要求、评分维度、交付契约与资源上限。"}
+{"role": "assistant", "content": "[第2步] 骨架与机制沿用团队已验证的第 4 期同类包骨架（challenge-2dd1f64c / lit-screen-rank，"}
+{"role": "assistant", "content": "[第3步] 领域逻辑全新，对应题面四个突破方向与机检四点（计划事前声明、迭代轮次留痕可回放、"}
+{"role": "assistant", "content": "[第4步] build_skeleton.py：骨架全部初始键"}
+{"role": "assistant", "content": "[第5步] plan_audit.py：`result.plan_audit` + /app/work/plan_ledger.json"}
+{"role": "assistant", "content": "[第6步] coverage_calc.py：`result.coverage`、`result.strength_summary` + /app/work/coverage_ledger.json"}
+{"role": "assistant", "content": "[第7步] verify_check.py：顶层 `self_check` / `gates` / `unbacked_numbers` / `validator_verdict`"}
+{"role": "assistant", "content": "[第8步] gain_probe.py：`result.gain_evidence` / `result.efficiency`"}
+{"role": "assistant", "content": "[第9步] 领域 schema 全换：candidates/rubric/ranking/pending_review → plan/iterations/findings/"}
+{"role": "assistant", "content": "[第10步] 新增 plan_audit.py（事前声明 + sha256 指纹锁定 + 依赖 DAG 无环检查）替代排序环节。"}
+{"role": "assistant", "content": "[第11步] 校验点全换：纳排一致性+排序复算 → 计划一致性 + 迭代留痕可回放 + 结论-证据对齐"}
+{"role": "assistant", "content": "[第12步] 污染注入改为领域化污染（strong 清来源/清证据链/清未决登记/清计划声明/清检索式）。"}
+{"role": "assistant", "content": "[第13步] verdict 分级全换：synthesized / partially_synthesized / not_synthesized / cannot_verify。"}
+{"role": "assistant", "content": "[第14步] 复用第4期多维度 Skill（题目本体一致，仅 GitHub 附加分说明新增）。"}
+{"role": "assistant", "content": "[第15步] 更新 GITHUB_URL 到 week5/v1。"}
+{"role": "assistant", "content": "[第16步] 12-26 v2 新增 scripts/evidence_audit.py：全量引文回证审计（quote/excerpt/quote_text 任意嵌套），零依赖、退出码恒 0；支持 --input-root 扫描输入文本材料、--ablate 盲信对照臂、--emit-into 写 evidence_audit 独立键、--selftest 内置夹具。"}
+{"role": "assistant", "content": "[第17步] 12-26 v2 SKILL.md 末尾追加「交付前证据审计」一节（verify_check 修复后执行，不替代原判据）；只做加法，不改既有脚本与判据。"}
+{"role": "assistant", "content": "[第18步] 12-26 v2 示例修正：examples/example-result.json 两条占位引文改为 example-case.json 原文逐字，并把成文报告 `report` 补写到 408 字（≥200 字判据），补齐缺失的 `aspect_coverage` 条目；verify_check 由 FAIL（F01 quote 不在原文；`report 缺失或不足 200 字`）转 PASS。"}
+{"role": "assistant", "content": "[第19步] 12-26 v2 实测：evidence_audit 修正前 full 臂 0/2 vs ablate 臂 2/2（delta_caught_unverified=2），修正后 2/2；--selftest PASS。"}
+{"role": "assistant", "content": "[第20步] 12-26 v2 提交前自检：全 UTF-8、文件数/单文件/总量在限内、py_compile 通过、示例链 PASS、GITHUB_URL.txt 指向新归档目录、trace 由 worklog 生成。"}
+{"role": "assistant", "content": "[第21步] 完成交付物并自查：文件清单共 12 个：\nGITHUB_URL.txt (163 bytes)\nREADME.md (20930 bytes)\nSKILL.md (5534 bytes)\nSUBMISSION.md (4641 bytes)\nworklog.md (7877 bytes)\nexamples/example-case.json (3838 bytes)\nexamples/example-result.json (2604 bytes)\nscripts/build_skeleton.py (11033 bytes)\nscripts/coverage_calc.py (6041 bytes)\nscripts/evidence_audit.py (11399 bytes)\nscripts/plan_audit.py (6771 bytes)\nscripts/verify_check.py (5346 bytes)"}
+{"role": "assistant", "content": "[第22步] 自查通过：SKILL.md frontmatter 合法；脚本 py_compile 通过；全 UTF-8 文本；文件数/单文件/总量均在限内；示例链本地实测 PASS；准备提交。"}

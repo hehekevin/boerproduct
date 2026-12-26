@@ -1,0 +1,227 @@
+{
+  "tool": "chart2data/img_probe",
+  "version": "3.0",
+  "_notice": "示意输出（SYNTHETIC DEMO）——img_probe 对 gain_probe 自检夹具 PNG 的真实探测结果；夹具图非正式案例图片。",
+  "images": [
+    {
+      "file": "_synthetic_fixture_chart.png（gain_probe --selftest 现场生成的合成夹具，非正式图片）",
+      "exists": true,
+      "bytes": 5055,
+      "sha256": "e23567976ef1e4bcff3611a865b67e0cc7525ef9cc8a6d20bd27329aac71faa0",
+      "sha256_expected": null,
+      "sha_match": null,
+      "format": "png",
+      "width": 900,
+      "height": 620,
+      "bit_depth": 8,
+      "color_type": 2,
+      "color_model": "RGB",
+      "interlaced": false,
+      "has_alpha": false,
+      "text_chunks": [],
+      "decoded": true,
+      "decode_note": null,
+      "class_guess": "plot",
+      "class_confidence": "medium",
+      "class_signals": {
+        "has_axes": true,
+        "white_ratio": 0.988,
+        "dark_ratio": 0.0118,
+        "sat_ratio": 0.0069,
+        "n_color_buckets": 4,
+        "n_saturated_clouds": 2,
+        "ticks_x": 11,
+        "ticks_y": 7
+      },
+      "dominant_colors": [
+        {
+          "hex": "#f8f8f8",
+          "rgb": [
+            248,
+            248,
+            248
+          ],
+          "share": 0.9894,
+          "saturated": false
+        },
+        {
+          "hex": "#d82828",
+          "rgb": [
+            216,
+            40,
+            40
+          ],
+          "share": 0.0036,
+          "saturated": true
+        },
+        {
+          "hex": "#080808",
+          "rgb": [
+            8,
+            8,
+            8
+          ],
+          "share": 0.0035,
+          "saturated": false
+        },
+        {
+          "hex": "#1838c8",
+          "rgb": [
+            24,
+            56,
+            200
+          ],
+          "share": 0.0035,
+          "saturated": true
+        }
+      ],
+      "saturated_clouds": [
+        {
+          "hue_bin_deg": 0,
+          "count": 2001,
+          "share_of_image": 0.00359,
+          "mean_rgb": [
+            215,
+            40,
+            40
+          ],
+          "hex": "#d72828",
+          "bbox": [
+            119,
+            81,
+            621,
+            452
+          ],
+          "centroid": [
+            370.0,
+            266.5
+          ]
+        },
+        {
+          "hue_bin_deg": 210,
+          "count": 1949,
+          "share_of_image": 0.00349,
+          "mean_rgb": [
+            20,
+            60,
+            200
+          ],
+          "hex": "#143cc8",
+          "bbox": [
+            119,
+            59,
+            621,
+            394
+          ],
+          "centroid": [
+            370.0,
+            226.5
+          ]
+        }
+      ],
+      "axis_candidates": {
+        "x_axis": {
+          "rows": [
+            480,
+            481
+          ],
+          "mid_row": 481,
+          "dark_px": 501,
+          "span": [
+            110,
+            621
+          ]
+        },
+        "y_axis": {
+          "cols": [
+            120,
+            121
+          ],
+          "mid_col": 121,
+          "dark_px": 422,
+          "span": [
+            60,
+            489
+          ]
+        },
+        "h_lines": [
+          {
+            "rows": [
+              480,
+              481
+            ],
+            "mid_row": 481,
+            "dark_px": 501,
+            "span": [
+              110,
+              621
+            ]
+          }
+        ],
+        "v_lines": [
+          {
+            "cols": [
+              120,
+              121
+            ],
+            "mid_col": 121,
+            "dark_px": 422,
+            "span": [
+              60,
+              489
+            ]
+          }
+        ],
+        "note": "水平暗线=行方向≥45%宽；竖线=列方向≥45%高；span 含贴轴刻度像素（略长于纯轴线）；双轴/网格线时请结合图像自行判断哪条是数据轴"
+      },
+      "ticks_x_px": [
+        120,
+        170,
+        220,
+        270,
+        320,
+        370,
+        420,
+        470,
+        520,
+        570,
+        620
+      ],
+      "ticks_y_px": [
+        60,
+        130,
+        200,
+        270,
+        340,
+        410,
+        480
+      ],
+      "plot_area_px": {
+        "left": 121,
+        "right": 621,
+        "top": 60,
+        "bottom": 481
+      },
+      "ocr": {
+        "available": false,
+        "engine": null,
+        "reason": "no OCR binary on PATH (tesseract / ocr-tool)"
+      },
+      "crop": null,
+      "tool_calls": 8,
+      "warnings": [],
+      "class_note": "启发式提示，仅作参考；最终 image_class 由模型看图判定"
+    }
+  ],
+  "counts": {
+    "images_requested": 1,
+    "images_probed": 1,
+    "decoded": 1,
+    "unsupported_or_missing": 0,
+    "total_tool_calls": 8,
+    "ocr_available": false
+  },
+  "notes": [
+    "OCR 不可用（无 tesseract/ocr-tool）：文字/刻度值仍由模型直读，像素候选供坐标参考"
+  ]
+}

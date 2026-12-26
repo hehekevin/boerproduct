@@ -1,0 +1,10 @@
+{"role": "user", "content": "参加 Bohrium 产品赛（bohr-product）题目「学术 PPT 生成与编辑」（challenge-id: ppt-6ad93034）。请完整阅读题目文件 task.md，按题目要求与 Harbor 运行契约创作参赛 Skill 并交付到 submission/ 目录：SKILL.md（有效 name/description YAML frontmatter）+ 实际使用的脚本与文本资源 + 使用说明 + 最小调用示例 + SUBMISSION.md（好任务/好作品/好效果）+ GITHUB_URL.txt。评分维度：实际效果40/使用增益25/创新增益15/可靠体验10/生态贡献10 + GitHub 5。"}
+{"role": "assistant", "content": "[第1步] 阅读 task.md 与 /input 输入结构，确认题面要求、评分维度、交付契约与资源上限。"}
+{"role": "assistant", "content": "[第2步] 复用第4期 Skill（题目本体一致，仅 GitHub 附加分说明新增）。"}
+{"role": "assistant", "content": "[第3步] 更新 GITHUB_URL 到 week5/v1。"}
+{"role": "assistant", "content": "[第4步] 12-26 v3 SKILL.md 9 处、README.md 7 处命令由 python 改为 python3（沙箱只有 python3），追加「解释器约定」一节。"}
+{"role": "assistant", "content": "[第5步] 12-26 v3 SKILL.md 追加后 159 行，精简 9 个空行至 150 行（≤150 约束）；8 个脚本未改。"}
+{"role": "assistant", "content": "[第6步] 12-26 v3 实测：残留 python 命令 0/0；py_compile 8/8；SKILL 引用 6 个脚本全部存在；example-deck.json 合法；只做加法，不动脚本判据。"}
+{"role": "assistant", "content": "[第7步] 12-26 v3 提交前自检：全 UTF-8、文件数/单文件/总量在限内、GITHUB_URL.txt 指向新归档目录、trace 由 worklog 生成。"}
+{"role": "assistant", "content": "[第8步] 完成交付物并自查：文件清单共 14 个：\nGITHUB_URL.txt (166 bytes)\nREADME.md (5218 bytes)\nSKILL.md (12374 bytes)\nSUBMISSION.md (3021 bytes)\nworklog.md (5757 bytes)\nexamples/example-deck.json (5802 bytes)\nscripts/evidence_check.py (3873 bytes)\nscripts/extract_pdf.py (4484 bytes)\nscripts/layout_budget.py (4656 bytes)\nscripts/pptx_build.py (18287 bytes)\nscripts/pptx_edit.py (7653 bytes)\nscripts/pptx_minimal.py (25153 bytes)\nscripts/pptx_verify.py (10546 bytes)\nscripts/render_preview.py (5859 bytes)"}
+{"role": "assistant", "content": "[第9步] 自查通过：SKILL.md frontmatter 合法；脚本 py_compile 通过；全 UTF-8 文本；文件数/单文件/总量均在限内；示例链本地实测 PASS；准备提交。"}

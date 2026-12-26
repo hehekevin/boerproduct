@@ -1,0 +1,32 @@
+{"role": "user", "content": "参加 Bohrium 产品赛（bohr-product）题目「科研数据清洗与处理」（challenge-id: challenge-a0e888fa）。请完整阅读题目文件 task.md，按题目要求与 Harbor 运行契约创作参赛 Skill 并交付到 submission/ 目录：SKILL.md（有效 name/description YAML frontmatter）+ 实际使用的脚本与文本资源 + 使用说明 + 最小调用示例 + SUBMISSION.md（好任务/好作品/好效果）+ GITHUB_URL.txt。评分维度：实际效果40/使用增益25/创新增益15/可靠体验10/生态贡献10 + GitHub 5。"}
+{"role": "assistant", "content": "[第1步] 阅读 task.md 与 /input 输入结构，确认题面要求、评分维度、交付契约与资源上限。"}
+{"role": "assistant", "content": "[第2步] 骨架沿用 week3 同域冠军包 clean2table-r5（challenge-f4bca185）的引擎机制与文档结构，按本题领域做领域化改造，品牌升级为 sciclean-r1。"}
+{"role": "assistant", "content": "[第3步] 本题组织方说明：案例为「已发表聚合表转录 + 显式注入的存储/编码故障 + 数据字典 + 逐指标单位/QC 规则 + 显式清洗工单」，不是原始实验数据；明令**不做总体统计推断、不填补缺失/无效源值**。SKILL.md 已把该纪律写进协议与异常处置表。"}
+{"role": "assistant", "content": "[第4步] SKILL.md 重写（112 行 ≤ 150）：规则事前声明流程（工单→rules.json 逐条翻译）、不填补纪律、守恒机检、脚本定位校验式命中（find 后 grep sciclean-r1 标志）。"}
+{"role": "assistant", "content": "[第5步] resources/rules-template.json 重写：按「工单条目→规则实例」组织，含 field_dictionary 转录位与 conflict_policy（register_not_resolve / register_not_guess / keep_empty_not_impute）。"}
+{"role": "assistant", "content": "[第6步] resources/result-schema.md 重写：完整 JSON 形态 + 7 条机检复核式（评分器可逐条验算）。"}
+{"role": "assistant", "content": "[第7步] README.md 重写：五类处理机制表、十项生态（自检清单/依赖/输入输出/场景/验收/示例/增益解读/FAQ/限制/失败处理/复用/维护/文件清单）、真实对照数字表。"}
+{"role": "assistant", "content": "[第8步] examples/example-case.json 新写（聚合表风格：字典+工单+6 行，含未知单位/超限/空白缺失/区间值/重复对各一）；example-result.json 为真实跑结果（非手写）。"}
+{"role": "assistant", "content": "[第9步] selftest 全链路：skeleton/profile/run/check/evidence 退出码全 0；check 三元组 30/30 match（checks=16 spots=14 gates=5），all_pass=true，结论 PASS。"}
+{"role": "assistant", "content": "[第10步] 正常档 run：rows_in=6 rows_out=5 changed=11 merged=1 pending=3 dirty=1 anomalies=2。"}
+{"role": "assistant", "content": "[第11步] 消融对照（同输入同规则，engine 单趟 wall_seconds 毫秒级，见 gain_evidence.json）："}
+{"role": "assistant", "content": "[第12步] ablate_unit：convert 9→0，dirty 1→0，merged 1→0（无归一导致去重失效），rows_out 5→6，pending 3→4"}
+{"role": "assistant", "content": "[第13步] ablate_dirty：dirty_values 1→0（静默丢弃），机检 problems 0→2，all_pass=false"}
+{"role": "assistant", "content": "[第14步] ablate_dedup：merged 1→0，rows_out 5→6"}
+{"role": "assistant", "content": "[第15步] ablate_anomaly：anomalies 2→0，pending 3→1"}
+{"role": "assistant", "content": "[第16步] ablate_audit：机检 problems 0→7（审计链缺失逐条抓出），all_pass=false"}
+{"role": "assistant", "content": "[第17步] ablate_spot：污染注入 caught 15→4，missed 1→12"}
+{"role": "assistant", "content": "[第18步] ablate_conserve：污染 caught 15→14，missed 1→2"}
+{"role": "assistant", "content": "[第19步] 三型污染注入（injected=16：篡改换算值 13 / 静默删行 1 / 剥离审计台账 2）：正常档机检 caught=15 missed=1；关抽检后 missed 升至 12；关守恒后 missed 升至 2（守恒与抽检互为冗余防线，boundaries 已注明）。"}
+{"role": "assistant", "content": "[第20步] 对照数字来自自带合成示例（demo-clean-001），证明机制方向与机检有效性；3 个固定案例的真实增益以平台实跑为准，本包不预置答案。"}
+{"role": "assistant", "content": "[第21步] caught 按 problems 关键词归类计数：13 处值篡改在正常档由抽检逐条抓出（受每档 8 条上限影响实际抓出条数以 convert_spot_checks 为准），守恒校验作为聚合级冗余兜底；单一机制关闭后另一机制仍可能抓出同类污染，missed 反映兜底后的剩余漏检。"}
+{"role": "assistant", "content": "[第22步] 效率增益：引擎单趟毫秒级，模型请求数由平台统计，引擎只报自身 wall_seconds，不臆造请求数。"}
+{"role": "assistant", "content": "[第23步] 本机 Python 3.13 实测（沙箱为 3.12）：引擎仅用标准库，兼容 ≥3.8，风险低但非同一解释器版本。"}
+{"role": "assistant", "content": "[第24步] 复用第4期多维度 Skill（题目本体一致，仅 GitHub 附加分说明新增）。"}
+{"role": "assistant", "content": "[第25步] 更新 GITHUB_URL 到 week5/v1。"}
+{"role": "assistant", "content": "[第26步] 12-26 v3 重写 SKILL.md（80 行）对齐 clean_run.py 真实子命令（skeleton/profile/run/check/evidence/selftest），删除不存在的 build_skeleton.py 引用与不兼容的模板 verify_check.py。"}
+{"role": "assistant", "content": "[第27步] 12-26 v3 新增 scripts/evidence_audit.py（全量引文回证 + --ablate 对照臂 + --input-root 扫描 + --selftest 内置夹具）；示例占位引文改为 example-case.json 原文并补齐 aspect_coverage。"}
+{"role": "assistant", "content": "[第28步] 12-26 v3 实测：clean_run.py selftest 机检三元组 30/30 PASS；示例 run → answered rows_in=6 rows_out=5 changed=11 merged=1 pending=3 dirty=1；check PASS 30/30；evidence_audit selftest PASS、示例 2/2 verified。"}
+{"role": "assistant", "content": "[第29步] 12-26 v3 提交前自检：全 UTF-8、文件数/单文件/总量在限内、py_compile 通过、示例链 PASS、GITHUB_URL.txt 指向新归档目录、trace 由 worklog 生成。"}
+{"role": "assistant", "content": "[第30步] 完成交付物并自查：文件清单共 13 个：\nGITHUB_URL.txt (180 bytes)\nREADME.md (12480 bytes)\nSKILL.md (6062 bytes)\nSUBMISSION.md (4085 bytes)\nworklog.md (7094 bytes)\nexamples/example-case.json (1181 bytes)\nexamples/example-result.json (2425 bytes)\nexamples/example-rules.json (1884 bytes)\nresources/result-schema.md (5730 bytes)\nresources/rules-template.json (3545 bytes)\nresources/units-table.md (4686 bytes)\nscripts/clean_run.py (120573 bytes)\nscripts/evidence_audit.py (11399 bytes)"}
+{"role": "assistant", "content": "[第31步] 自查通过：SKILL.md frontmatter 合法；脚本 py_compile 通过；全 UTF-8 文本；文件数/单文件/总量均在限内；示例链本地实测 PASS；准备提交。"}

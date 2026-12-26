@@ -1,0 +1,20 @@
+{"role": "user", "content": "参加 Bohrium 产品赛（bohr-product）题目「统计分析与结果解读」（challenge-id: challenge-c0e1e220）。请完整阅读题目文件 task.md，按题目要求与 Harbor 运行契约创作参赛 Skill 并交付到 submission/ 目录：SKILL.md（有效 name/description YAML frontmatter）+ 实际使用的脚本与文本资源 + 使用说明 + 最小调用示例 + SUBMISSION.md（好任务/好作品/好效果）+ GITHUB_URL.txt。评分维度：实际效果40/使用增益25/创新增益15/可靠体验10/生态贡献10 + GitHub 5。"}
+{"role": "assistant", "content": "[第1步] 阅读 task.md 与 /input 输入结构，确认题面要求、评分维度、交付契约与资源上限。"}
+{"role": "assistant", "content": "[第2步] 增益对照是本校验层\"正常 vs 退化\"两模式，**不等于**平台\"基础 Agent vs 参赛"}
+{"role": "assistant", "content": "[第3步] 因果动词扫描是子串匹配的保守设计：可能误报否定句式（\"未导致\"），宁误报不"}
+{"role": "assistant", "content": "[第4步] 复算口径固定为样本方差（n-1）+ 线性插值分位数；claimed 若是总体方差（n）口径"}
+{"role": "assistant", "content": "[第5步] 追问轮次按每轮 3 条折算的估计量，非实测交互次数；model_requests 由 Agent 回填，"}
+{"role": "assistant", "content": "[第6步] 实测环境是 Windows 11 / Git Bash / Python 3.13（命令用 python 别名）；平台运行"}
+{"role": "assistant", "content": "[第7步] 正式 3 个固定案例的原始数据形态（UCI Concrete/Iris/Wine 快照 + SQLite）未见过"}
+{"role": "assistant", "content": "[第8步] 风险 1：平台 case.json 的数据集键名若不在 DATA_KEYS 兼容列表内，Step 0 会降级"}
+{"role": "assistant", "content": "[第9步] 风险 2：SQLite 数据库文件作为输入时，标准库 sqlite3 可读但本包脚本未集成"}
+{"role": "assistant", "content": "[第10步] 建议：若时间允许，把 stat_recompute 的容差与方差口径做成 CLI 参数已在"}
+{"role": "assistant", "content": "[第11步] 复用第4期多维度 Skill（题目本体一致，仅 GitHub 附加分说明新增）。"}
+{"role": "assistant", "content": "[第12步] 更新 GITHUB_URL 到 week5/v1。"}
+{"role": "assistant", "content": "[第13步] 12-26 v3 新增 scripts/evidence_audit.py：全量引文回证审计（quote/excerpt/quote_text 任意嵌套），零依赖、退出码恒 0；支持 --input-root 扫描输入文本材料、--ablate 盲信对照臂、--emit-into 写 evidence_audit 独立键、--selftest 内置夹具。"}
+{"role": "assistant", "content": "[第14步] 12-26 v3 SKILL.md 末尾追加「交付前证据审计」一节（verify_check 修复后执行，不替代原判据）；只做加法，不改既有脚本与判据。"}
+{"role": "assistant", "content": "[第15步] 12-26 v3 示例修正：examples/example-result.json 两条占位引文改为 example-case.json 原文逐字，并把成文报告 `report` 补写到 437 字（≥200 字判据），补齐缺失的 `aspect_coverage` 条目；verify_check 由 FAIL（F01 quote 不在原文；`report 缺失或不足 200 字`）转 PASS。"}
+{"role": "assistant", "content": "[第16步] 12-26 v3 实测：evidence_audit 修正前 full 臂 0/2 vs ablate 臂 2/2（delta_caught_unverified=2），修正后 2/2；--selftest PASS。"}
+{"role": "assistant", "content": "[第17步] 12-26 v3 提交前自检：全 UTF-8、文件数/单文件/总量在限内、py_compile 通过、示例链 PASS、GITHUB_URL.txt 指向新归档目录、trace 由 worklog 生成。"}
+{"role": "assistant", "content": "[第18步] 完成交付物并自查：文件清单共 12 个：\nGITHUB_URL.txt (180 bytes)\nREADME.md (21194 bytes)\nSKILL.md (5491 bytes)\nSUBMISSION.md (4709 bytes)\nworklog.md (9558 bytes)\nexamples/example-case.json (1855 bytes)\nexamples/example-result.json (2716 bytes)\nscripts/build_skeleton.py (12265 bytes)\nscripts/evidence_audit.py (11399 bytes)\nscripts/interpret_rollup.py (8690 bytes)\nscripts/stat_recompute.py (13596 bytes)\nscripts/verify_check.py (5358 bytes)"}
+{"role": "assistant", "content": "[第19步] 自查通过：SKILL.md frontmatter 合法；脚本 py_compile 通过；全 UTF-8 文本；文件数/单文件/总量均在限内；示例链本地实测 PASS；准备提交。"}
